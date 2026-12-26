@@ -176,8 +176,8 @@ async function duzenleUret(){
     const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tip:"duzenle",mesaj:en,resimBase64:b64})});
     const data=await r.json();
     if(data.resim){i.src=data.resim;i.style.display="inline-block";b.style.display="inline-block";d.innerText="✅ Dönüştürüldü!";}
-    else d.innerText="⚠️ Tekrar dene.";
-  }catch(e){d.innerText="⚠️ Hata oluştu.";}
+    else d.innerText="⚠️ "+(data.hata||"Tekrar dene.");
+  }catch(e){d.innerText="⚠️ Hata: "+e.message;}
 }
 
 function indir(id,ad){const a=document.createElement("a");a.href=document.getElementById(id).src;a.download=ad;a.click()}
