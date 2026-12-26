@@ -20,7 +20,7 @@ select{width:45%;margin:0 4px 10px 4px}
 .mor{background:#a855f7}.kirmizi{background:#ef4444}
 .indir{background:#0284c7;display:none;margin-top:10px}
 .durum{margin-top:10px;color:#fbbf24;font-weight:bold}
-img,video{max-width:100%;max-height:480px;border-radius:14px;margin-top:12px;display:none;border:2px solid #38bdf8}
+img,video,canvas{max-width:100%;max-height:480px;border-radius:14px;margin-top:12px;display:none;border:2px solid #38bdf8}
 .sohbet-duzen{display:flex;gap:12px;flex-wrap:wrap;text-align:left}
 .gecmis-panel{flex:1;min-width:230px;background:#0f172a;border:2px solid #38bdf8;border-radius:14px;padding:12px;max-height:450px;overflow-y:auto}
 .sohbet-panel{flex:3;min-width:290px}
@@ -66,9 +66,12 @@ img,video{max-width:100%;max-height:480px;border-radius:14px;margin-top:12px;dis
 <button id="indir2" class="btn indir" onclick="indir('resim2','ai-duzenlenen.png')">⬇️ İndir</button>
 </div>
 <div id="vid" class="bolum">
-<input type="text" id="videoMetin" placeholder="Video sahnesi yaz"><br>
-<button class="btn mor" onclick="git('videoMetin','app.pixverse.ai','durum3')">🎬 PixVerse ile Video Üret</button>
+<input type="text" id="videoMetin" placeholder="Video sahnesi yaz (Örn: Uzayda yürüyen astronot)"><br>
+<button class="btn" onclick="sitedeVideoUret()">🎬 Sitede Video Üret</button>
+<button class="btn mor" onclick="git('videoMetin','app.pixverse.ai','durum3')">💎 PixVerse (Gerçek Video)</button>
 <div id="durum3" class="durum"></div>
+<canvas id="vidTuval" width="512" height="512"></canvas><br>
+<button id="indir3" class="btn indir" onclick="videoIndir()">⬇️ Videoyu İndir (.webm)</button>
 </div>
 <div id="sohbet" class="bolum">
 <div class="sohbet-duzen">
@@ -92,26 +95,25 @@ img,video{max-width:100%;max-height:480px;border-radius:14px;margin-top:12px;dis
 <div id="guncellemeler" class="bolum">
 <div class="guncelleme-kutu">
 <h2 style="color:#38bdf8;margin-top:0">📢 Atölye Yenilikleri & Güncellemeler</h2>
-<div class="guncelleme-item"><b style="color:#f43f5e">🧠 Sürüm 3.1 (En Yeni Güncelleme):</b> Yapay zeka artık her konuyu örneklerle uzun uzun ve detaylı anlatıyor! İstersen mesajının sonuna <i>"kısa cevap ver"</i> yazarak özet yanıt da alabilirsin.</div>
-<div class="guncelleme-item"><b style="color:#22c55e">🔒 Sürüm 3.0 (Kalıcı Şifreli Sohbetler):</b> Otomatik başlık oluşturan ve bilgisayarda sonsuza dek saklanan şifreli sohbet geçmişi eklendi!</div>
+<div class="guncelleme-item"><b style="color:#06b6d4">🎬 Sürüm 3.2 (En Yeni Güncelleme):</b> Dış siteye gitmeden doğrudan atölye içinde hareketli AI video sahneleri üretme ve indirme motoru eklendi!</div>
+<div class="guncelleme-item"><b style="color:#f43f5e">🧠 Sürüm 3.1 (Akıllı Cevap Modu):</b> Yapay zeka artık her konuyu örneklerle uzun ve detaylı anlatıyor; istersen <i>"kısa cevap ver"</i> yazarak özet yanıt alabilirsin.</div>
+<div class="guncelleme-item"><b style="color:#22c55e">🔒 Sürüm 3.0 (Kalıcı Şifreli Sohbetler):</b> Otomatik başlık oluşturan ve sonsuza dek saklanan şifreli sohbet geçmişi eklendi.</div>
 <div class="guncelleme-item"><b style="color:#38bdf8">👁️ Görsel & Video Analizi:</b> Sohbet bölümüne fotoğraf veya kısa video yükleyip yapay zekaya inceletebilirsin.</div>
 <div class="guncelleme-item"><b style="color:#a855f7">🪄 Akıllı Görsel Dönüştürücü:</b> Yüklediğin görselleri yazdığın komuta göre yeniden dönüştürme özelliği eklendi.</div>
-<div class="guncelleme-item"><b style="color:#fbbf24">🚀 Süper Hızlı FLUX Motoru:</b> Saniyeler içinde yüksek kaliteli görseller üreten yeni yapay zeka altyapısına geçildi.</div>
 </div>
 </div>
 </div>
 <div class="imza">💻 Hazırlayan: <span>A.İ.</span> • Sınıf: <span>5/D</span> • Öğretmen: <span>E.Ö.G.</span></div>
 <script>
-const H="https://",TR=H+"api.mymemory.translated.net/get?q=";
-const API=H+["square-star-0218","mutluessekler42","workers","dev"].join(".");
-let b64="",medya="",medyaTur="",aktifId=null,bekleyenIlkSohbet=true;
+const H="https://",TR=H+"api.mymemory.translated.net/get?q=",API=H+["square-star-0218","mutluessekler42","workers","dev"].join(".");
+let b64="",medya="",medyaTur="",aktifId=null,bekleyen=true,vidTimer=null,vidUrl="";
 
 function ac(id,b){document.querySelectorAll('.bolum,.tab').forEach(x=>x.classList.remove('aktif'));document.getElementById(id).classList.add('aktif');b.classList.add('aktif');if(id==='sohbet')cizListe()}
 async function cevir(t){try{const r=await fetch(TR+encodeURIComponent(t)+"&langpair=tr|en");const d=await r.json();if(d.responseStatus===200)return d.responseData.translatedText}catch(e){}return t}
 async function git(id,adr,dId){const t=document.getElementById(id).value.trim(),d=document.getElementById(dId);if(t){const en=await cevir(t);try{await navigator.clipboard.writeText(en);d.innerText="✅ Kopyalandı, yapıştır!"}catch(e){}}window.open(H+adr,"_blank")}
 
 function getir(){try{return JSON.parse(localStorage.getItem("ai_kalici_sohbet")||"[]")}catch(e){return[]}}
-function kaydet(l){try{localStorage.setItem("ai_kalici_sohbet",JSON.stringify(l))}catch(e){alert("Hafıza doldu, eski sohbet sil!")}}
+function kaydet(l){try{localStorage.setItem("ai_kalici_sohbet",JSON.stringify(l))}catch(e){alert("Hafıza doldu!")}}
 
 function cizListe(){
   const l=getir(),k=document.getElementById('liste');
@@ -119,32 +121,32 @@ function cizListe(){
 }
 
 function yeniSohbet(){
-  aktifId=null;bekleyenIlkSohbet=true;
+  aktifId=null;bekleyen=true;
   document.getElementById('baslik').innerText="✨ Yeni Sohbet (İlk mesajını yaz, AI isim verip şifre isteyecek)";
-  document.getElementById('chat').innerHTML='<div class="msg bot">Merhaba! İlk mesajını gönderdiğinde konuya göre sohbetine isim vereceğim ve şifre belirlemeni isteyeceğim. 😊</div>';
+  document.getElementById('chat').innerHTML='<div class="msg bot">Merhaba! İlk mesajını gönderdiğinde sohbetine isim vereceğim ve şifre belirlemeni isteyeceğim. 😊</div>';
   cizListe();
 }
 
 function acSohbet(id){
   const s=getir().find(x=>x.id===id);if(!s||aktifId===id)return;
-  const g=prompt("🔒 '"+s.ad+"' sohbetini açmak için şifreyi gir:");if(g===null)return;
+  const g=prompt("🔒 '"+s.ad+"' için şifreyi gir:");if(g===null)return;
   if(g.trim()!==s.sifre)return alert("❌ Yanlış şifre!");
-  aktifId=s.id;bekleyenIlkSohbet=false;
+  aktifId=s.id;bekleyen=false;
   document.getElementById('baslik').innerText="🔓 Aktif Sohbet: "+s.ad+" (Kalıcı Korumalı)";
   cizMesaj(s.msj);cizListe();
 }
 
 function silSohbet(id){
   const l=getir(),s=l.find(x=>x.id===id);if(!s)return;
-  const g=prompt("🗑️ '"+s.ad+"' kalıcı olarak silinsin mi? Şifreyi gir:");if(g===null)return;
+  const g=prompt("🗑️ '"+s.ad+"' silinsin mi? Şifreyi gir:");if(g===null)return;
   if(g.trim()!==s.sifre)return alert("❌ Yanlış şifre!");
   kaydet(l.filter(x=>x.id!==id));aktifId===id?kilitle():cizListe();
 }
 
 function kilitle(){
-  aktifId=null;bekleyenIlkSohbet=true;
+  aktifId=null;bekleyen=true;
   document.getElementById('baslik').innerText="🔒 Sohbet Kilitlendi (Yeni sohbet için mesaj yazabilirsin)";
-  document.getElementById('chat').innerHTML='<div class="msg bot">🔒 Önceki sohbet kilitlendi ve sonsuza dek saklandı! Soldan seçip şifreni girebilir veya yeni mesaj yazabilirsin.</div>';
+  document.getElementById('chat').innerHTML='<div class="msg bot">🔒 Sohbet kilitlendi ve sonsuza dek saklandı!</div>';
   cizListe();
 }
 
@@ -166,18 +168,7 @@ async function uret(){
 function onizle(e){
   const f=e.target.files[0];if(!f)return;
   const rd=new FileReader();
-  rd.onload=()=>{
-    const img=new Image();
-    img.onload=()=>{
-      const c=document.createElement("canvas");c.width=512;c.height=512;
-      c.getContext("2d").drawImage(img,0,0,512,512);
-      const dataUrl=c.toDataURL("image/jpeg",0.9);
-      b64=dataUrl.split(',')[1];
-      const i=document.getElementById('onizlemeImg');i.src=dataUrl;i.style.display="inline-block";
-      document.getElementById('durum2').innerText="✅ Fotoğraf hazır! Ne dönüştürmek istediğini yaz.";
-    };
-    img.src=rd.result;
-  };
+  rd.onload=()=>{const img=new Image();img.onload=()=>{const c=document.createElement("canvas");c.width=512;c.height=512;c.getContext("2d").drawImage(img,0,0,512,512);const u=c.toDataURL("image/jpeg",0.9);b64=u.split(',')[1];const i=document.getElementById('onizlemeImg');i.src=u;i.style.display="inline-block";document.getElementById('durum2').innerText="✅ Fotoğraf hazır!";};img.src=rd.result;};
   rd.readAsDataURL(f);
 }
 
@@ -196,46 +187,44 @@ async function duzenleUret(){
 
 function indir(id,ad){const a=document.createElement("a");a.href=document.getElementById(id).src;a.download=ad;a.click()}
 
+async function sitedeVideoUret(){
+  const t=document.getElementById('videoMetin').value.trim(),d=document.getElementById('durum3'),cv=document.getElementById('vidTuval'),b=document.getElementById('indir3');
+  if(!t)return;if(vidTimer)clearInterval(vidTimer);cv.style.display="none";b.style.display="none";
+  d.innerText="🎬 Video sahnesi oluşturuluyor (3 kare çiziliyor)...";
+  const en=await cevir(t),kareler=[en+", wide shot, frame 1",en+", dynamic motion, zoom, frame 2",en+", epic finale, frame 3"];
+  try{
+    const son=await Promise.all(kareler.map(p=>fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tip:"resim",mesaj:p,model:"flux"})}).then(r=>r.json())));
+    const resimler=[];for(const s of son){if(s.resim){const im=new Image();im.src=s.resim;await new Promise(ok=>im.onload=ok);resimler.push(im);}}
+    if(!resimler.length)return d.innerText="⚠️ Tekrar dene.";
+    cv.style.display="inline-block";const ctx=cv.getContext("2d"),rec=new MediaRecorder(cv.captureStream(25),{mimeType:"video/webm"}),chunks=[];
+    rec.ondataavailable=e=>{if(e.data.size>0)chunks.push(e.data)};
+    rec.onstop=()=>{vidUrl=URL.createObjectURL(new Blob(chunks,{type:"video/webm"}));b.style.display="inline-block";d.innerText="✅ Video hazır!";};
+    rec.start();let adim=0;
+    vidTimer=setInterval(()=>{const idx=Math.floor(adim/30)%resimler.length,z=1+(adim%30)*0.004,w=512*z,h=512*z;ctx.clearRect(0,0,512,512);ctx.drawImage(resimler[idx],(512-w)/2,(512-h)/2,w,h);if(++adim===90&&rec.state==="recording")rec.stop();},40);
+  }catch(e){d.innerText="⚠️ Bağlantı hatası.";}
+}
+function videoIndir(){if(!vidUrl)return;const a=document.createElement("a");a.href=vidUrl;a.download="ai-video.webm";a.click()}
+
 function medyaSec(e){
-  const f=e.target.files[0];if(!f)return;
-  if(f.size>8*1024*1024)return document.getElementById('medyaBilgi').innerText="⚠️ 8 MB'dan küçük dosya seç!";
-  const rd=new FileReader();
-  rd.onload=()=>{medya=rd.result;medyaTur=f.type;document.getElementById('medyaBilgi').innerText="✅ Eklendi: "+f.name};
-  rd.readAsDataURL(f);
+  const f=e.target.files[0];if(!f)return;if(f.size>8*1024*1024)return document.getElementById('medyaBilgi').innerText="⚠️ 8 MB'dan küçük dosya seç!";
+  const rd=new FileReader();rd.onload=()=>{medya=rd.result;medyaTur=f.type;document.getElementById('medyaBilgi').innerText="✅ Eklendi: "+f.name};rd.readAsDataURL(f);
 }
 
 async function gonder(){
-  const inp=document.getElementById('soru'),c=document.getElementById('chat'),s=inp.value.trim();
-  if(!s&&!medya)return;
-  const mHtml=medya?(medyaTur.startsWith("video")?`<video src="${medya}" controls></video>`:`<img src="${medya}">`):"";
-  const gonderilenMetin=s||"[Görsel/Video]";
-  c.innerHTML+=`<div class="msg sen">${s||"Bunu incele"}${mHtml}</div>`;
-  ekleKayit("sen",gonderilenMetin);
-  inp.value="";const gMedya=medya;medya="";medyaTur="";
-  document.getElementById('medyaBilgi').innerText="";document.getElementById('medyaInp').value="";
+  const inp=document.getElementById('soru'),c=document.getElementById('chat'),s=inp.value.trim();if(!s&&!medya)return;
+  const mHtml=medya?(medyaTur.startsWith("video")?`<video src="${medya}" controls></video>`:`<img src="${medya}">`):"",gMetin=s||"[Görsel/Video]";
+  c.innerHTML+=`<div class="msg sen">${s||"Bunu incele"}${mHtml}</div>`;ekleKayit("sen",gMetin);
+  inp.value="";const gMedya=medya;medya="";medyaTur="";document.getElementById('medyaBilgi').innerText="";document.getElementById('medyaInp').value="";
   const id="b"+Date.now();c.innerHTML+=`<div class="msg bot" id="${id}">⏳ Yazıyor...</div>`;c.scrollTop=c.scrollHeight;
   try{
-    const [r, br] = await Promise.all([
-      fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tip:"sohbet",mesaj:s,medyaDataUrl:gMedya})}),
-      bekleyenIlkSohbet ? fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tip:"baslik",mesaj:s||"Görsel Analizi"})}) : Promise.resolve(null)
-    ]);
-    const data=await r.json();const y=data.cevap||"Tekrar sorar mısın?";
-    document.getElementById(id).innerText=y;
-    if(bekleyenIlkSohbet){
-      bekleyenIlkSohbet=false;
-      let aiBaslik="Sohbet "+new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
-      if(br){const bd=await br.json();if(bd.baslik)aiBaslik=bd.baslik.replace(/["'*#.:]/g,"").trim().slice(0,28);}
-      setTimeout(()=>{
-        const sifre=prompt("🤖 AI sohbetine '"+aiBaslik+"' adını verdi!\n🔒 Bu sohbeti sonsuza dek korumak için şifre belirle (Kaydetmek istemiyorsan İptal'e bas):");
-        if(sifre&&sifre.trim()){
-          const l=getir(),yeni={id:"s"+Date.now(),ad:aiBaslik,sifre:sifre.trim(),msj:[{k:"sen",t:gonderilenMetin},{k:"bot",t:y}]};
-          l.unshift(yeni);kaydet(l);aktifId=yeni.id;
-          document.getElementById('baslik').innerText="🔓 Aktif Sohbet: "+yeni.ad+" (Kalıcı Korumalı)";
-          cizListe();
-        }
-      }, 200);
-    }else{ekleKayit("bot",y);}
-  }catch(e){document.getElementById(id).innerText="Bağlantı hatası, tekrar dener misin?";}
+    const [r,br]=await Promise.all([fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tip:"sohbet",mesaj:s,medyaDataUrl:gMedya})}),bekleyen?fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tip:"baslik",mesaj:s||"Görsel Analizi"})}):Promise.resolve(null)]);
+    const data=await r.json(),y=data.cevap||"Tekrar sorar mısın?";document.getElementById(id).innerText=y;
+    if(bekleyen){
+      bekleyen=false;let ad="Sohbet "+new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
+      if(br){const bd=await br.json();if(bd.baslik)ad=bd.baslik.replace(/["'*#.:]/g,"").trim().slice(0,28);}
+      setTimeout(()=>{const sf=prompt("🤖 AI sohbetine '"+ad+"' adını verdi!\n🔒 Sonsuza dek korumak için şifre belirle:");if(sf&&sf.trim()){const l=getir(),yeni={id:"s"+Date.now(),ad,sifre:sf.trim(),msj:[{k:"sen",t:gMetin},{k:"bot",t:y}]};l.unshift(yeni);kaydet(l);aktifId=yeni.id;document.getElementById('baslik').innerText="🔓 Aktif Sohbet: "+ad+" (Kalıcı Korumalı)";cizListe();}},200);
+    }else ekleKayit("bot",y);
+  }catch(e){document.getElementById(id).innerText="Bağlantı hatası.";}
   c.scrollTop=c.scrollHeight;
 }
 cizListe();
