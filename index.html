@@ -34,6 +34,11 @@ img,video,canvas{max-width:100%;max-height:480px;border-radius:14px;margin-top:1
 .guncelleme-kutu{background:#0f172a;border:2px solid #38bdf8;border-radius:14px;padding:18px;text-align:left;max-width:900px;margin:auto}
 .guncelleme-item{border-bottom:1px solid #334155;padding:12px 0}
 .guncelleme-item:last-child{border-bottom:none}
+.oyun-alan{display:flex;gap:15px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.oyun-sutun{flex:1;min-width:260px;max-width:550px}
+.es-btn{width:100%;background:#0f172a;color:#fff;border:2px solid #38bdf8;padding:12px;border-radius:12px;margin-bottom:8px;cursor:pointer;font-size:15px;font-weight:bold;text-align:left}
+.es-btn.sec{background:#f59e0b;color:#0f172a;border-color:#fbbf24}
+.es-btn.dogru{background:#16a34a;border-color:#4ade80;cursor:default}
 .imza{margin-top:20px;padding:14px;background:#0f172a;border-radius:14px;border:2px solid #38bdf8;width:96%;max-width:1500px;margin-inline:auto}
 .imza span{color:#38bdf8;font-weight:bold}
 </style>
@@ -95,13 +100,24 @@ img,video,canvas{max-width:100%;max-height:480px;border-radius:14px;margin-top:1
 <div id="guncellemeler" class="bolum">
 <div class="guncelleme-kutu">
 <h2 style="color:#38bdf8;margin-top:0">📢 Atölye Yenilikleri & Güncellemeler</h2>
-<div class="guncelleme-item"><b style="color:#06b6d4">🎬 Sürüm 3.2 (En Yeni Güncelleme):</b> Her karenin bir öncekinin devamı olarak çizildiği 10 bağlantılı sahneden 60 karelik akıcı AI video üretme motoru eklendi!</div>
-<div class="guncelleme-item"><b style="color:#f43f5e">🧠 Sürüm 3.1 (Akıllı Cevap Modu):</b> Yapay zeka artık her konuyu örneklerle uzun ve detaylı anlatıyor; istersen <i>"kısa cevap ver"</i> yazarak özet yanıt alabilirsin.</div>
+<div class="guncelleme-item"><b style="color:#eab308">📓 Sürüm 3.4 (En Yeni Güncelleme):</b> Tüm 18 hafta için deftere yazıldığında tam 1 sayfa dolduran uzun ve detaylı ders notu oluşturucu eklendi!</div>
+<div class="guncelleme-item"><b style="color:#10b981">🎮 Sürüm 3.3 (5. Sınıf Eşleştirme Oyunu):</b> 5. Sınıf Bilişim Teknolojileri 1. Dönem tüm 18 haftanın konuları ve eşleştirme etkinlikleri eklendi.</div>
+<div class="guncelleme-item"><b style="color:#06b6d4">🎬 Sürüm 3.2 (60 Kare Bağlantılı Video):</b> 10 bağlantılı sahneden 60 karelik akıcı AI video üretme motoru eklendi.</div>
+<div class="guncelleme-item"><b style="color:#f43f5e">🧠 Sürüm 3.1 (Akıllı Cevap Modu):</b> Yapay zeka her konuyu uzun anlatır; <i>"kısa cevap ver"</i> yazınca özet yanıt verir.</div>
 <div class="guncelleme-item"><b style="color:#22c55e">🔒 Sürüm 3.0 (Kalıcı Şifreli Sohbetler):</b> Otomatik başlık oluşturan ve sonsuza dek saklanan şifreli sohbet geçmişi eklendi.</div>
-<div class="guncelleme-item"><b style="color:#38bdf8">👁️ Görsel & Video Analizi:</b> Sohbet bölümüne fotoğraf veya kısa video yükleyip yapay zekaya inceletebilirsin.</div>
-<div class="guncelleme-item"><b style="color:#a855f7">🪄 Akıllı Görsel Dönüştürücü:</b> Yüklediğin görselleri yazdığın komuta göre yeniden dönüştürme özelliği eklendi.</div>
 </div>
 </div>
+</div>
+<div class="kutu" style="margin-top:20px">
+<h2 style="color:#38bdf8;margin-top:0">🎮 5. Sınıf Bilişim Teknolojileri 1. Dönem Eşleştirme & Defter Notu</h2>
+<select id="haftaSec" style="width:92%;max-width:700px" onchange="haftaYukle()"></select>
+<div id="oyunDurum" class="durum">Soldan bir kavram seç, sonra sağdan doğru açıklamasını eşleştir! (Puan: 0)</div>
+<div class="oyun-alan">
+<div class="oyun-sutun" id="solSutun"></div>
+<div class="oyun-sutun" id="sagSutun"></div>
+</div>
+<button class="btn mor" style="margin-top:12px" onclick="defterNotuYaz()">📓 Bu Hafta İçin 1 Sayfalık Uzun Defter Notu Hazırla</button>
+<div id="defterNotu" style="background:#0f172a;border:2px dashed #fbbf24;border-radius:14px;padding:18px;margin-top:12px;text-align:left;max-width:950px;margin-inline:auto;line-height:1.6;white-space:pre-line;display:none"></div>
 </div>
 <div class="imza">💻 Hazırlayan: <span>A.İ.</span> • Sınıf: <span>5/D</span> • Öğretmen: <span>E.Ö.G.</span></div>
 <script>
@@ -192,13 +208,13 @@ async function sitedeVideoUret(){
   if(!t)return;if(vidTimer)clearInterval(vidTimer);cv.style.display="none";b.style.display="none";
   const en=await cevir(t),resimler=[];
   try{
-    d.innerText="🎬 Kare 1/10 çiziliyor (Başlangıç sahnesi)...";
+    d.innerText="🎬 Kare 1/10 çiziliyor...";
     const ilk=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tip:"resim",mesaj:en+", cinematic animation scene",model:"flux"})}).then(r=>r.json());
     if(!ilk.resim)return d.innerText="⚠️ Başlangıç karesi çizilemedi.";
     let sonB64=ilk.resim.split(',')[1];
     const im0=new Image();im0.src=ilk.resim;await new Promise(ok=>im0.onload=ok);resimler.push(im0);
     for(let k=2;k<=10;k++){
-      d.innerText=`🎬 Kare ${k}/10 çiziliyor (Önceki karenin devamı)...`;
+      d.innerText=`🎬 Kare ${k}/10 çiziliyor (Devam sahnesi)...`;
       const dev=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tip:"videoKare",mesaj:en,resimBase64:sonB64})}).then(r=>r.json());
       if(dev.resim){sonB64=dev.resim.split(',')[1];const im=new Image();im.src=dev.resim;await new Promise(ok=>im.onload=ok);resimler.push(im);}else break;
     }
@@ -233,7 +249,68 @@ async function gonder(){
   }catch(e){document.getElementById(id).innerText="Bağlantı hatası.";}
   c.scrollTop=c.scrollHeight;
 }
-cizListe();
+const HAFTALAR=[
+["1. Hafta: Bilişim Teknolojilerinin Önemi",[["Bilgi","İşlenmiş anlamlı veri"],["İletişim","Bilgi alışverişi"],["Teknoloji","Hayatı kolaylaştıran araçlar"]]],
+["2. Hafta: Bilişim Teknolojileri Kullanım Alanları",[["E-Devlet","Resmi kurum işlemleri"],["E-Okul","Not ve devamsızlık takibi"],["E-Ticaret","İnternetten alışveriş"]]],
+["3. Hafta: Teknoloji ve Sağlık",[["Ergonomi","Vücuda uygun çalışma düzeni"],["Göz Yorgunluğu","Ekrana uzun süre bakma sonucu"],["Duruş Bozukluğu","Yanlış oturma pozisyonu"]]],
+["4. Hafta: Bilgisayar Sistemleri (Donanım)",[["Donanım","Bilgisayarın elle tutulan parçaları"],["Anakart","Tüm parçaları birbirine bağlar"],["İşlemci (CPU)","Bilgisayarın beyni"]]],
+["5. Hafta: Giriş ve Çıkış Birimleri",[["Klavye","Giriş birimi (veri girer)"],["Yazıcı","Çıkış birimi (kağıda basar)"],["Dokunmatik Ekran","Hem giriş hem çıkış birimi"]]],
+["6. Hafta: Yazılım Türleri",[["İşletim Sistemi","Bilgisayarı yöneten ana yazılım"],["Uygulama Yazılımı","Oyun, çizim veya yazı programı"],["Açık Kaynak","Ücretsiz geliştirilebilen yazılım"]]],
+["7. Hafta: Dosya Yönetimi",[["Klasör","Dosyaları gruplamaya yarayan alan"],["Uzantı (.jpg/.mp4)","Dosyanın türünü gösterir"],["Geri Dönüşüm Kutusu","Silinen dosyaların beklediği yer"]]],
+["8. Hafta: Dijital Yurttaşlık",[["Dijital Ayak İzi","İnternette bıraktığımız tüm izler"],["Dijital Vatandaş","Teknolojiyi sorumlu kullanan kişi"],["Siber Zorbalık","Dijital ortamda zarar verme"]]],
+["9. Hafta: Bilişim Etiği ve Telif Hakları",[["Bilişim Etiği","İnternette uyulması gereken ahlak kuralları"],["Telif Hakkı","Eser sahibinin yasal hakkı"],["Korsan Yazılım","İzinsiz çoğaltılan program"]]],
+["10. Hafta: Gizlilik ve Bilgi Güvenliği",[["Güçlü Şifre","Harf, rakam ve sembol içeren parola"],["Kimlik Avı (Phishing)","Sahte mesajla şifre çalma tuzağı"],["2FA Doğrulama","İki aşamalı güvenlik kilidi"]]],
+["11. Hafta: Zararlı Yazılımlar",[["Virüs","Dosyalara bulaşıp bozan zararlı kod"],["Antivirüs","Zararlı yazılımları temizleyen program"],["Güvenlik Duvarı","İzinsiz ağ bağlantılarını engeller"]]],
+["12. Hafta: Bilgisayar Ağları",[["LAN (Yerel Ağ)","Okul veya ev içi küçük ağ"],["WAN (Geniş Ağ)","Şehirler/ülkeler arası büyük ağ (İnternet)"],["Modem","İnternet bağlantısı sağlayan cihaz"]]],
+["13. Hafta: Arama Motorları ve Güvenli Araştırma",[["Arama Motoru","İnternette bilgi bulma sitesi"],["Anahtar Kelime","Arama yaparken yazılan öz kelime"],["Güvenilir Kaynak",".gov.tr ve .edu.tr uzantılı siteler"]]],
+["14. Hafta: E-Posta ve İletişim Araçları",[["E-Posta (@)","Elektronik mektup adresi"],["Konu Satırı","E-postanın özet başlığı"],["Ek (Attachment)","Mesaja eklenen dosya"]]],
+["15. Hafta: Kelime İşlemci Programları",[["Kelime İşlemci","Metin yazma ve düzenleme programı"],["Kalın / İtalik","Yazı tipi biçimlendirme araçları"],["Sayfa Düzeni","Kenar boşluğu ve yönlendirme ayarları"]]],
+["16. Hafta: Sunu Hazırlama Programları",[["Slayt","Sunumun her bir sayfası"],["Animasyon","Nesnelere hareket verme efekti"],["Geçiş","Slaytlar arası değişim efekti"]]],
+["17. Hafta: Görsel ve Video İşleme",[["Piksel","Dijital görüntüyü oluşturan en küçük nokta"],["Çözünürlük","Görüntüdeki netlik ve piksel sayısı"],["Render","Videoyu son haline getirip kaydetme"]]],
+["18. Hafta: 1. Dönem Genel Değerlendirme",[["Yapay Zeka","İnsan gibi öğrenip üreten sistemler"],["Bulut Depolama","Dosyaları internet sunucusunda saklama"],["Algoritma","Bir işi çözmek için izlenen adımlar"]]]
+];
+
+let secSol=null,puan=0,eslesen=0;
+function haftaInit(){
+  const s=document.getElementById('haftaSec');
+  s.innerHTML=HAFTALAR.map((h,i)=>`<option value="${i}">${h[0]}</option>`).join("");
+  haftaYukle();
+}
+function haftaYukle(){
+  const idx=document.getElementById('haftaSec').value,ciftler=HAFTALAR[idx][1];
+  secSol=null;eslesen=0;document.getElementById('defterNotu').style.display="none";
+  document.getElementById('oyunDurum').innerText=`Soldan kavramı seç, sağdan açıklamasını bul! (Toplam Puan: ${puan})`;
+  const sol=ciftler.map((c,i)=>({t:c[0],id:i})),sag=ciftler.map((c,i)=>({t:c[1],id:i})).sort(()=>Math.random()-0.5);
+  document.getElementById('solSutun').innerHTML=sol.map(x=>`<button class="es-btn" id="sol_${x.id}" onclick="secKavram(${x.id})">🔹 ${x.t}</button>`).join("");
+  document.getElementById('sagSutun').innerHTML=sag.map(x=>`<button class="es-btn" id="sag_${x.id}" onclick="secAciklama(${x.id})">🔸 ${x.t}</button>`).join("");
+}
+function secKavram(id){
+  const b=document.getElementById('sol_'+id);if(b.classList.contains('dogru'))return;
+  document.querySelectorAll('#solSutun .es-btn').forEach(x=>x.classList.remove('sec'));
+  b.classList.add('sec');secSol=id;
+}
+function secAciklama(id){
+  if(secSol===null)return alert("Önce sol taraftan bir kavram seç!");
+  const sb=document.getElementById('sag_'+id),kb=document.getElementById('sol_'+secSol);
+  if(sb.classList.contains('dogru'))return;
+  if(secSol===id){
+    kb.classList.remove('sec');kb.classList.add('dogru');sb.classList.add('dogru');
+    secSol=null;puan+=10;eslesen++;
+    document.getElementById('oyunDurum').innerText=eslesen===3?`🎉 Tebrikler! Bu haftayı tamamladın! (Toplam Puan: ${puan})`:`✅ Doğru eşleştirme! +10 Puan (Toplam Puan: ${puan})`;
+  }else{
+    document.getElementById('oyunDurum').innerText=`❌ Yanlış eşleştirme, tekrar dene! (Toplam Puan: ${puan})`;
+  }
+}
+async function defterNotuYaz(){
+  const idx=document.getElementById('haftaSec').value,konu=HAFTALAR[idx][0],kutu=document.getElementById('defterNotu');
+  kutu.style.display="block";kutu.innerText="⏳ Yapay zeka bu hafta için 1 defter sayfası uzunluğunda detaylı ders notu hazırlıyor...";
+  try{
+    const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tip:"sohbet",mesaj:`5. sınıf Bilişim Teknolojileri dersi '${konu}' konusu için öğrencinin defterine yazabileceği, tam 1 defter sayfası kaplayacak uzunlukta (yaklaşık 250-300 kelime), ana başlıklı, alt maddeli, tanımlı ve günlük hayattan örnekli detaylı bir ders notu yaz.`})});
+    const d=await r.json();
+    kutu.innerHTML=`<b style="color:#fbbf24;font-size:18px">📓 DEFTER NOTU — ${konu}</b><hr style="border-color:#334155">`+(d.cevap||"Tekrar dener misin?");
+  }catch(e){kutu.innerText="⚠️ Bağlantı hatası, tekrar dene.";}
+}
+cizListe();haftaInit();
 </script>
 </body>
 </html>
