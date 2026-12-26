@@ -67,7 +67,7 @@ img,video,canvas{max-width:100%;max-height:480px;border-radius:14px;margin-top:1
 </div>
 <div id="vid" class="bolum">
 <input type="text" id="videoMetin" placeholder="Video sahnesi yaz (Örn: Uzayda yürüyen astronot)"><br>
-<button class="btn" onclick="sitedeVideoUret()">🎬 Sitede Video Üret</button>
+<button class="btn" onclick="sitedeVideoUret()">🎬 Sitede 60 Kare Video Üret</button>
 <button class="btn mor" onclick="git('videoMetin','app.pixverse.ai','durum3')">💎 PixVerse (Gerçek Video)</button>
 <div id="durum3" class="durum"></div>
 <canvas id="vidTuval" width="512" height="512"></canvas><br>
@@ -95,7 +95,7 @@ img,video,canvas{max-width:100%;max-height:480px;border-radius:14px;margin-top:1
 <div id="guncellemeler" class="bolum">
 <div class="guncelleme-kutu">
 <h2 style="color:#38bdf8;margin-top:0">📢 Atölye Yenilikleri & Güncellemeler</h2>
-<div class="guncelleme-item"><b style="color:#06b6d4">🎬 Sürüm 3.2 (En Yeni Güncelleme):</b> Dış siteye gitmeden doğrudan atölye içinde hareketli AI video sahneleri üretme ve indirme motoru eklendi!</div>
+<div class="guncelleme-item"><b style="color:#06b6d4">🎬 Sürüm 3.2 (En Yeni Güncelleme):</b> Her karenin bir öncekinin devamı olarak çizildiği 10 bağlantılı sahneden 60 karelik akıcı AI video üretme motoru eklendi!</div>
 <div class="guncelleme-item"><b style="color:#f43f5e">🧠 Sürüm 3.1 (Akıllı Cevap Modu):</b> Yapay zeka artık her konuyu örneklerle uzun ve detaylı anlatıyor; istersen <i>"kısa cevap ver"</i> yazarak özet yanıt alabilirsin.</div>
 <div class="guncelleme-item"><b style="color:#22c55e">🔒 Sürüm 3.0 (Kalıcı Şifreli Sohbetler):</b> Otomatik başlık oluşturan ve sonsuza dek saklanan şifreli sohbet geçmişi eklendi.</div>
 <div class="guncelleme-item"><b style="color:#38bdf8">👁️ Görsel & Video Analizi:</b> Sohbet bölümüne fotoğraf veya kısa video yükleyip yapay zekaya inceletebilirsin.</div>
@@ -190,17 +190,23 @@ function indir(id,ad){const a=document.createElement("a");a.href=document.getEle
 async function sitedeVideoUret(){
   const t=document.getElementById('videoMetin').value.trim(),d=document.getElementById('durum3'),cv=document.getElementById('vidTuval'),b=document.getElementById('indir3');
   if(!t)return;if(vidTimer)clearInterval(vidTimer);cv.style.display="none";b.style.display="none";
-  d.innerText="🎬 Video sahnesi oluşturuluyor (3 kare çiziliyor)...";
-  const en=await cevir(t),kareler=[en+", wide shot, frame 1",en+", dynamic motion, zoom, frame 2",en+", epic finale, frame 3"];
+  const en=await cevir(t),resimler=[];
   try{
-    const son=await Promise.all(kareler.map(p=>fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tip:"resim",mesaj:p,model:"flux"})}).then(r=>r.json())));
-    const resimler=[];for(const s of son){if(s.resim){const im=new Image();im.src=s.resim;await new Promise(ok=>im.onload=ok);resimler.push(im);}}
-    if(!resimler.length)return d.innerText="⚠️ Tekrar dene.";
-    cv.style.display="inline-block";const ctx=cv.getContext("2d"),rec=new MediaRecorder(cv.captureStream(25),{mimeType:"video/webm"}),chunks=[];
+    d.innerText="🎬 Kare 1/10 çiziliyor (Başlangıç sahnesi)...";
+    const ilk=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tip:"resim",mesaj:en+", cinematic animation scene",model:"flux"})}).then(r=>r.json());
+    if(!ilk.resim)return d.innerText="⚠️ Başlangıç karesi çizilemedi.";
+    let sonB64=ilk.resim.split(',')[1];
+    const im0=new Image();im0.src=ilk.resim;await new Promise(ok=>im0.onload=ok);resimler.push(im0);
+    for(let k=2;k<=10;k++){
+      d.innerText=`🎬 Kare ${k}/10 çiziliyor (Önceki karenin devamı)...`;
+      const dev=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tip:"videoKare",mesaj:en,resimBase64:sonB64})}).then(r=>r.json());
+      if(dev.resim){sonB64=dev.resim.split(',')[1];const im=new Image();im.src=dev.resim;await new Promise(ok=>im.onload=ok);resimler.push(im);}else break;
+    }
+    cv.style.display="inline-block";const ctx=cv.getContext("2d"),rec=new MediaRecorder(cv.captureStream(20),{mimeType:"video/webm"}),chunks=[];
     rec.ondataavailable=e=>{if(e.data.size>0)chunks.push(e.data)};
-    rec.onstop=()=>{vidUrl=URL.createObjectURL(new Blob(chunks,{type:"video/webm"}));b.style.display="inline-block";d.innerText="✅ Video hazır!";};
-    rec.start();let adim=0;
-    vidTimer=setInterval(()=>{const idx=Math.floor(adim/30)%resimler.length,z=1+(adim%30)*0.004,w=512*z,h=512*z;ctx.clearRect(0,0,512,512);ctx.drawImage(resimler[idx],(512-w)/2,(512-h)/2,w,h);if(++adim===90&&rec.state==="recording")rec.stop();},40);
+    rec.onstop=()=>{vidUrl=URL.createObjectURL(new Blob(chunks,{type:"video/webm"}));b.style.display="inline-block";d.innerText=`✅ ${resimler.length} bağlantılı sahneden 60 karelik video hazır!`;};
+    rec.start();let kare=0;
+    vidTimer=setInterval(()=>{const pos=(kare/60)*(resimler.length-1),idx=Math.min(Math.floor(pos),resimler.length-1),nxt=Math.min(idx+1,resimler.length-1),alf=pos-idx;ctx.globalAlpha=1;ctx.drawImage(resimler[idx],0,0,512,512);if(nxt!==idx){ctx.globalAlpha=alf;ctx.drawImage(resimler[nxt],0,0,512,512);}if(++kare>=60&&rec.state==="recording")rec.stop();},50);
   }catch(e){d.innerText="⚠️ Bağlantı hatası.";}
 }
 function videoIndir(){if(!vidUrl)return;const a=document.createElement("a");a.href=vidUrl;a.download="ai-video.webm";a.click()}
