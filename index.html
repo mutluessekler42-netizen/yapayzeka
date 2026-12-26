@@ -63,7 +63,7 @@ img,video{max-width:100%;max-height:500px;border-radius:14px;margin-top:12px;dis
 <div id="durum3" class="durum"></div>
 </div>
 <div id="sohbet" class="bolum">
-<div id="chat"><div class="msg bot">Merhaba! Milyonlarca bilgi arasından istediğini sorabilirsin! 😊</div></div>
+<div id="chat"><div class="msg bot">Merhaba! Ben senin yapay zeka asistanınım, istediğini sorabilirsin! 😊</div></div>
 <input type="text" id="soru" placeholder="Herhangi bir soru sor..." onkeypress="if(event.key==='Enter')gonder()">
 <button class="btn" onclick="gonder()">Gönder</button>
 </div>
@@ -129,15 +129,10 @@ async function duzenleUret(){
 
 function indir(id,ad){const el=document.getElementById(id);const a=document.createElement("a");a.href=el.src;a.download=ad;a.click()}
 
-async function ara(q){try{const temiz=q.replace(/nedir|kimdir|ne demek|anlat|\?/gi,"").trim();const sr=await fetch(H+"tr.wikipedia.org"+"/w/api.php?action=query&list=search&srsearch="+encodeURIComponent(temiz||q)+"&format=json&origin=*");const sd=await sr.json();if(sd.query&&sd.query.search.length>0){const baslik=sd.query.search[0].title;const r=await fetch(H+"tr.wikipedia.org"+"/api/rest_v1/page/summary/"+encodeURIComponent(baslik));const d=await r.json();if(d.extract)return "📚 "+baslik+": "+d.extract}}catch(e){}return null}
-
 async function gonder(){
   const inp=document.getElementById('soru'),c=document.getElementById('chat'),s=inp.value.trim();if(!s)return;
   c.innerHTML+='<div class="msg sen">'+s+'</div>';inp.value="";
   const id="b"+Date.now();c.innerHTML+='<div class="msg bot" id="'+id+'">⏳ Düşünüyor...</div>';c.scrollTop=c.scrollHeight;
-  if(s.toLowerCase()==="merhaba"){document.getElementById(id).innerText="Merhaba! Sana nasıl yardımcı olabilirim? 😊";return}
-  const bilgi=await ara(s);
-  if(bilgi){document.getElementById(id).innerText=bilgi;c.scrollTop=c.scrollHeight;return}
   try{
     const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tip:"sohbet",mesaj:s})});
     const data=await r.json();
