@@ -100,7 +100,8 @@ img,video,canvas{max-width:100%;max-height:480px;border-radius:14px;margin-top:1
 <div id="guncellemeler" class="bolum">
 <div class="guncelleme-kutu">
 <h2 style="color:#38bdf8;margin-top:0">📢 Atölye Yenilikleri & Güncellemeler</h2>
-<div class="guncelleme-item"><b style="color:#eab308">🎮 Sürüm 3.4 (En Yeni Güncelleme):</b> Yapay zeka destekli Kolay ➔ Mega Zor görselli eşleştirme arenası ve tüm 18 hafta için 1 sayfalık uzun defter notu oluşturucu eklendi!</div>
+<div class="guncelleme-item"><b style="color:#eab308">📄 Sürüm 3.5 (En Yeni Güncelleme):</b> Tüm 18 hafta için BilgeBT ve MEB müfredatı tarzında, yapay zeka destekli konu görselleri içeren beyaz LibreOffice Writer ders notu oluşturucu eklendi!</div>
+<div class="guncelleme-item"><b style="color:#10b981">🎮 Sürüm 3.4 (AI Eşleştirme Arenası):</b> Kolay ➔ Mega Zor seviyeli görselli bilişim eşleştirme oyunu eklendi.</div>
 <div class="guncelleme-item"><b style="color:#06b6d4">🎬 Sürüm 3.2 (60 Kare Bağlantılı Video):</b> 10 bağlantılı sahneden 60 karelik akıcı AI video üretme motoru eklendi.</div>
 <div class="guncelleme-item"><b style="color:#f43f5e">🧠 Sürüm 3.1 (Akıllı Cevap Modu):</b> Yapay zeka her konuyu uzun anlatır; <i>"kısa cevap ver"</i> yazınca özet yanıt verir.</div>
 <div class="guncelleme-item"><b style="color:#22c55e">🔒 Sürüm 3.0 (Kalıcı Şifreli Sohbetler):</b> Otomatik başlık oluşturan ve sonsuza dek saklanan şifreli sohbet geçmişi eklendi.</div>
@@ -122,13 +123,10 @@ img,video,canvas{max-width:100%;max-height:480px;border-radius:14px;margin-top:1
 </div>
 </div>
 <hr style="border-color:#334155;margin:20px 0">
-<h3 style="color:#fbbf24;margin-bottom:8px">📓 5. Sınıf Bilişim 1. Dönem 1 Sayfalık Defter Notu Oluşturucu</h3>
+<h3 style="color:#fbbf24;margin-bottom:8px">📄 5. Sınıf Bilişim 1. Dönem Tüm Haftalar & Görselli LibreOffice Ders Notu</h3>
 <select id="haftaSec" style="width:92%;max-width:700px"></select><br>
-<button class="btn mor" onclick="defterNotuYaz()">📓 Seçili Hafta İçin 1 Sayfalık Uzun Defter Notu Hazırla</button>
-<div id="defterNotu" style="background:#ffffff;color:#111827;font-family:'Liberation Sans','DejaVu Sans',Arial,sans-serif;border:1px solid #cbd5e1;box-shadow:0 10px 25px rgba(0,0,0,0.5);border-radius:4px;padding:35px 40px;margin-top:16px;text-align:left;max-width:820px;margin-inline:auto;line-height:1.7;display:none"></div>
-
-
-<div id="defterNotu" style="background:#0f172a;border:2px dashed #fbbf24;border-radius:14px;padding:18px;margin-top:12px;text-align:left;max-width:950px;margin-inline:auto;line-height:1.6;white-space:pre-line;display:none"></div>
+<button class="btn mor" onclick="defterNotuYaz()">📓 Seçili Haftayı Araştır & Görselli LibreOffice Belgesi Hazırla</button>
+<div id="defterNotu" style="background:#ffffff;color:#111827;font-family:'Liberation Sans','DejaVu Sans',Arial,sans-serif;border:1px solid #cbd5e1;box-shadow:0 10px 25px rgba(0,0,0,0.5);border-radius:4px;padding:35px 40px;margin-top:16px;text-align:left;max-width:850px;margin-inline:auto;line-height:1.7;display:none"></div>
 </div>
 <div class="imza">💻 Hazırlayan: <span>A.İ.</span> • Sınıf: <span>5/D</span> • Öğretmen: <span>E.Ö.G.</span></div>
 <script>
@@ -260,7 +258,7 @@ async function gonder(){
   }catch(e){document.getElementById(id).innerText="Bağlantı hatası.";}
   c.scrollTop=c.scrollHeight;
 }
-const HAFTALAR=["1. Hafta: Bilişim Teknolojilerinin Önemi","2. Hafta: Kullanım Alanları","3. Hafta: Teknoloji ve Sağlık","4. Hafta: Donanım Parçaları","5. Hafta: Giriş ve Çıkış Birimleri","6. Hafta: Yazılım Türleri","7. Hafta: Dosya ve Klasör Yönetimi","8. Hafta: Dijital Yurttaşlık","9. Hafta: Bilişim Etiği ve Telif Hakları","10. Hafta: Gizlilik ve Güçlü Şifreler","11. Hafta: Zararlı Yazılımlar ve Antivirüs","12. Hafta: Bilgisayar Ağları (LAN/WAN)","13. Hafta: Arama Motorları ve Güvenli Arama","14. Hafta: E-Posta Kullanımı","15. Hafta: Kelime İşlemci Programları","16. Hafta: Sunu Hazırlama Programları","17. Hafta: Görsel ve Video İşleme","18. Hafta: 1. Dönem Genel Değerlendirme"];
+const HAFTALAR=["1. Hafta: Bilişim Teknolojilerinin Önemi","2. Hafta: Bilişim Teknolojileri Kullanım Alanları","3. Hafta: Teknoloji ve Sağlık","4. Hafta: Bilgisayar Sistemleri ve Donanım Parçaları","5. Hafta: Giriş ve Çıkış Birimleri","6. Hafta: Yazılım Türleri (İşletim Sistemi ve Uygulamalar)","7. Hafta: Dosya ve Klasör Yönetimi","8. Hafta: Dijital Yurttaşlık ve Dijital Ayak İzi","9. Hafta: Bilişim Etiği ve Telif Hakları","10. Hafta: Gizlilik ve Bilgi Güvenliği (Güçlü Şifreler)","11. Hafta: Zararlı Yazılımlar ve Antivirüs","12. Hafta: Bilgisayar Ağları (LAN, WAN, Modem)","13. Hafta: Arama Motorları ve Güvenli Araştırma","14. Hafta: E-Posta ve İletişim Araçları","15. Hafta: Kelime İşlemci Programları (LibreOffice Writer)","16. Hafta: Sunu Hazırlama Programları (LibreOffice Impress)","17. Hafta: Görsel ve Video İşleme Temelleri","18. Hafta: 1. Dönem Genel Değerlendirme"];
 
 const ZORLUKLAR=[
   {ad:"🟢 Seviye 1: KOLAY (3 Çift)",renk:"#22c55e",adet:3,tarif:"çok temel ve kolay"},
@@ -343,12 +341,21 @@ function secAciklama(id){
 
 async function defterNotuYaz(){
   const idx=document.getElementById('haftaSec').value,konu=HAFTALAR[idx],kutu=document.getElementById('defterNotu');
-  kutu.style.display="block";kutu.innerText="⏳ Yapay zeka bu hafta için 1 defter sayfası uzunluğunda detaylı ders notu hazırlıyor...";
+  kutu.style.display="block";kutu.innerHTML="<div style='color:#1d4ed8;font-weight:bold'>🔍 BilgeBT & MEB 5. Sınıf Bilişim müfredatı araştırılıyor ve konu görselleri çiziliyor...</div>";
   try{
-    const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tip:"sohbet",mesaj:`5. sınıf Bilişim Teknolojileri dersi '${konu}' konusu için öğrencinin defterine yazabileceği, tam 1 defter sayfası kaplayacak uzunlukta (yaklaşık 250-300 kelime), ana başlıklı, alt maddeli, tanımlı ve günlük hayattan örnekli detaylı bir ders notu yaz.`})});
+    const enKonu=await cevir(konu);
+    const [r, g1, g2]=await Promise.all([
+      fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tip:"sohbet",mesaj:`BilgeBT ve MEB 5. sınıf Bilişim Teknolojileri müfredatına göre '${konu}' konusu için öğrencinin defterine yazabileceği, tam 1 defter sayfası kaplayacak uzunlukta (yaklaşık 250-300 kelime), bilgi dolu ders notu hazırla. Alt başlıkların başına [BASLIK] yaz, önemli kavramları **kalın** yap, maddelerin başına • koy.`})}),
+      fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tip:"resim",mesaj:enKonu+", clean educational infographic illustration for middle school computer science textbook, white background",model:"flux"})}).then(x=>x.json()).catch(()=>({})),
+      fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tip:"resim",mesaj:enKonu+", clear colorful classroom diagram showing how it works, educational poster",model:"flux"})}).then(x=>x.json()).catch(()=>({}))
+    ]);
     const d=await r.json();
-   <div id="defterNotu" style="background:#ffffff;color:#111827;font-family:'Liberation Sans','DejaVu Sans',Arial,sans-serif;border:1px solid #cbd5e1;box-shadow:0 10px 25px rgba(0,0,0,0.5);border-radius:4px;padding:35px 40px;margin-top:16px;text-align:left;max-width:820px;margin-inline:auto;line-height:1.7;display:none"></div>
-
+    let metin=(d.cevap||"Tekrar dener misin?")
+      .replace(/\[BASLIK\](.*)/g,"<h3 style='color:#b91c1c;border-bottom:1px solid #fca5a5;padding-bottom:3px;margin-top:16px;margin-bottom:6px;font-family:\"Liberation Serif\",Georgia,serif'>$1</h3>")
+      .replace(/\*\*(.*?)\*\*/g,"<b style='color:#1d4ed8'>$1</b>")
+      .replace(/\n/g,"<br>");
+    const gorselHtml=(g1.resim||g2.resim)?`<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:15px 0">${g1.resim?`<img src="${g1.resim}" style="display:inline-block;max-width:47%;max-height:210px;border:1px solid #cbd5e1;border-radius:8px">`:""}${g2.resim?`<img src="${g2.resim}" style="display:inline-block;max-width:47%;max-height:210px;border:1px solid #cbd5e1;border-radius:8px">`:""}</div>`:"";
+    kutu.innerHTML=`<div style="border-bottom:3px solid #1e3a8a;padding-bottom:10px;margin-bottom:15px;display:flex;justify-content:space-between;align-items:center"><span style="color:#1e3a8a;font-size:21px;font-weight:bold;font-family:'Liberation Serif',Georgia,serif">📄 ${konu}</span><span style="background:#dbeafe;color:#1e40af;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:bold">BilgeBT & MEB 5. Sınıf</span></div>${gorselHtml}<div style="font-size:15px">${metin}</div><div style="margin-top:20px;padding-top:8px;border-top:1px solid #e2e8f0;color:#64748b;font-size:12px;text-align:right">Hazırlayan: A.İ. • 5/D • LibreOffice Writer Formatı</div>`;
   }catch(e){kutu.innerText="⚠️ Bağlantı hatası, tekrar dene.";}
 }
 cizListe();haftaInit();
