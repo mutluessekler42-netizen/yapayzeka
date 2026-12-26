@@ -1,138 +1,146 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Yapay Zeka Görsel Atölyem</title>
-    <style>
-        body { font-family: sans-serif; background: #0f172a; color: white; text-align: center; padding: 25px; margin: 0; }
-        .kutu { background: #1e293b; padding: 25px; border-radius: 18px; max-width: 640px; margin: auto; border: 2px solid #38bdf8; box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
-        h1 { color: #38bdf8; margin-top: 0; }
-        p { color: #cbd5e1; font-size: 15px; }
-        input, select {
-            padding: 12px;
-            border-radius: 10px;
-            border: 2px solid #38bdf8;
-            background: #0f172a;
-            color: white;
-            font-size: 15px;
-            margin-bottom: 12px;
-        }
-        input { width: 88%; }
-        .secim-alani {
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-bottom: 12px;
-        }
-        select { width: 44%; cursor: pointer; }
-        .buton-grup {
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-        button { background: #22c55e; color: white; border: none; padding: 12px 22px; font-size: 15px; font-weight: bold; border-radius: 10px; cursor: pointer; transition: 0.2s; }
-        button:hover { transform: scale(1.03); }
-        .perchance-btn { background: linear-gradient(45deg, #a855f7, #ec4899); }
-        #durum { margin-top: 15px; color: #fbbf24; font-weight: bold; }
-        #ingilizceKutu { margin-top: 8px; color: #38bdf8; font-size: 14px; }
-        img { max-width: 100%; border-radius: 12px; margin-top: 15px; display: none; box-shadow: 0 5px 20px rgba(0,0,0,0.5); }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A.İ. | Yapay Zeka Atölyem</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:sans-serif;background:#090d16;color:#fff;text-align:center;padding:15px;margin:0}
+.kutu{background:#1e293b;padding:25px;border-radius:20px;width:96%;max-width:1500px;margin:auto;border:2px solid #38bdf8}
+h1{color:#38bdf8;font-size:34px;margin:0 0 15px 0}
+.tab{background:#0f172a;color:#fff;border:2px solid #38bdf8;padding:12px 20px;font-size:16px;border-radius:12px;cursor:pointer;font-weight:bold;margin:4px}
+.tab.aktif{background:#38bdf8;color:#0f172a}
+.bolum{display:none;margin-top:20px}
+.bolum.aktif{display:block}
+input[type=text],select{padding:14px;border-radius:12px;border:2px solid #38bdf8;background:#0f172a;color:#fff;font-size:16px;margin-bottom:10px}
+input[type=text]{width:92%}
+select{width:45%;margin:0 4px 10px 4px}
+.btn{background:#22c55e;color:#fff;border:none;padding:13px 24px;font-size:16px;font-weight:bold;border-radius:12px;cursor:pointer;margin:4px}
+.mor{background:#a855f7}
+.indir{background:#0284c7;display:none;margin-top:10px}
+.durum{margin-top:10px;color:#fbbf24;font-weight:bold;font-size:16px}
+img,video{max-width:100%;max-height:500px;border-radius:14px;margin-top:12px;display:none;border:2px solid #38bdf8}
+#chat{background:#0f172a;border:2px solid #38bdf8;border-radius:14px;height:360px;overflow-y:auto;padding:15px;text-align:left;margin-bottom:10px;font-size:16px}
+.msg{margin-bottom:8px;padding:10px 14px;border-radius:12px;max-width:82%}
+.sen{background:#38bdf8;color:#0f172a;margin-left:auto;font-weight:bold}
+.bot{background:#334155}
+.imza{margin-top:20px;padding:14px;font-size:16px;background:#0f172a;border-radius:14px;border:2px solid #38bdf8;width:96%;max-width:1500px;margin-left:auto;margin-right:auto}
+.imza span{color:#38bdf8;font-weight:bold}
+</style>
 </head>
 <body>
 <div class="kutu">
-    <h1>🎨 Yapay Zeka Görsel Atölyem</h1>
-    <p>Türkçe yaz; ister burada üret, ister Süper Kalite Modu ile kusursuz çizdir!</p>
-    
-    <input type="text" id="metin" placeholder="Örn: uzayda kaykay süren astronot kedi">
-    
-    <div class="secim-alani">
-        <select id="modelSec">
-            <option value="flux">🚀 Model: FLUX</option>
-            <option value="turbo">⚡ Model: Turbo (Hızlı)</option>
-            <option value="flux-realism">📸 Model: Gerçekçi</option>
-            <option value="flux-3d">🧊 Model: 3D</option>
-        </select>
-
-        <select id="tarzSec">
-            <option value=", 3d pixar style animation, vibrant colors, crisp details">🎬 Tarz: 3D Animasyon</option>
-            <option value=", photorealistic, 8k resolution, sharp focus">📷 Tarz: Gerçekçi Fotoğraf</option>
-            <option value=", digital art, colorful illustration, masterpiece">🎨 Tarz: Dijital Sanat</option>
-        </select>
-    </div>
-
-    <div class="buton-grup">
-        <button onclick="uret()">✨ Sitede Oluştur</button>
-        <button class="perchance-btn" onclick="perchanceAc()">💎 Süper Kalite (Perchance AI)</button>
-    </div>
-
-    <div id="durum"></div>
-    <div id="ingilizceKutu"></div>
-    <img id="resim" alt="Üretilen Görsel">
+<h1>🚀 Süper Yapay Zeka Atölyem</h1>
+<div>
+<button class="tab aktif" onclick="ac('cizim',this)">🎨 Görsel Oluştur</button>
+<button class="tab" onclick="ac('duzenle',this)">🪄 Görsel Düzenle</button>
+<button class="tab" onclick="ac('vid',this)">🎬 Gerçek Video</button>
+<button class="tab" onclick="ac('sohbet',this)">🤖 Bilgi & Sohbet</button>
 </div>
-
+<div id="cizim" class="bolum aktif">
+<input type="text" id="metin" placeholder="Ne çizmek istersin?"><br>
+<select id="mod"><option value="flux">🚀 FLUX (Süper Kalite)</option><option value="sdxl">⚡ Hızlı Çizim</option></select>
+<select id="tarz"><option value=", 3d pixar style">🎬 3D Animasyon</option><option value=", photorealistic, 8k">📷 Gerçekçi</option><option value=", digital art">🎨 Dijital Sanat</option></select><br>
+<button class="btn" onclick="uret()">✨ Oluştur</button>
+<button class="btn mor" onclick="git('metin','perchance.org/ai-text-to-image-generator','durum1')">💎 Perchance</button>
+<div id="durum1" class="durum"></div>
+<img id="resim1"><br>
+<button id="indir1" class="btn indir" onclick="indir('resim1','ai-gorsel.png')">⬇️ İndir</button>
+</div>
+<div id="duzenle" class="bolum">
+<input type="file" id="dosya" accept="image/*" onchange="onizle(event)"><br>
+<img id="onizlemeImg" style="max-height:200px"><br>
+<input type="text" id="duzenleMetin" placeholder="Fotoğrafta neyi değiştireyim?"><br>
+<button class="btn" onclick="duzenleUret()">🪄 Düzenle</button>
+<div id="durum2" class="durum"></div>
+<img id="resim2"><br>
+<button id="indir2" class="btn indir" onclick="indir('resim2','ai-duzenlenen.png')">⬇️ İndir</button>
+</div>
+<div id="vid" class="bolum">
+<input type="text" id="videoMetin" placeholder="Video sahnesi yaz"><br>
+<button class="btn mor" onclick="git('videoMetin','app.pixverse.ai','durum3')">🎬 PixVerse ile Video Üret</button>
+<div id="durum3" class="durum"></div>
+</div>
+<div id="sohbet" class="bolum">
+<div id="chat"><div class="msg bot">Merhaba! Milyonlarca bilgi arasından istediğini sorabilirsin! 😊</div></div>
+<input type="text" id="soru" placeholder="Herhangi bir soru sor..." onkeypress="if(event.key==='Enter')gonder()">
+<button class="btn" onclick="gonder()">Gönder</button>
+</div>
+</div>
+<div class="imza">💻 Hazırlayan: <span>A.İ.</span> • Sınıf: <span>5/D</span> • Öğretmen: <span>E.Ö.G.</span></div>
 <script>
-    async function cevirMetin(tr) {
-        let en = tr;
-        try {
-            const c1 = "https://";
-            const c2 = "api.mymemory.translated.net/get?q=";
-            const yanit = await fetch(c1 + c2 + encodeURIComponent(tr) + "&langpair=tr|en");
-            const veri = await yanit.json();
-            if (veri.responseStatus === 200 && veri.responseData && veri.responseData.translatedText) {
-                en = veri.responseData.translatedText;
-            }
-        } catch (e) {}
-        return en;
-    }
+const H="https://",TR=H+"api.mymemory.translated.net"+"/get?q=";let secilenDosyaBase64="";
+function ac(id,b){document.querySelectorAll('.bolum').forEach(x=>x.classList.remove('aktif'));document.querySelectorAll('.tab').forEach(x=>x.classList.remove('aktif'));document.getElementById(id).classList.add('aktif');b.classList.add('aktif')}
+async function cevir(t){try{const r=await fetch(TR+encodeURIComponent(t)+"&langpair=tr|en");const d=await r.json();if(d.responseStatus===200)return d.responseData.translatedText}catch(e){}return t}
+async function git(inpId,adres,dId){const t=document.getElementById(inpId).value.trim(),d=document.getElementById(dId);if(t){const en=await cevir(t);try{await navigator.clipboard.writeText(en);d.innerText="✅ Kopyalandı, açılan sayfaya yapıştır!"}catch(e){}}window.open(H+adres,"_blank")}
 
-    async function uret() {
-        const tr = document.getElementById('metin').value.trim();
-        const secilenModel = document.getElementById('modelSec').value;
-        const secilenTarz = document.getElementById('tarzSec').value;
-        const durum = document.getElementById('durum');
-        const resim = document.getElementById('resim');
-        const ingKutu = document.getElementById('ingilizceKutu');
+async function uret(){
+  const t=document.getElementById('metin').value.trim(),d=document.getElementById('durum1'),i=document.getElementById('resim1'),b=document.getElementById('indir1');
+  if(!t)return;
+  d.innerText="⏳ Yapay zeka çiziyor (Birkaç saniye)...";i.style.display="none";b.style.display="none";
+  const en=await cevir(t);
+  try{
+    const r=await fetch("/api/ai",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tip:"resim",mesaj:en+document.getElementById('tarz').value,model:document.getElementById('mod').value})});
+    const data=await r.json();
+    if(data.resim){
+      i.src=data.resim;
+      i.style.display="inline-block";
+      b.style.display="inline-block";
+      d.innerText="✅ Hazır!";
+    }else{d.innerText="⚠️ Hata oluştu, tekrar dene.";}
+  }catch(e){d.innerText="⚠️ Bağlantı hatası, tekrar dene.";}
+}
 
-        if (!tr) { durum.innerText = "Lütfen ne çizmek istediğini yaz!"; return; }
+function onizle(e){
+  const f=e.target.files[0];if(!f)return;
+  const i=document.getElementById('onizlemeImg');
+  const reader=new FileReader();
+  reader.onload=()=>{
+    secilenDosyaBase64=reader.result.split(',')[1];
+    i.src=reader.result;
+    i.style.display="inline-block";
+    document.getElementById('durum2').innerText="✅ Fotoğraf hazır!";
+  };
+  reader.readAsDataURL(f);
+}
 
-        durum.innerText = "⏳ Çevriliyor ve çiziliyor, lütfen bekle...";
-        resim.style.display = "none";
+async function duzenleUret(){
+  const t=document.getElementById('duzenleMetin').value.trim(),d=document.getElementById('durum2'),i=document.getElementById('resim2'),b=document.getElementById('indir2');
+  if(!secilenDosyaBase64){d.innerText="⚠️ Önce fotoğraf seç!";return}
+  if(!t){d.innerText="⚠️ Değişiklik yaz!";return}
+  d.innerText="⏳ Fotoğraf düzenleniyor...";i.style.display="none";b.style.display="none";
+  const en=await cevir(t);
+  try{
+    const r=await fetch("/api/ai",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tip:"duzenle",mesaj:en,resimBase64:secilenDosyaBase64})});
+    const data=await r.json();
+    if(data.resim){
+      i.src=data.resim;
+      i.style.display="inline-block";
+      b.style.display="inline-block";
+      d.innerText="✅ Düzenlendi!";
+    }else{d.innerText="⚠️ Tekrar dene.";}
+  }catch(e){d.innerText="⚠️ Hata oluştu.";}
+}
 
-        const en = await cevirMetin(tr);
-        ingKutu.innerText = "Çeviri: " + en;
+function indir(id,ad){const el=document.getElementById(id);const a=document.createElement("a");a.href=el.src;a.download=ad;a.click()}
 
-        const p1 = "https://";
-        const p2 = "image.pollinations.ai";
-        const p3 = "/prompt/";
-        const seed = Math.floor(Math.random() * 999999);
-        const tamAdres = p1 + p2 + p3 + encodeURIComponent(en + secilenTarz) + "?model=" + secilenModel + "&width=1024&height=1024&nologo=true&seed=" + seed;
+async function ara(q){try{const temiz=q.replace(/nedir|kimdir|ne demek|anlat|\?/gi,"").trim();const sr=await fetch(H+"tr.wikipedia.org"+"/w/api.php?action=query&list=search&srsearch="+encodeURIComponent(temiz||q)+"&format=json&origin=*");const sd=await sr.json();if(sd.query&&sd.query.search.length>0){const baslik=sd.query.search[0].title;const r=await fetch(H+"tr.wikipedia.org"+"/api/rest_v1/page/summary/"+encodeURIComponent(baslik));const d=await r.json();if(d.extract)return "📚 "+baslik+": "+d.extract}}catch(e){}return null}
 
-        resim.onload = function() {
-            durum.innerText = "✅ Görselin hazır!";
-            resim.style.display = "block";
-        };
-        resim.onerror = function() {
-            durum.innerText = "⏳ Sunucu yoğun, Süper Kalite butonunu deneyebilirsin.";
-        };
-        resim.src = tamAdres;
-    }
-
-    async function perchanceAc() {
-        const tr = document.getElementById('metin').value.trim();
-        const durum = document.getElementById('durum');
-        if (tr) {
-            durum.innerText = "⏳ İngilizceye çevrilip kopyalanıyor...";
-            const en = await cevirMetin(tr);
-            try { await navigator.clipboard.writeText(en); } catch (e) {}
-            durum.innerText = "✅ İngilizcesi kopyalandı! Açılan sayfaya yapıştır (Ctrl+V).";
-        }
-        const u1 = "https://";
-        const u2 = "perchance.org/ai-text-to-image-generator";
-        window.open(u1 + u2, "_blank");
-    }
+async function gonder(){
+  const inp=document.getElementById('soru'),c=document.getElementById('chat'),s=inp.value.trim();if(!s)return;
+  c.innerHTML+='<div class="msg sen">'+s+'</div>';inp.value="";
+  const id="b"+Date.now();c.innerHTML+='<div class="msg bot" id="'+id+'">⏳ Düşünüyor...</div>';c.scrollTop=c.scrollHeight;
+  if(s.toLowerCase()==="merhaba"){document.getElementById(id).innerText="Merhaba! Sana nasıl yardımcı olabilirim? 😊";return}
+  const bilgi=await ara(s);
+  if(bilgi){document.getElementById(id).innerText=bilgi;c.scrollTop=c.scrollHeight;return}
+  try{
+    const r=await fetch("/api/ai",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tip:"sohbet",mesaj:s})});
+    const data=await r.json();
+    document.getElementById(id).innerText=data.cevap||"Tekrar sorar mısın?";
+  }catch(e){document.getElementById(id).innerText="Bağlantı hatası, tekrar dener misin?";}
+  c.scrollTop=c.scrollHeight;
+}
 </script>
 </body>
 </html>
