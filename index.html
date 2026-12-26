@@ -9,7 +9,7 @@
 body{font-family:sans-serif;background:#090d16;color:#fff;text-align:center;padding:15px;margin:0}
 .kutu{background:#1e293b;padding:25px;border-radius:20px;width:96%;max-width:1500px;margin:auto;border:2px solid #38bdf8}
 h1{color:#38bdf8;font-size:32px;margin:0 0 15px 0}
-.tab{background:#0f172a;color:#fff;border:2px solid #38bdf8;padding:12px 18px;font-size:15px;border-radius:12px;cursor:pointer;font-weight:bold;margin:4px}
+.tab{background:#0f172a;color:#fff;border:2px solid #38bdf8;padding:12px 16px;font-size:15px;border-radius:12px;cursor:pointer;font-weight:bold;margin:4px}
 .tab.aktif{background:#38bdf8;color:#0f172a}
 .bolum{display:none;margin-top:20px}
 .bolum.aktif{display:block}
@@ -31,6 +31,9 @@ img,video{max-width:100%;max-height:480px;border-radius:14px;margin-top:12px;dis
 .msg img,.msg video{display:block;max-height:180px;margin-top:6px}
 .sen{background:#38bdf8;color:#0f172a;margin-left:auto;font-weight:bold}
 .bot{background:#334155}
+.guncelleme-kutu{background:#0f172a;border:2px solid #38bdf8;border-radius:14px;padding:18px;text-align:left;max-width:900px;margin:auto}
+.guncelleme-item{border-bottom:1px solid #334155;padding:12px 0}
+.guncelleme-item:last-child{border-bottom:none}
 .imza{margin-top:20px;padding:14px;background:#0f172a;border-radius:14px;border:2px solid #38bdf8;width:96%;max-width:1500px;margin-inline:auto}
 .imza span{color:#38bdf8;font-weight:bold}
 </style>
@@ -43,6 +46,7 @@ img,video{max-width:100%;max-height:480px;border-radius:14px;margin-top:12px;dis
 <button class="tab" onclick="ac('duzenle',this)">🪄 Görsel Düzenle</button>
 <button class="tab" onclick="ac('vid',this)">🎬 Gerçek Video</button>
 <button class="tab" onclick="ac('sohbet',this)">🤖 Bilgi & Sohbet</button>
+<button class="tab" onclick="ac('guncellemeler',this)">📢 Güncellemeler</button>
 </div>
 <div id="cizim" class="bolum aktif">
 <input type="text" id="metin" placeholder="Ne çizmek istersin?"><br>
@@ -71,12 +75,12 @@ img,video{max-width:100%;max-height:480px;border-radius:14px;margin-top:12px;dis
 <div class="gecmis-panel">
 <button class="btn" style="width:100%;margin:0 0 6px 0" onclick="yeniSohbet()">➕ Şifreli Yeni Sohbet</button>
 <button class="btn kirmizi" style="width:100%;margin:0 0 10px 0;padding:8px" onclick="kilitle()">🔒 Sohbeti Kilitle</button>
-<div style="font-weight:bold;color:#38bdf8;margin-bottom:6px">📂 Kayıtlı Sohbetler:</div>
+<div style="font-weight:bold;color:#38bdf8;margin-bottom:6px">📂 Kalıcı Kilitli Sohbetler:</div>
 <div id="liste"></div>
 </div>
 <div class="sohbet-panel">
 <div id="baslik" style="font-weight:bold;color:#fbbf24;margin-bottom:6px">🔓 Misafir Sohbeti (Kaydedilmez)</div>
-<div id="chat"><div class="msg bot">Merhaba! Geçmişini gizli tutmak istersen soldan "➕ Şifreli Yeni Sohbet" oluştur! 😊</div></div>
+<div id="chat"><div class="msg bot">Merhaba! Kilitli sohbetlerin bu bilgisayarda sonsuza dek saklanır. Soldan "➕ Şifreli Yeni Sohbet" oluşturabilirsin! 😊</div></div>
 <input type="file" id="medyaInp" accept="image/*,video/*" style="display:none" onchange="medyaSec(event)">
 <div id="medyaBilgi" style="color:#fbbf24;font-weight:bold;margin-bottom:6px"></div>
 <input type="text" id="soru" style="width:100%" placeholder="Soru sor veya görsel/video yükle..." onkeypress="if(event.key==='Enter')gonder()">
@@ -85,52 +89,61 @@ img,video{max-width:100%;max-height:480px;border-radius:14px;margin-top:12px;dis
 </div>
 </div>
 </div>
+<div id="guncellemeler" class="bolum">
+<div class="guncelleme-kutu">
+<h2 style="color:#38bdf8;margin-top:0">📢 Atölye Yenilikleri & Güncellemeler</h2>
+<div class="guncelleme-item"><b style="color:#22c55e">✨ Sürüm 3.0 (Son Güncelleme):</b> Kalıcı şifreli sohbet geçmişi eklendi! Oluşturduğun kilitli sohbetler sonsuza dek saklanır ve sadece şifresini bilenler açabilir.</div>
+<div class="guncelleme-item"><b style="color:#38bdf8">👁️ Görsel & Video Analizi:</b> Artık sohbet bölümüne fotoğraf veya kısa video yükleyip yapay zekaya inceletebilir ve sorular sorabilirsin.</div>
+<div class="guncelleme-item"><b style="color:#a855f7">🪄 Akıllı Görsel Dönüştürücü:</b> Yüklediğin görselleri yazdığın komuta göre (örneğin çizgi film veya uzay teması) yeniden dönüştürme özelliği eklendi.</div>
+<div class="guncelleme-item"><b style="color:#fbbf24">🚀 Süper Hızlı FLUX Motoru:</b> Saniyeler içinde yüksek kaliteli görseller üreten yeni yapay zeka altyapısına geçildi.</div>
+</div>
+</div>
 </div>
 <div class="imza">💻 Hazırlayan: <span>A.İ.</span> • Sınıf: <span>5/D</span> • Öğretmen: <span>E.Ö.G.</span></div>
 <script>
 const H="https://",TR=H+"api.mymemory.translated.net/get?q=";
 const API=H+["square-star-0218","mutluessekler42","workers","dev"].join(".");
-let b64="",medya="",medyaTur="",aktifId=null;
+let b64="",medya="",medyaTur="",aktifId=null,bekleyenIlkSohbet=false;
 
 function ac(id,b){document.querySelectorAll('.bolum,.tab').forEach(x=>x.classList.remove('aktif'));document.getElementById(id).classList.add('aktif');b.classList.add('aktif');if(id==='sohbet')cizListe()}
 async function cevir(t){try{const r=await fetch(TR+encodeURIComponent(t)+"&langpair=tr|en");const d=await r.json();if(d.responseStatus===200)return d.responseData.translatedText}catch(e){}return t}
 async function git(id,adr,dId){const t=document.getElementById(id).value.trim(),d=document.getElementById(dId);if(t){const en=await cevir(t);try{await navigator.clipboard.writeText(en);d.innerText="✅ Kopyalandı, yapıştır!"}catch(e){}}window.open(H+adr,"_blank")}
 
-function getir(){try{return JSON.parse(localStorage.getItem("ai_sohbet")||"[]")}catch(e){return[]}}
-function kaydet(l){try{localStorage.setItem("ai_sohbet",JSON.stringify(l))}catch(e){alert("Hafıza doldu, eski sohbet sil!")}}
+function getir(){try{return JSON.parse(localStorage.getItem("ai_kalici_sohbet")||"[]")}catch(e){return[]}}
+function kaydet(l){try{localStorage.setItem("ai_kalici_sohbet",JSON.stringify(l))}catch(e){alert("Hafıza doldu, eski sohbet sil!")}}
 
 function cizListe(){
   const l=getir(),k=document.getElementById('liste');
-  k.innerHTML=l.length?l.map(s=>`<div class="kart ${s.id===aktifId?'secili':''}" onclick="acSohbet('${s.id}')"><span>${s.id===aktifId?'🔓':'🔒'} ${s.ad}</span><span onclick="event.stopPropagation();silSohbet('${s.id}')" style="color:#f87171">🗑️</span></div>`).join(""):'<div style="color:#94a3b8;font-size:14px">Henüz kayıtlı sohbet yok.</div>';
+  k.innerHTML=l.length?l.map(s=>`<div class="kart ${s.id===aktifId?'secili':''}" onclick="acSohbet('${s.id}')"><span>${s.id===aktifId?'🔓':'🔒'} ${s.ad}</span><span onclick="event.stopPropagation();silSohbet('${s.id}')" style="color:#f87171">🗑️</span></div>`).join(""):'<div style="color:#94a3b8;font-size:14px">Henüz kilitli sohbet yok.</div>';
 }
 
 function yeniSohbet(){
-  const ad=prompt("Sohbete isim ver (Örn: A.İ. Ödev):");if(!ad||!ad.trim())return;
-  const sifre=prompt("Bu sohbet için gizli şifre belirle:");if(!sifre||!sifre.trim())return alert("Şifre boş olamaz!");
-  const l=getir(),y={id:"s"+Date.now(),ad:ad.trim(),sifre:sifre.trim(),msj:[{k:"bot",t:"Merhaba! Bu sohbet şifrenle korunuyor. 🔒😊"}]};
-  l.unshift(y);kaydet(l);aktifId=y.id;
-  document.getElementById('baslik').innerText="🔓 Aktif Sohbet: "+y.ad;
-  cizMesaj(y.msj);cizListe();
+  aktifId=null;bekleyenIlkSohbet=true;
+  document.getElementById('baslik').innerText="✨ Yeni Sohbet (İlk mesajını yaz, AI isim verip şifre isteyecek)";
+  document.getElementById('chat').innerHTML='<div class="msg bot">Merhaba! İlk mesajını gönderdiğinde konuya göre sohbetine isim vereceğim ve şifre belirlemeni isteyeceğim. 😊</div>';
+  cizListe();
 }
 
 function acSohbet(id){
   const s=getir().find(x=>x.id===id);if(!s||aktifId===id)return;
-  const g=prompt("🔒 '"+s.ad+"' için şifreyi gir:");if(g===null)return;
+  const g=prompt("🔒 '"+s.ad+"' sohbetini açmak için şifreyi gir:");if(g===null)return;
   if(g.trim()!==s.sifre)return alert("❌ Yanlış şifre!");
-  aktifId=s.id;document.getElementById('baslik').innerText="🔓 Aktif Sohbet: "+s.ad;
+  aktifId=s.id;bekleyenIlkSohbet=false;
+  document.getElementById('baslik').innerText="🔓 Aktif Sohbet: "+s.ad+" (Kalıcı Korumalı)";
   cizMesaj(s.msj);cizListe();
 }
 
 function silSohbet(id){
   const l=getir(),s=l.find(x=>x.id===id);if(!s)return;
-  const g=prompt("🗑️ '"+s.ad+"' silinsin mi? Şifreyi gir:");if(g===null)return;
+  const g=prompt("🗑️ '"+s.ad+"' kalıcı olarak silinsin mi? Şifreyi gir:");if(g===null)return;
   if(g.trim()!==s.sifre)return alert("❌ Yanlış şifre!");
   kaydet(l.filter(x=>x.id!==id));aktifId===id?kilitle():cizListe();
 }
 
 function kilitle(){
-  aktifId=null;document.getElementById('baslik').innerText="🔓 Misafir Sohbeti (Kaydedilmez)";
-  document.getElementById('chat').innerHTML='<div class="msg bot">🔒 Sohbet kilitlendi! Soldan şifreli sohbetini seçip şifreni girebilirsin.</div>';
+  aktifId=null;bekleyenIlkSohbet=false;
+  document.getElementById('baslik').innerText="🔓 Misafir Sohbeti (Kaydedilmez)";
+  document.getElementById('chat').innerHTML='<div class="msg bot">🔒 Sohbet kilitlendi ve sonsuza dek saklandı! Soldan seçip şifreni girerek devam edebilirsin.</div>';
   cizListe();
 }
 
@@ -194,15 +207,32 @@ async function gonder(){
   const inp=document.getElementById('soru'),c=document.getElementById('chat'),s=inp.value.trim();
   if(!s&&!medya)return;
   const mHtml=medya?(medyaTur.startsWith("video")?`<video src="${medya}" controls></video>`:`<img src="${medya}">`):"";
+  const gonderilenMetin=s||"[Görsel/Video]";
   c.innerHTML+=`<div class="msg sen">${s||"Bunu incele"}${mHtml}</div>`;
-  ekleKayit("sen",s||"[Görsel/Video]");
+  ekleKayit("sen",gonderilenMetin);
   inp.value="";const gMedya=medya;medya="";medyaTur="";
   document.getElementById('medyaBilgi').innerText="";document.getElementById('medyaInp').value="";
   const id="b"+Date.now();c.innerHTML+=`<div class="msg bot" id="${id}">⏳ Düşünüyor...</div>`;c.scrollTop=c.scrollHeight;
   try{
     const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tip:"sohbet",mesaj:s,medyaDataUrl:gMedya})});
     const data=await r.json();const y=data.cevap||"Tekrar sorar mısın?";
-    document.getElementById(id).innerText=y;ekleKayit("bot",y);
+    document.getElementById(id).innerText=y;
+    if(bekleyenIlkSohbet){
+      bekleyenIlkSohbet=false;
+      let aiBaslik="Sohbet "+new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
+      try{
+        const br=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tip:"sohbet",mesaj:"Bu mesaja en fazla 3 kelimelik çok kısa Türkçe bir sohbet başlığı bul, sadece başlığı yaz tırnak koyma: "+(s||"Görsel Analizi")})});
+        const bd=await br.json();
+        if(bd.cevap)aiBaslik=bd.cevap.replace(/["'*#]/g,"").trim().slice(0,28);
+      }catch(ex){}
+      const sifre=prompt("🤖 AI sohbetine '"+aiBaslik+"' adını verdi!\n🔒 Bu sohbeti sonsuza dek korumak için bir şifre belirle:");
+      if(sifre&&sifre.trim()){
+        const l=getir(),yeni={id:"s"+Date.now(),ad:aiBaslik,sifre:sifre.trim(),msj:[{k:"sen",t:gonderilenMetin},{k:"bot",t:y}]};
+        l.unshift(yeni);kaydet(l);aktifId=yeni.id;
+        document.getElementById('baslik').innerText="🔓 Aktif Sohbet: "+yeni.ad+" (Kalıcı Korumalı)";
+        cizListe();
+      }
+    }else{ekleKayit("bot",y);}
   }catch(e){document.getElementById(id).innerText="Bağlantı hatası, tekrar dener misin?";}
   c.scrollTop=c.scrollHeight;
 }
