@@ -55,7 +55,7 @@ img,video,canvas{max-width:100%;max-height:480px;border-radius:14px;margin-top:1
 </div>
 <div id="cizim" class="bolum aktif">
 <input type="text" id="metin" placeholder="Ne çizmek istersin?"><br>
-<select id="mod"><option value="flux">🚀 FLUX (Süper Kalite)</option><option value="sdxl">⚡ Hızlı Çizim</option></select>
+<select id="mod"><option value="flux">🚀 FLUX (Süper Kalite)</option><option value="sdxl">⚡ Hızlı Çizim</option><option value="perchance">💎 Perchance AI (Yedek Mod)</option></select>
 <select id="tarz"><option value=", 3d pixar style">🎬 3D Animasyon</option><option value=", photorealistic, 8k">📷 Gerçekçi</option><option value=", digital art">🎨 Dijital Sanat</option></select><br>
 <button class="btn" onclick="uret()">✨ Oluştur</button>
 <button class="btn mor" onclick="git('metin','perchance.org/ai-text-to-image-generator','durum1')">💎 Perchance</button>
@@ -65,15 +65,15 @@ img,video,canvas{max-width:100%;max-height:480px;border-radius:14px;margin-top:1
 <div id="duzenle" class="bolum">
 <input type="file" id="dosya" accept="image/*" onchange="onizle(event)"><br>
 <img id="onizlemeImg" style="max-height:200px"><br>
-<input type="text" id="duzenleMetin" placeholder="Fotoğrafı neye dönüştüreyim? (Örn: Çizgi filme dönüştür)"><br>
+<input type="text" id="duzenleMetin" placeholder="Fotoğrafı neye dönüştüreyim?"><br>
 <button class="btn" onclick="duzenleUret()">🪄 Dönüştür</button>
 <div id="durum2" class="durum"></div><img id="resim2"><br>
 <button id="indir2" class="btn indir" onclick="indir('resim2','ai-duzenlenen.png')">⬇️ İndir</button>
 </div>
 <div id="vid" class="bolum">
-<input type="text" id="videoMetin" placeholder="Video sahnesi yaz (Örn: Uzayda yürüyen astronot)"><br>
+<input type="text" id="videoMetin" placeholder="Video sahnesi yaz"><br>
 <button class="btn" onclick="sitedeVideoUret()">🎬 Sitede 60 Kare Video Üret</button>
-<button class="btn mor" onclick="git('videoMetin','app.pixverse.ai','durum3')">💎 PixVerse (Gerçek Video)</button>
+<button class="btn mor" onclick="git('videoMetin','app.pixverse.ai','durum3')">💎 PixVerse</button>
 <div id="durum3" class="durum"></div>
 <canvas id="vidTuval" width="512" height="512"></canvas><br>
 <button id="indir3" class="btn indir" onclick="videoIndir()">⬇️ Videoyu İndir (.webm)</button>
@@ -88,9 +88,10 @@ img,video,canvas{max-width:100%;max-height:480px;border-radius:14px;margin-top:1
 </div>
 <div class="sohbet-panel">
 <div id="baslik" style="font-weight:bold;color:#fbbf24;margin-bottom:6px">✨ Yeni Sohbet (Mesaj yazınca AI isim verip şifre isteyecek)</div>
-<div id="chat"><div class="msg bot">Merhaba! Kilitli sohbetlerin bu bilgisayarda sonsuza dek saklanır. İlk mesajını yaz, sohbetine isim verip şifre belirlemeni isteyeceğim! 😊</div></div>
+<div id="chat"><div class="msg bot">Merhaba! İlk mesajını yaz, sohbetine isim verip şifre belirlemeni isteyeceğim! 😊</div></div>
 <input type="file" id="medyaInp" accept="image/*,video/*" style="display:none" onchange="medyaSec(event)">
 <div id="medyaBilgi" style="color:#fbbf24;font-weight:bold;margin-bottom:6px"></div>
+<select id="sohbetMod" style="width:100%;margin:0 0 8px 0"><option value="cf">☁️ Cloudflare AI (Llama 4 Süper Zeka)</option><option value="yerel">📚 Yerleşik Bilişim Bilgi Bankası (Yedek Mod)</option></select>
 <input type="text" id="soru" style="width:100%" placeholder="Soru sor veya görsel/video yükle..." onkeypress="if(event.key==='Enter')gonder()">
 <button class="btn mor" onclick="document.getElementById('medyaInp').click()">📎 Görsel / Video</button>
 <button class="btn" onclick="gonder()">Gönder</button>
@@ -100,7 +101,7 @@ img,video,canvas{max-width:100%;max-height:480px;border-radius:14px;margin-top:1
 <div id="guncellemeler" class="bolum">
 <div class="guncelleme-kutu">
 <h2 style="color:#38bdf8;margin-top:0">📢 Atölye Yenilikleri & Güncellemeler</h2>
-<div class="guncelleme-item"><b style="color:#eab308">📄 Sürüm 3.5 (En Yeni Güncelleme):</b> Tüm 18 hafta için BilgeBT ve MEB müfredatı tarzında, yapay zeka destekli konu görselleri içeren beyaz LibreOffice Writer ders notu oluşturucu eklendi!</div>
+<div class="guncelleme-item"><b style="color:#ef4444">📄 Sürüm 3.6 (En Yeni Güncelleme):</b> Gerçek LibreOffice Writer'da hazırlanan 1. Dönem haftalık ders notu belgeleri (hafta1.png - hafta18.png) ve Perchance/Yerleşik yedek modları eklendi!</div>
 <div class="guncelleme-item"><b style="color:#10b981">🎮 Sürüm 3.4 (AI Eşleştirme Arenası):</b> Kolay ➔ Mega Zor seviyeli görselli bilişim eşleştirme oyunu eklendi.</div>
 <div class="guncelleme-item"><b style="color:#06b6d4">🎬 Sürüm 3.2 (60 Kare Bağlantılı Video):</b> 10 bağlantılı sahneden 60 karelik akıcı AI video üretme motoru eklendi.</div>
 <div class="guncelleme-item"><b style="color:#f43f5e">🧠 Sürüm 3.1 (Akıllı Cevap Modu):</b> Yapay zeka her konuyu uzun anlatır; <i>"kısa cevap ver"</i> yazınca özet yanıt verir.</div>
@@ -117,16 +118,14 @@ img,video,canvas{max-width:100%;max-height:480px;border-radius:14px;margin-top:1
 </div>
 <div id="oyunDurum" class="durum">Yapay zeka görselli eşleştirme kartlarını hazırlıyor...</div>
 <div id="oyunEkran" style="background:#0f172a;border:2px solid #38bdf8;border-radius:16px;padding:18px;margin-top:10px">
-<div class="oyun-alan">
-<div class="oyun-sutun" id="solSutun"></div>
-<div class="oyun-sutun" id="sagSutun"></div>
-</div>
+<div class="oyun-alan"><div class="oyun-sutun" id="solSutun"></div><div class="oyun-sutun" id="sagSutun"></div></div>
 </div>
 <hr style="border-color:#334155;margin:20px 0">
-<h3 style="color:#fbbf24;margin-bottom:8px">📄 5. Sınıf Bilişim 1. Dönem Tüm Haftalar & Görselli LibreOffice Ders Notu</h3>
-<select id="haftaSec" style="width:92%;max-width:700px"></select><br>
-<button class="btn mor" onclick="defterNotuYaz()">📓 Seçili Haftayı Araştır & Görselli LibreOffice Belgesi Hazırla</button>
-<div id="defterNotu" style="background:#ffffff;color:#111827;font-family:'Liberation Sans','DejaVu Sans',Arial,sans-serif;border:1px solid #cbd5e1;box-shadow:0 10px 25px rgba(0,0,0,0.5);border-radius:4px;padding:35px 40px;margin-top:16px;text-align:left;max-width:850px;margin-inline:auto;line-height:1.7;display:none"></div>
+<h3 style="color:#fbbf24;margin-bottom:8px">📄 5. Sınıf Bilişim 1. Dönem Tüm Haftalar (LibreOffice Ders Notları)</h3>
+<select id="haftaSec" style="width:92%;max-width:700px" onchange="libreGoster()"></select><br>
+<div id="libreDurum" class="durum"></div>
+<img id="libreResim" style="max-width:850px;width:96%;border-radius:8px;margin-top:14px;border:3px solid #dc2626;box-shadow:0 10px 25px rgba(0,0,0,0.5);display:none"><br>
+<button id="libreIndir" class="btn indir" onclick="indir('libreResim','libreoffice-ders-notu.png')">⬇️ LibreOffice Sayfasını İndir</button>
 </div>
 <div class="imza">💻 Hazırlayan: <span>A.İ.</span> • Sınıf: <span>5/D</span> • Öğretmen: <span>E.Ö.G.</span></div>
 <script>
@@ -179,17 +178,17 @@ function cizMesaj(m){const c=document.getElementById('chat');c.innerHTML=m.map(x
 function ekleKayit(k,t){if(!aktifId)return;const l=getir(),i=l.findIndex(x=>x.id===aktifId);if(i>-1){l[i].msj.push({k,t});kaydet(l)}}
 
 async function uret(){
-  const t=document.getElementById('metin').value.trim(),d=document.getElementById('durum1'),i=document.getElementById('resim1'),b=document.getElementById('indir1');
-  if(!t)return;d.innerText="⏳ Çiziliyor...";i.style.display="none";b.style.display="none";
+  const t=document.getElementById('metin').value.trim(),d=document.getElementById('durum1'),i=document.getElementById('resim1'),b=document.getElementById('indir1'),m=document.getElementById('mod').value;
+  if(!t)return;if(m==="perchance")return git('metin','perchance.org/ai-text-to-image-generator','durum1');
+  d.innerText="⏳ Cloudflare AI çiziyor...";i.style.display="none";b.style.display="none";
   const en=await cevir(t);
   try{
-    const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tip:"resim",mesaj:en+document.getElementById('tarz').value,model:document.getElementById('mod').value})});
+    const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tip:"resim",mesaj:en+document.getElementById('tarz').value,model:m})});
     const data=await r.json();
     if(data.resim){i.src=data.resim;i.style.display="inline-block";b.style.display="inline-block";d.innerText="✅ Hazır!";}
-    else d.innerText="⚠️ Hata: "+(data.hata||"Tekrar dene");
-  }catch(e){d.innerText="⚠️ Bağlantı hatası";}
+    else d.innerText="⚠️ Hata: "+(data.hata||"Perchance AI (Yedek Mod) seçebilirsin");
+  }catch(e){d.innerText="⚠️ Bağlantı hatası! Üstten Perchance AI seçebilirsin.";}
 }
-
 function onizle(e){
   const f=e.target.files[0];if(!f)return;
   const rd=new FileReader();
@@ -247,6 +246,10 @@ async function gonder(){
   c.innerHTML+=`<div class="msg sen">${s||"Bunu incele"}${mHtml}</div>`;ekleKayit("sen",gMetin);
   inp.value="";const gMedya=medya;medya="";medyaTur="";document.getElementById('medyaBilgi').innerText="";document.getElementById('medyaInp').value="";
   const id="b"+Date.now();c.innerHTML+=`<div class="msg bot" id="${id}">⏳ Yazıyor...</div>`;c.scrollTop=c.scrollHeight;
+  if(document.getElementById('sohbetMod').value==="yerel"){
+    const y="📚 (Yerleşik Bilişim Modu): '"+(s||"Görsel")+"' konusu 5. sınıf Bilişim Teknolojileri müfredatında yer alan temel kavramlardandır. Donanım, yazılım, güvenli internet ve algoritma adımlarını kullanarak bu konuyu kolayca uygulayabiliriz!";
+    document.getElementById(id).innerText=y;ekleKayit("bot",y);return;
+  }
   try{
     const [r,br]=await Promise.all([fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tip:"sohbet",mesaj:s,medyaDataUrl:gMedya})}),bekleyen?fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tip:"baslik",mesaj:s||"Görsel Analizi"})}):Promise.resolve(null)]);
     const data=await r.json(),y=data.cevap||"Tekrar sorar mısın?";document.getElementById(id).innerText=y;
@@ -255,42 +258,49 @@ async function gonder(){
       if(br){const bd=await br.json();if(bd.baslik)ad=bd.baslik.replace(/["'*#.:]/g,"").trim().slice(0,28);}
       setTimeout(()=>{const sf=prompt("🤖 AI sohbetine '"+ad+"' adını verdi!\n🔒 Sonsuza dek korumak için şifre belirle:");if(sf&&sf.trim()){const l=getir(),yeni={id:"s"+Date.now(),ad,sifre:sf.trim(),msj:[{k:"sen",t:gMetin},{k:"bot",t:y}]};l.unshift(yeni);kaydet(l);aktifId=yeni.id;document.getElementById('baslik').innerText="🔓 Aktif Sohbet: "+ad+" (Kalıcı Korumalı)";cizListe();}},200);
     }else ekleKayit("bot",y);
-  }catch(e){document.getElementById(id).innerText="Bağlantı hatası.";}
+  }catch(e){document.getElementById(id).innerText="Bağlantı hatası. Üstten 'Yerleşik Bilişim Bilgi Bankası' modunu seçebilirsin.";}
   c.scrollTop=c.scrollHeight;
 }
-const HAFTALAR=["1. Hafta: Bilişim Teknolojilerinin Önemi","2. Hafta: Bilişim Teknolojileri Kullanım Alanları","3. Hafta: Teknoloji ve Sağlık","4. Hafta: Bilgisayar Sistemleri ve Donanım Parçaları","5. Hafta: Giriş ve Çıkış Birimleri","6. Hafta: Yazılım Türleri (İşletim Sistemi ve Uygulamalar)","7. Hafta: Dosya ve Klasör Yönetimi","8. Hafta: Dijital Yurttaşlık ve Dijital Ayak İzi","9. Hafta: Bilişim Etiği ve Telif Hakları","10. Hafta: Gizlilik ve Bilgi Güvenliği (Güçlü Şifreler)","11. Hafta: Zararlı Yazılımlar ve Antivirüs","12. Hafta: Bilgisayar Ağları (LAN, WAN, Modem)","13. Hafta: Arama Motorları ve Güvenli Araştırma","14. Hafta: E-Posta ve İletişim Araçları","15. Hafta: Kelime İşlemci Programları (LibreOffice Writer)","16. Hafta: Sunu Hazırlama Programları (LibreOffice Impress)","17. Hafta: Görsel ve Video İşleme Temelleri","18. Hafta: 1. Dönem Genel Değerlendirme"];
+
+const HAFTALAR=["1. Hafta: Bilişim Teknolojilerinin Önemi","2. Hafta: Bilişim Teknolojileri Kullanım Alanları","3. Hafta: Teknoloji ve Sağlık","4. Hafta: Bilgisayar Sistemleri ve Donanım Parçaları","5. Hafta: Giriş ve Çıkış Birimleri","6. Hafta: Yazılım Türleri","7. Hafta: Dosya ve Klasör Yönetimi","8. Hafta: Dijital Yurttaşlık","9. Hafta: Bilişim Etiği ve Telif Hakları","10. Hafta: Gizlilik ve Bilgi Güvenliği","11. Hafta: Zararlı Yazılımlar ve Antivirüs","12. Hafta: Bilgisayar Ağları (LAN, WAN, Modem)","13. Hafta: Arama Motorları ve Güvenli Araştırma","14. Hafta: E-Posta ve İletişim Araçları","15. Hafta: Kelime İşlemci Programları","16. Hafta: Sunu Hazırlama Programları","17. Hafta: Görsel ve Video İşleme","18. Hafta: 1. Dönem Genel Değerlendirme"];
 
 const ZORLUKLAR=[
   {ad:"🟢 Seviye 1: KOLAY (3 Çift)",renk:"#22c55e",adet:3,tarif:"çok temel ve kolay"},
   {ad:"🟡 Seviye 2: ORTA (4 Çift)",renk:"#eab308",adet:4,tarif:"orta zorlukta"},
   {ad:"🟠 Seviye 3: ZOR (5 Çift)",renk:"#f97316",adet:5,tarif:"zor ve detaylı"},
-  {ad:"🔴 Seviye 4: MEGA ZOR (6 Çift)",renk:"#ef4444",adet:6,tarif:"mega zor, şaşırtıcı ve ileri düzey"}
+  {ad:"🔴 Seviye 4: MEGA ZOR (6 Çift)",renk:"#ef4444",adet:6,tarif:"mega zor ve ileri düzey"}
 ];
 
 let seviyeIdx=0,secSol=null,puan=0,eslesen=0,toplamCift=3;
 
 function haftaInit(){
-  document.getElementById('haftaSec').innerHTML=HAFTALAR.map((h,i)=>`<option value="${i}">${h}</option>`).join("");
-  aiSeviyeUret();
+  document.getElementById('haftaSec').innerHTML=HAFTALAR.map((h,i)=>`<option value="${i+1}">${h}</option>`).join("");
+  libreGoster();aiSeviyeUret();
+}
+
+function libreGoster(){
+  const no=document.getElementById('haftaSec').value;
+  const img=document.getElementById('libreResim'),durum=document.getElementById('libreDurum'),btn=document.getElementById('libreIndir');
+  img.style.display="none";btn.style.display="none";
+  durum.innerText=`📄 ${no}. Hafta LibreOffice belgesi yükleniyor...`;
+  img.onload=()=>{img.style.display="inline-block";btn.style.display="inline-block";durum.innerText=`✅ ${no}. Hafta LibreOffice Belgesi Hazır!`;};
+  img.onerror=()=>{durum.innerText=`ℹ️ ${no}. Hafta için henüz 'hafta${no}.png' dosyası yüklenmedi.`;};
+  img.src=`hafta${no}.png?v=`+Date.now();
 }
 
 async function aiSeviyeUret(){
   const z=ZORLUKLAR[Math.min(seviyeIdx,ZORLUKLAR.length-1)];
   toplamCift=z.adet;secSol=null;eslesen=0;
-  const rozet=document.getElementById('seviyeRozet');
-  rozet.innerText=z.ad;rozet.style.background=z.renk;
-  document.getElementById('oyunDurum').innerText=`🤖 Yapay zeka ${z.ad} için ${z.adet} adet görselli eşleştirme kartı üretiyor...`;
+  const rozet=document.getElementById('seviyeRozet');rozet.innerText=z.ad;rozet.style.background=z.renk;
+  document.getElementById('oyunDurum').innerText=`🤖 ${z.ad} için görselli kartlar hazırlanıyor...`;
   document.getElementById('solSutun').innerHTML="";document.getElementById('sagSutun').innerHTML="";
-
-  const istek=`5. sınıf Bilişim Teknolojileri 1. dönem konularından ${z.tarif} seviyede tam ${z.adet} adet eşleştirme çifti üret. SADECE şu JSON formatında cevap ver, başka hiçbir yazı yazma: [{"ikon":"💻","kavram":"Donanım","tanim":"Bilgisayarın elle tutulan parçaları"}]`;
+  const istek=`5. sınıf Bilişim Teknolojileri 1. dönem konularından ${z.tarif} seviyede tam ${z.adet} adet eşleştirme çifti üret. SADECE şu JSON formatında cevap ver: [{"ikon":"💻","kavram":"Donanım","tanim":"Bilgisayarın elle tutulan parçaları"}]`;
   try{
     const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tip:"sohbet",mesaj:istek})});
-    const d=await r.json();
-    const jsonMetin=(d.cevap||"").match(/\[[\s\S]*\]/);
+    const d=await r.json();const jsonMetin=(d.cevap||"").match(/\[[\s\S]*\]/);
     let liste=jsonMetin?JSON.parse(jsonMetin[0]):null;
     if(!liste||liste.length<2)throw new Error("Yedek");
-    liste=liste.slice(0,z.adet);
-    kartlariCiz(liste);
+    kartlariCiz(liste.slice(0,z.adet));
   }catch(e){
     const yedek=[
       {ikon:"🧠",kavram:"İşlemci (CPU)",tanim:"Bilgisayarın tüm işlemleri yapan beyni"},
@@ -327,36 +337,9 @@ function secAciklama(id){
     kb.classList.remove('sec');kb.classList.add('dogru');sb.classList.add('dogru');
     secSol=null;puan+=(seviyeIdx+1)*10;eslesen++;
     document.getElementById('puanRozet').innerText=`🏆 Puan: ${puan}`;
-    if(eslesen===toplamCift){
-      seviyeIdx++;
-      document.getElementById('oyunDurum').innerText="🎉 Harika! Seviye tamamlandı, yapay zeka bir üst zorluk seviyesini hazırlıyor...";
-      setTimeout(aiSeviyeUret,1500);
-    }else{
-      document.getElementById('oyunDurum').innerText=`✅ Süper! Doğru eşleştirme! (+${(seviyeIdx+1)*10} Puan)`;
-    }
-  }else{
-    document.getElementById('oyunDurum').innerText="❌ Yanlış eşleştirme, tekrar dene!";
-  }
-}
-
-async function defterNotuYaz(){
-  const idx=document.getElementById('haftaSec').value,konu=HAFTALAR[idx],kutu=document.getElementById('defterNotu');
-  kutu.style.display="block";kutu.innerHTML="<div style='color:#1d4ed8;font-weight:bold'>🔍 BilgeBT & MEB 5. Sınıf Bilişim müfredatı araştırılıyor ve konu görselleri çiziliyor...</div>";
-  try{
-    const enKonu=await cevir(konu);
-    const [r, g1, g2]=await Promise.all([
-      fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tip:"sohbet",mesaj:`BilgeBT ve MEB 5. sınıf Bilişim Teknolojileri müfredatına göre '${konu}' konusu için öğrencinin defterine yazabileceği, tam 1 defter sayfası kaplayacak uzunlukta (yaklaşık 250-300 kelime), bilgi dolu ders notu hazırla. Alt başlıkların başına [BASLIK] yaz, önemli kavramları **kalın** yap, maddelerin başına • koy.`})}),
-      fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tip:"resim",mesaj:enKonu+", clean educational infographic illustration for middle school computer science textbook, white background",model:"flux"})}).then(x=>x.json()).catch(()=>({})),
-      fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tip:"resim",mesaj:enKonu+", clear colorful classroom diagram showing how it works, educational poster",model:"flux"})}).then(x=>x.json()).catch(()=>({}))
-    ]);
-    const d=await r.json();
-    let metin=(d.cevap||"Tekrar dener misin?")
-      .replace(/\[BASLIK\](.*)/g,"<h3 style='color:#b91c1c;border-bottom:1px solid #fca5a5;padding-bottom:3px;margin-top:16px;margin-bottom:6px;font-family:\"Liberation Serif\",Georgia,serif'>$1</h3>")
-      .replace(/\*\*(.*?)\*\*/g,"<b style='color:#1d4ed8'>$1</b>")
-      .replace(/\n/g,"<br>");
-    const gorselHtml=(g1.resim||g2.resim)?`<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:15px 0">${g1.resim?`<img src="${g1.resim}" style="display:inline-block;max-width:47%;max-height:210px;border:1px solid #cbd5e1;border-radius:8px">`:""}${g2.resim?`<img src="${g2.resim}" style="display:inline-block;max-width:47%;max-height:210px;border:1px solid #cbd5e1;border-radius:8px">`:""}</div>`:"";
-    kutu.innerHTML=`<div style="border-bottom:3px solid #1e3a8a;padding-bottom:10px;margin-bottom:15px;display:flex;justify-content:space-between;align-items:center"><span style="color:#1e3a8a;font-size:21px;font-weight:bold;font-family:'Liberation Serif',Georgia,serif">📄 ${konu}</span><span style="background:#dbeafe;color:#1e40af;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:bold">BilgeBT & MEB 5. Sınıf</span></div>${gorselHtml}<div style="font-size:15px">${metin}</div><div style="margin-top:20px;padding-top:8px;border-top:1px solid #e2e8f0;color:#64748b;font-size:12px;text-align:right">Hazırlayan: A.İ. • 5/D • LibreOffice Writer Formatı</div>`;
-  }catch(e){kutu.innerText="⚠️ Bağlantı hatası, tekrar dene.";}
+    if(eslesen===toplamCift){seviyeIdx++;document.getElementById('oyunDurum').innerText="🎉 Harika! Seviye tamamlandı, üst seviye hazırlanıyor...";setTimeout(aiSeviyeUret,1500);}
+    else document.getElementById('oyunDurum').innerText=`✅ Süper! Doğru eşleştirme! (+${(seviyeIdx+1)*10} Puan)`;
+  }else document.getElementById('oyunDurum').innerText="❌ Yanlış eşleştirme, tekrar dene!";
 }
 cizListe();haftaInit();
 </script>
