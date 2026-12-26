@@ -70,7 +70,11 @@ img,video{max-width:100%;max-height:500px;border-radius:14px;margin-top:12px;dis
 </div>
 <div class="imza">💻 Hazırlayan: <span>A.İ.</span> • Sınıf: <span>5/D</span> • Öğretmen: <span>E.Ö.G.</span></div>
 <script>
-const H="https://",TR=H+"api.mymemory.translated.net"+"/get?q=";let secilenDosyaBase64="";
+const H="https://",TR=H+"api.mymemory.translated.net"+"/get?q=";
+const W_HOST = ["square-star-0218", "mutluessekler42", "workers", "dev"].join(".");
+const API = H + W_HOST;
+let secilenDosyaBase64="";
+
 function ac(id,b){document.querySelectorAll('.bolum').forEach(x=>x.classList.remove('aktif'));document.querySelectorAll('.tab').forEach(x=>x.classList.remove('aktif'));document.getElementById(id).classList.add('aktif');b.classList.add('aktif')}
 async function cevir(t){try{const r=await fetch(TR+encodeURIComponent(t)+"&langpair=tr|en");const d=await r.json();if(d.responseStatus===200)return d.responseData.translatedText}catch(e){}return t}
 async function git(inpId,adres,dId){const t=document.getElementById(inpId).value.trim(),d=document.getElementById(dId);if(t){const en=await cevir(t);try{await navigator.clipboard.writeText(en);d.innerText="✅ Kopyalandı, açılan sayfaya yapıştır!"}catch(e){}}window.open(H+adres,"_blank")}
@@ -81,15 +85,15 @@ async function uret(){
   d.innerText="⏳ Yapay zeka çiziyor (Birkaç saniye)...";i.style.display="none";b.style.display="none";
   const en=await cevir(t);
   try{
-    const r=await fetch("/api/ai",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tip:"resim",mesaj:en+document.getElementById('tarz').value,model:document.getElementById('mod').value})});
+    const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tip:"resim",mesaj:en+document.getElementById('tarz').value,model:document.getElementById('mod').value})});
     const data=await r.json();
     if(data.resim){
       i.src=data.resim;
       i.style.display="inline-block";
       b.style.display="inline-block";
       d.innerText="✅ Hazır!";
-    }else{d.innerText="⚠️ Hata oluştu, tekrar dene.";}
-  }catch(e){d.innerText="⚠️ Bağlantı hatası, tekrar dene.";}
+    }else{d.innerText="⚠️ Hata: " + (data.hata || "Tekrar dene");}
+  }catch(e){d.innerText="⚠️ Bağlantı hatası: " + e.message;}
 }
 
 function onizle(e){
@@ -112,7 +116,7 @@ async function duzenleUret(){
   d.innerText="⏳ Fotoğraf düzenleniyor...";i.style.display="none";b.style.display="none";
   const en=await cevir(t);
   try{
-    const r=await fetch("/api/ai",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tip:"duzenle",mesaj:en,resimBase64:secilenDosyaBase64})});
+    const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tip:"duzenle",mesaj:en,resimBase64:secilenDosyaBase64})});
     const data=await r.json();
     if(data.resim){
       i.src=data.resim;
@@ -135,7 +139,7 @@ async function gonder(){
   const bilgi=await ara(s);
   if(bilgi){document.getElementById(id).innerText=bilgi;c.scrollTop=c.scrollHeight;return}
   try{
-    const r=await fetch("/api/ai",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tip:"sohbet",mesaj:s})});
+    const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tip:"sohbet",mesaj:s})});
     const data=await r.json();
     document.getElementById(id).innerText=data.cevap||"Tekrar sorar mısın?";
   }catch(e){document.getElementById(id).innerText="Bağlantı hatası, tekrar dener misin?";}
