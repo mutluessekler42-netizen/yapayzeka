@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>A.İ. | Süper Yapay Zeka Atölyem</title>
+<link href="https://googleapis.com" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
 body{font-family:'Segoe UI',sans-serif;background:#060913;color:#f8fafc;margin:0;display:flex;min-height:100vh}
@@ -74,7 +75,7 @@ img,video,canvas{max-width:100%;max-height:480px;border-radius:14px;margin-top:1
 <div class="ust-bar">
 <button class="toggle-btn" onclick="menuToggle()">☰ Menü</button>
 <span id="sayfaBaslik" style="font-weight:bold;color:#38bdf8;font-size:18px">🎨 Görsel Oluştur</span>
-<span style="background:#1e293b;padding:6px 12px;border-radius:8px;font-size:13px;color:#fbbf24">Sürüm 5.5</span>
+<span style="background:#1e293b;padding:6px 12px;border-radius:8px;font-size:13px;color:#fbbf24">Sürüm 6.0</span>
 </div>
 <div class="kart-ana">
 
@@ -106,25 +107,7 @@ img,video,canvas{max-width:100%;max-height:480px;border-radius:14px;margin-top:1
 </div>
 
 <div id="sohbet" class="bolum">
-<div class="sohbet-duzen">
-<div class="gecmis-panel">
-<button class="btn" style="width:100%;margin:0 0 6px" onclick="yeniSohbet()">➕ Yeni Sohbet</button>
-<button class="btn kirmizi" style="width:100%;margin:0 0 10px;padding:8px" onclick="kilitle()">🔒 Kilitle</button>
-<div id="liste"></div>
-</div>
-<div class="sohbet-panel">
-<div id="baslik" style="color:#fbbf24;font-weight:bold;margin-bottom:6px">✨ Yeni Sohbet</div>
-<div id="chat"><div class="msg bot">Merhaba! Sorunu sorabilirsin. 😊</div></div>
-<input type="file" id="medyaInp" accept="image/*,video/*" style="display:none" onchange="medyaSec(event)">
-<div id="medyaBilgi" style="color:#fbbf24;font-weight:bold;margin-bottom:6px"></div>
-<select id="sohbetMod" style="width:100%;max-width:100%;margin:0 0 8px"><option value="cf">☁️ Cloudflare AI (Llama 4 Süper Zeka)</option><option value="yerel">📚 Yerleşik Bilgi Bankası (Yedek Mod)</option></select>
-<input type="text" id="soru" style="width:100%;max-width:100%" placeholder="Mesajını yaz..." onkeypress="if(event.key==='Enter')gonder()">
-<button class="btn mor" onclick="document.getElementById('medyaInp').click()">📎 Görsel / Video</button>
-<button class="btn" onclick="gonder()">Gönder</button>
-</div>
-</div>
-</div>
-<div id="oyun" class="bolum">
+<div class="sohbet-duzen"><div id="oyun" class="bolum">
 <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:8px">
 <span id="seviyeRozet" style="background:#22c55e;color:#0f172a;padding:8px 14px;border-radius:10px;font-weight:bold">🟢 Seviye 1: KOLAY</span>
 <span id="canRozet" style="background:#1e293b;border:1px solid #ef4444;padding:8px 14px;border-radius:10px;font-weight:bold">❤️❤️❤️</span>
@@ -178,11 +161,11 @@ img,video,canvas{max-width:100%;max-height:480px;border-radius:14px;margin-top:1
 <button onclick="stKomut('undo')" style="background:#fff;border:1px solid #9ca3af;border-radius:3px;padding:3px 7px;cursor:pointer">↩️</button>
 <button onclick="stKomut('redo')" style="background:#fff;border:1px solid #9ca3af;border-radius:3px;padding:3px 7px;cursor:pointer">↪️</button>
 <select id="stFontSec" onchange="stFontDegis(this.value)" style="width:auto;padding:4px 6px;margin:0;background:#fff;color:#0f172a;border:1px solid #9ca3af;border-radius:4px;font-size:12px">
-<option value="'Liberation Serif', Georgia, serif">Liberation Serif</option>
-<option value="'Liberation Sans', Arial, sans-serif">Liberation Sans</option>
-<option value="'Liberation Mono', Courier, monospace">Liberation Mono</option>
-<option value="'DejaVu Sans', Verdana, sans-serif">DejaVu Sans</option>
-<option value="'DejaVu Serif', Georgia, serif">DejaVu Serif</option>
+<option value="'Libre Baskerville', Georgia, serif">Liberation Serif</option>
+<option value="'Roboto', Arial, sans-serif">Liberation Sans</option>
+<option value="'Courier Prime', monospace">Liberation Mono</option>
+<option value="'Open Sans', sans-serif">DejaVu Sans</option>
+<option value="'Merriweather', serif">DejaVu Serif</option>
 <option value="'Noto Sans', sans-serif">Noto Sans</option>
 <option value="'Noto Serif', serif">Noto Serif</option>
 <option value="'Times New Roman', serif">Times New Roman</option>
@@ -190,21 +173,16 @@ img,video,canvas{max-width:100%;max-height:480px;border-radius:14px;margin-top:1
 <option value="'Arial Black', sans-serif">Arial Black</option>
 <option value="Calibri, sans-serif">Calibri</option>
 <option value="Cambria, serif">Cambria</option>
-<option value="Candara, sans-serif">Candara</option>
-<option value="'Century Gothic', sans-serif">Century Gothic</option>
-<option value="'Comic Sans MS', cursive">Comic Sans MS</option>
+<option value="'Comic Neue', cursive">Comic Sans MS</option>
 <option value="Consolas, monospace">Consolas</option>
-<option value="Constantia, serif">Constantia</option>
-<option value="Corbel, sans-serif">Corbel</option>
 <option value="'Courier New', monospace">Courier New</option>
-<option value="Garamond, serif">Garamond</option>
+<option value="'EB Garamond', serif">Garamond</option>
 <option value="Georgia, serif">Georgia</option>
 <option value="Impact, sans-serif">Impact</option>
-<option value="'Lucida Console', monospace">Lucida Console</option>
-<option value="'Palatino Linotype', serif">Palatino Linotype</option>
+<option value="'Oswald', sans-serif">Oswald</option>
+<option value="'Playfair Display', serif">Playfair Display</option>
 <option value="'Segoe UI', sans-serif">Segoe UI</option>
 <option value="Tahoma, sans-serif">Tahoma</option>
-<option value="'Trebuchet MS', sans-serif">Trebuchet MS</option>
 <option value="Verdana, sans-serif">Verdana</option>
 </select>
 <select onchange="stPuntoDegis(this.value)" style="width:auto;padding:4px 6px;margin:0;background:#fff;color:#0f172a;border:1px solid #9ca3af;border-radius:4px;font-size:12px">
@@ -224,7 +202,7 @@ img,video,canvas{max-width:100%;max-height:480px;border-radius:14px;margin-top:1
 
 <div style="display:flex;flex-wrap:wrap;background:#9ca3af">
 <div style="flex:1.15;min-width:300px;padding:16px 10px;max-height:620px;overflow-y:auto;border-right:3px solid #334155">
-<div id="stSayfa" contenteditable="true" oninput="stSayac()" style="background:#ffffff;color:#0f172a;min-height:700px;padding:40px 42px;text-align:left;font-family:'Liberation Serif',Georgia,serif;font-size:16px;line-height:1.6;box-shadow:0 4px 16px rgba(0,0,0,0.4);outline:none"></div>
+<div id="stSayfa" contenteditable="true" oninput="stSayac()" style="background:#ffffff;color:#0f172a;min-height:700px;padding:40px 42px;text-align:left;font-family:'Libre Baskerville',Georgia,serif;font-size:16px;line-height:1.6;box-shadow:0 4px 16px rgba(0,0,0,0.4);outline:none"></div>
 </div>
 <div style="flex:1;min-width:280px;background:#0f172a;color:#fff;padding:12px;max-height:620px;overflow-y:auto;text-align:center">
 <div id="stSagBaslik" style="color:#38bdf8;font-weight:bold;font-size:13px;margin-bottom:8px">📄 1. Hafta Örnek LibreOffice Belgesi (Buna bakarak sol kağıda yaz)</div>
@@ -246,7 +224,7 @@ img,video,canvas{max-width:100%;max-height:480px;border-radius:14px;margin-top:1
 </div>
 
 <div id="guncellemeler" class="bolum">
-<div class="guncelleme-item"><b style="color:#38bdf8">📝 Sürüm 5.5 (En Yeni Büyük Güncelleme):</b> 28+ gerçek çalışan yazı tipli, sağ panelde hafta fotoğrafını otomatik açan ve yanlış kelimeleri kırmızıyla uyaran <b>LibreOffice Writer Stüdyosu</b> eklendi!</div>
+<div class="guncelleme-item"><b style="color:#38bdf8">🚀 Sürüm 6.0 (En Yeni Büyük Güncelleme):</b> Yeni Cloudflare AI motoru (`spring-bread-1cfe`) bağlandı; 23+ gerçek yüklenen Google Fonts yazı tipli, sağ panelde hafta fotoğrafını açan ve yanlış kelimeleri yakalayan <b>LibreOffice Writer Stüdyosu</b> eklendi!</div>
 <div class="guncelleme-item"><b style="color:#f59e0b">⚡ Sürüm 4.6:</b> Türkçe karakter destekli 10 Parmak Hızlı Yazma Yarışı, rekor sistemi ve 10 Soruluk Bilgi Yarışması eklendi.</div>
 <div class="guncelleme-item"><b style="color:#a855f7">✨ Sürüm 4.0:</b> Sol taraftan açılır-kapanır modern menü (Sidebar) ve 3 Can + Kombo Eşleştirme Arenası eklendi.</div>
 <div class="guncelleme-item"><b style="color:#06b6d4">🎬 Sürüm 3.2:</b> 10 bağlantılı sahneden 60 karelik akıcı AI video ve kalıcı şifreli sohbet sistemi eklendi.</div>
@@ -255,7 +233,7 @@ img,video,canvas{max-width:100%;max-height:480px;border-radius:14px;margin-top:1
 </div>
 </div>
 <script>
-const H="https://",TR=H+"api.mymemory.translated.net/get?q=",API=H+["square-star-0218","mutluessekler42","workers","dev"].join(".");
+const H="https://",TR=H+"api.mymemory.translated.net/get?q=",API=H+["spring-bread-1cfe","mutluessekler42","workers","dev"].join(".");
 let b64="",medya="",medyaTur="",aktifId=null,bekleyen=true,vidTimer=null,vidUrl="";
 
 function menuToggle(){
@@ -549,8 +527,22 @@ function cevapVer(sec,btn){
 }
 
 function stKomut(cmd,val=null){document.getElementById('stSayfa').focus();document.execCommand(cmd,false,val);}
-function stFontDegis(f){const s=document.getElementById('stSayfa');s.style.fontFamily=f;s.focus();document.execCommand('fontName',false,f);}
-function stPuntoDegis(p){const s=document.getElementById('stSayfa');s.style.fontSize=p;s.focus();}
+function stFontDegis(f){
+  const s=document.getElementById('stSayfa'),sel=window.getSelection();
+  if(sel.rangeCount>0&&!sel.isCollapsed&&s.contains(sel.anchorNode)){
+    const sp=document.createElement("span");sp.style.fontFamily=f;
+    const r=sel.getRangeAt(0);sp.appendChild(r.extractContents());r.insertNode(sp);
+  }else s.style.fontFamily=f;
+  s.focus();
+}
+function stPuntoDegis(p){
+  const s=document.getElementById('stSayfa'),sel=window.getSelection();
+  if(sel.rangeCount>0&&!sel.isCollapsed&&s.contains(sel.anchorNode)){
+    const sp=document.createElement("span");sp.style.fontSize=p;
+    const r=sel.getRangeAt(0);sp.appendChild(r.extractContents());r.insertNode(sp);
+  }else s.style.fontSize=p;
+  s.focus();
+}
 function stRenkDegis(c){const s=document.getElementById('stSayfa');s.focus();document.execCommand('foreColor',false,c);}
 function stTabloEkle(){stKomut('insertHTML',"<table border='1' style='width:100%;border-collapse:collapse;margin:8px 0'><tr><td style='padding:6px'>Başlık 1</td><td style='padding:6px'>Başlık 2</td></tr><tr><td style='padding:6px'>Veri 1</td><td style='padding:6px'>Veri 2</td></tr></table><br>");}
 function stTemizle(){if(confirm("Sayfa temizlensin mi?")){document.getElementById('stSayfa').innerHTML="";stSayac();}}
@@ -618,3 +610,21 @@ init();
 </script>
 </body>
 </html>
+
+<div class="gecmis-panel">
+<button class="btn" style="width:100%;margin:0 0 6px" onclick="yeniSohbet()">➕ Yeni Sohbet</button>
+<button class="btn kirmizi" style="width:100%;margin:0 0 10px;padding:8px" onclick="kilitle()">🔒 Kilitle</button>
+<div id="liste"></div>
+</div>
+<div class="sohbet-panel">
+<div id="baslik" style="color:#fbbf24;font-weight:bold;margin-bottom:6px">✨ Yeni Sohbet</div>
+<div id="chat"><div class="msg bot">Merhaba! Sorunu sorabilirsin. 😊</div></div>
+<input type="file" id="medyaInp" accept="image/*,video/*" style="display:none" onchange="medyaSec(event)">
+<div id="medyaBilgi" style="color:#fbbf24;font-weight:bold;margin-bottom:6px"></div>
+<select id="sohbetMod" style="width:100%;max-width:100%;margin:0 0 8px"><option value="cf">☁️ Cloudflare AI (Llama 4 Süper Zeka)</option><option value="yerel">📚 Yerleşik Bilgi Bankası (Yedek Mod)</option></select>
+<input type="text" id="soru" style="width:100%;max-width:100%" placeholder="Mesajını yaz..." onkeypress="if(event.key==='Enter')gonder()">
+<button class="btn mor" onclick="document.getElementById('medyaInp').click()">📎 Görsel / Video</button>
+<button class="btn" onclick="gonder()">Gönder</button>
+</div>
+</div>
+</div>
