@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Ders_Notu.odt — LibreOffice Writer</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',Tahoma,sans-serif;background:#8c96a5;display:flex;flex-direction:column;height:100vh;overflow:hidden}
+.titlebar{background:#1e3a8a;color:#fff;padding:5px 12px;font-size:12px;display:flex;justify-content:space-between;align-items:center}
+.menubar{background:#f3f4f6;color:#111827;padding:4px 10px;font-size:12px;display:flex;gap:14px;border-bottom:1px solid #d1d5db;user-select:none}
+.menubar span{cursor:pointer;padding:2px 4px;border-radius:3px}.menubar span:hover{background:#dbeafe}
+.toolbar{background:#e5e7eb;padding:5px 8px;display:flex;gap:4px;flex-wrap:wrap;align-items:center;border-bottom:1px solid #9ca3af}
+.tbtn{background:#fff;border:1px solid #9ca3af;border-radius:3px;padding:3px 7px;font-size:12px;cursor:pointer;color:#111827;min-width:26px}
+.tbtn:hover{background:#dbeafe;border-color:#2563eb}
+select.tsel{background:#fff;border:1px solid #9ca3af;border-radius:3px;padding:3px 5px;font-size:12px;color:#111827}
+.sep{color:#9ca3af;margin:0 2px;user-select:none}
+.kontrol-bar{background:#0f172a;color:#fff;padding:7px 12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;border-bottom:2px solid #38bdf8}
+.ana{display:flex;flex:1;overflow:hidden}
+.sol-alan{flex:1.2;display:flex;flex-direction:column;background:#9ca3af;overflow:hidden;border-right:3px solid #475569}
+.cetvel{background:#e5e7eb;color:#374151;font-size:10px;padding:2px 55px;border-bottom:1px solid #9ca3af;display:flex;justify-content:space-between;user-select:none}
+.sayfa-sarici{flex:1;overflow-y:auto;padding:20px 14px}
+.a4{background:#fff;color:#000;max-width:740px;min-height:920px;margin:auto;padding:50px 55px;box-shadow:0 4px 16px rgba(0,0,0,0.4);outline:none;font-family:'Liberation Serif',Georgia,serif;font-size:16px;line-height:1.6}
+.sag-panel{flex:1;background:#1e293b;color:#fff;display:flex;flex-direction:column;overflow:hidden}
+.sag-ust{background:#0f172a;padding:8px 12px;font-size:13px;font-weight:bold;color:#38bdf8;border-bottom:1px solid #334155;display:flex;justify-content:space-between;align-items:center}
+.sag-icerik{flex:1;overflow-y:auto;padding:12px;text-align:center}
+.sag-icerik img{max-width:100%;height:auto;border-radius:6px;border:2px solid #dc2626;box-shadow:0 6px 20px rgba(0,0,0,0.5)}
+.uyari-kutu{background:#0f172a;border-top:2px solid #38bdf8;padding:10px 14px;font-size:13px;min-height:72px;max-height:130px;overflow-y:auto}
+.hatali{background:#fee2e2;color:#b91c1c;text-decoration:wavy underline #dc2626;font-weight:bold;padding:0 2px;border-radius:2px}
+.dogru-kel{color:#15803d}
+.statusbar{background:#e5e7eb;color:#374151;padding:3px 12px;font-size:11px;display:flex;justify-content:space-between;border-top:1px solid #9ca3af}
+@media(max-width:850px){.ana{flex-direction:column}.sag-panel{max-height:42vh}}
+</style>
+</head>
+<body>
+<div class="titlebar">
+<span>📄 <b>Ders_Notu.odt — LibreOffice Writer</b></span>
+<span style="cursor:pointer" onclick="location.href='index.html'">⬅️ Ana Atölyeye Dön &nbsp;|&nbsp; — ▢ ✕</span>
+</div>
+
+<div class="menubar">
+<span onclick="docIndir()">Dosya</span><span onclick="exec('undo')">Düzenle</span><span>Görünüm</span><span onclick="tabloEkle()">Ekle</span><span>Biçim</span><span>Biçemler</span><span onclick="tabloEkle()">Tablo</span><span onclick="hataKontrol()">Araçlar</span><span>Pencere</span><span>Yardım</span>
+</div>
+
+<div class="toolbar">
+<button class="tbtn" onclick="docIndir()" title="Kaydet (.doc)">💾 Kaydet</button>
+<button class="tbtn" onclick="window.print()" title="Yazdır">🖨️</button>
+<button class="tbtn" onclick="exec('undo')" title="Geri Al">↩️</button>
+<button class="tbtn" onclick="exec('redo')" title="Yinele">↪️</button>
+<span class="sep">|</span>
+<select class="tsel" onchange="exec('fontName',this.value)" title="Yazı Tipi">
+<option value="Liberation Serif, Georgia, serif">Liberation Serif</option>
+<option value="Liberation Sans, Arial, sans-serif">Liberation Sans</option>
+<option value="DejaVu Sans, Verdana, sans-serif">DejaVu Sans</option>
+<option value="DejaVu Serif, serif">DejaVu Serif</option>
+<option value="Times New Roman, serif">Times New Roman</option>
+<option value="Calibri, sans-serif">Calibri</option>
+<option value="Arial, sans-serif">Arial</option>
+<option value="Cambria, serif">Cambria</option>
+<option value="Georgia, serif">Georgia</option>
+<option value="Verdana, sans-serif">Verdana</option>
+<option value="Tahoma, sans-serif">Tahoma</option>
+<option value="Trebuchet MS, sans-serif">Trebuchet MS</option>
+<option value="Comic Sans MS, cursive">Comic Sans MS</option>
+<option value="Impact, sans-serif">Impact</option>
+<option value="Courier New, monospace">Liberation Mono (Courier)</option>
+</select>
+<select class="tsel" onchange="exec('fontSize',this.value)" title="Yazı Boyutu">
+<option value="3">12 pt</option>
+<option value="1">8 pt</option>
+<option value="2">10 pt</option>
+<option value="4">14 pt</option>
+<option value="5">18 pt</option>
+<option value="6">24 pt</option>
+<option value="7">36 pt</option>
+</select>
+<span class="sep">|</span>
+<button class="tbtn" onclick="exec('bold')" style="font-weight:bold" title="Kalın">K</button>
+<button class="tbtn" onclick="exec('italic')" style="font-style:italic" title="İtalik">T</button>
+<button class="tbtn" onclick="exec('underline')" style="text-decoration:underline" title="Altı Çizili">A</button>
+<button class="tbtn" onclick="exec('strikeThrough')" style="text-decoration:line-through" title="Üstü Çizili">S</button>
+<span class="sep">|</span>
+<input type="color" value="#dc2626" onchange="exec('foreColor',this.value)" title="Yazı Tipi Rengi" style="width:26px;height:24px;border:1px solid #9ca3af;padding:0;cursor:pointer">
+<input type="color" value="#fef08a" onchange="exec('hiliteColor',this.value)" title="Vurgulama Rengi" style="width:26px;height:24px;border:1px solid #9ca3af;padding:0;cursor:pointer">
+<span class="sep">|</span>
+<button class="tbtn" onclick="exec('justifyLeft')" title="Sola Hizala">⬅</button>
+<button class="tbtn" onclick="exec('justifyCenter')" title="Ortala">↔</button>
+<button class="tbtn" onclick="exec('justifyRight')" title="Sağa Hizala">➡</button>
+<button class="tbtn" onclick="exec('justifyFull')" title="İki Yana Yasla">☰</button>
+<span class="sep">|</span>
+<button class="tbtn" onclick="exec('insertUnorderedList')" title="Madde İşaretli Liste">• Liste</button>
+<button class="tbtn" onclick="exec('insertOrderedList')" title="Numaralı Liste">1. Liste</button>
+<button class="tbtn" onclick="tabloEkle()" title="Tablo Ekle">📊 Tablo</button>
+<button class="tbtn" onclick="document.getElementById('resInp').click()" title="Resim Ekle">🖼️ Resim</button>
+<input type="file" id="resInp" accept="image/*" style="display:none" onchange="resimEkle(event)">
+</div>
+
+<div class="kontrol-bar">
+<div>
+<span style="font-size:13px;font-weight:bold;color:#38bdf8">📚 Hafta Seç: </span>
+<select id="haftaSec" onchange="haftaYukle()" style="padding:5px 8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #38bdf8;font-size:13px"></select>
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button onclick="hataKontrol()" style="background:#22c55e;color:#fff;border:none;padding:6px 14px;border-radius:6px;font-weight:bold;cursor:pointer">🔍 Yanlışları Kontrol Et</button>
+<button onclick="temizleSayfa()" style="background:#ef4444;color:#fff;border:none;padding:6px 12px;border-radius:6px;font-weight:bold;cursor:pointer">🗑️ Sayfayı Temizle</button>
+</div>
+</div>
+<div class="ana">
+<div class="sol-alan">
+<div class="cetvel"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16 cm</span></div>
+<div class="sayfa-sarici">
+<div id="a4Sayfa" class="a4" contenteditable="true" oninput="sayacGuncelle()" placeholder="Sağdaki belgeye bakarak buraya yazmaya başla..."></div>
+</div>
+<div class="uyari-kutu" id="uyariKutu">
+<b style="color:#38bdf8">💡 Canlı Yazım Denetleyicisi Hazır:</b> Sağdaki örnek LibreOffice fotoğrafına bakarak sol taraftaki A4 kağıdına yaz; yazdığın her kelime kontrol edilecek ve yanlış yazdığın kelimeler anında burada uyarılacak!
+</div>
+</div>
+
+<div class="sag-panel">
+<div class="sag-ust">
+<span id="sagBaslik">📄 1. Hafta Örnek LibreOffice Belgesi</span>
+<span style="font-size:11px;color:#94a3b8">Buna bakarak yaz ⬅️</span>
+</div>
+<div class="sag-icerik" id="sagIcerik">
+<img id="ornekImg" alt="Örnek LibreOffice Sayfası">
+<div id="resimYok" style="display:none;padding:30px;color:#fbbf24;font-weight:bold"></div>
+</div>
+</div>
+</div>
+
+<div class="statusbar">
+<span id="durumSol">Sayfa 1 / 1 • 0 sözcük, 0 karakter</span>
+<span>Varsayılan Sayfa Biçemi • Türkçe (Türkiye) • %100</span>
+</div>
+
+<script>
+const HAFTALAR=[
+  {ad:"1. Hafta: Bilişim Teknolojilerinin Önemi",metin:"Bilişim Teknolojilerinin Önemi Bilişim Teknolojisi Nedir Bilginin toplanması işlenmesi saklanması ve iletilmesini sağlayan tüm teknolojik araçlara bilişim teknolojileri denir Eğitim sağlık ulaşım bankacılık iletişim günlük hayatımızı kolaylaştırır"},
+  {ad:"2. Hafta: Bilişim Teknolojileri Kullanım Alanları",metin:"Bilişim Teknolojileri Kullanım Alanları Günlük Yaşamda Teknoloji Eğitim Sağlık Ulaşım Bankacılık E-Devlet İletişim Sanayi ve Üretim"},
+  {ad:"3. Hafta: Teknoloji ve Sağlık",metin:"Teknoloji ve Sağlık Ergonomi 20-20-20 Kuralı Her 20 dakikada bir 20 saniye boyunca 20 adım uzağa bakmalıyız Dik oturmalı ekran göz hizasında olmalı"},
+  {ad:"4. Hafta: Bilgisayar Sistemleri ve Donanım Parçaları",metin:"Bilgisayar Sistemleri ve Donanım Parçaları Donanım Bilgisayarın elle tutulup gözle görülebilen fiziksel parçalarına donanım denir İşlemci Anakart RAM Bellek Sabit Disk Ekran Kartı Güç Kaynağı"},
+  {ad:"5. Hafta: Giriş ve Çıkış Birimleri",metin:"Giriş ve Çıkış Birimleri Giriş Birimleri Klavye Fare Mikrofon Tarayıcı Kamera Çıkış Birimleri Monitör Yazıcı Hoparlör Projeksiyon"},
+  {ad:"6. Hafta: Yazılım Türleri",metin:"Yazılım Türleri Sistem Yazılımları İşletim Sistemi Windows Linux Pardus Android iOS Uygulama Yazılımları LibreOffice Writer Tarayıcı Oyunlar"},
+  {ad:"7. Hafta: Dosya ve Klasör Yönetimi",metin:"Dosya ve Klasör Yönetimi Dosya Bilgisayarda bilgilerin kaydedildiği en küçük birimdir Klasör Dosyaları düzenli saklamak için kullanılan dizinlerdir Uzantılar jpg png mp4 pdf odt"},
+  {ad:"8. Hafta: Dijital Yurttaşlık",metin:"Dijital Yurttaşlık Dijital ortamları etik güvenli ve sorumlu şekilde kullanan kişiye dijital yurttaş denir Dijital ayak izi internette bıraktığımız izlerdir"},
+  {ad:"9. Hafta: Bilişim Etiği ve Telif Hakları",metin:"Bilişim Etiği ve Telif Hakları Bilişim etiği internet ortamında uyulması gereken ahlaki kurallardır Telif hakkı bir eserin sahibine ait yasal haklardır"},
+  {ad:"10. Hafta: Gizlilik ve Bilgi Güvenliği",metin:"Gizlilik ve Bilgi Güvenliği Güçlü şifre en az 8 karakterli büyük küçük harf rakam ve özel sembol içermelidir Kişisel bilgilerimizi paylaşmamalıyız"},
+  {ad:"11. Hafta: Zararlı Yazılımlar ve Antivirüs",metin:"Zararlı Yazılımlar ve Antivirüs Virüs Truva Atı Solucan Casus Yazılım Antivirüs programı zararlı yazılımları tespit eder ve temizler"},
+  {ad:"12. Hafta: Bilgisayar Ağları (LAN, WAN, Modem)",metin:"Bilgisayar Ağları LAN Yerel Alan Ağı WAN Geniş Alan Ağı İnternet Modem Router Ağ Kartı"},
+  {ad:"13. Hafta: Arama Motorları ve Güvenli Araştırma",metin:"Arama Motorları ve Güvenli Araştırma Anahtar kelime tırnak işareti kullanımı Güvenilir bilgi kaynakları edu gov org"},
+  {ad:"14. Hafta: E-Posta ve İletişim Araçları",metin:"E-Posta ve İletişim Araçları Elektronik posta kullanıcı adı @ sembolü alan adı Konu satırı Ek dosya gönderme"},
+  {ad:"15. Hafta: Kelime İşlemci Programları",metin:"Kelime İşlemci Programları LibreOffice Writer Yazı tipi punto kalın italik altı çizili hizalama tablo resim ekleme"},
+  {ad:"16. Hafta: Sunu Hazırlama Programları",metin:"Sunu Hazırlama Programları LibreOffice Impress Slayt geçişleri animasyon görsel ve başlık düzeni"},
+  {ad:"17. Hafta: Görsel ve Video İşleme",metin:"Görsel ve Video İşleme Piksel çözünürlük kırpma boyutlandırma video kurgu kare hızı"},
+  {ad:"18. Hafta: 1. Dönem Genel Değerlendirme",metin:"1. Dönem Genel Değerlendirme Donanım Yazılım Güvenli İnternet Bilişim Etiği Kelime İşlemci"}
+];
+
+function exec(cmd,val=null){document.execCommand(cmd,false,val);document.getElementById('a4Sayfa').focus();}
+
+function temizle(s){return s.toLocaleLowerCase('tr-TR').replace(/[.,:;!?•\-–—()\[\]"'\/\\]/g," ").replace(/\s+/g," ").trim();}
+
+function haftaYukle(){
+  const idx=Number(document.getElementById('haftaSec').value),no=idx+1;
+  const img=document.getElementById('ornekImg'),yok=document.getElementById('resimYok');
+  document.getElementById('sagBaslik').innerText=`📄 ${HAFTALAR[idx].ad}`;
+  img.style.display="none";yok.style.display="none";
+  img.onload=()=>{img.style.display="inline-block";};
+  img.onerror=()=>{yok.style.display="block";yok.innerHTML=`ℹ️ <b>hafta${no}.png</b> henüz GitHub'a yüklenmedi.<br><br><span style="color:#cbd5e1;font-weight:normal">Ama bu haftanın referans metni yüklü! Sen yine de yazmaya başlayabilirsin, yanlış kelimeleri denetleyeceğim.</span>`;};
+  img.src=`hafta${no}.png?v=`+Date.now();
+  hataKontrol();
+}
+
+function sayacGuncelle(){
+  const txt=document.getElementById('a4Sayfa').innerText.trim();
+  const kel=txt?txt.split(/\s+/).length:0;
+  document.getElementById('durumSol').innerText=`Sayfa 1 / 1 • ${kel} sözcük, ${txt.length} karakter`;
+  hataKontrol();
+}
+
+function hataKontrol(){
+  const idx=Number(document.getElementById('haftaSec').value);
+  const dogruKelimeler=new Set(temizle(HAFTALAR[idx].metin).split(" ").filter(Boolean));
+  const yazilanHam=document.getElementById('a4Sayfa').innerText.trim();
+  const kutu=document.getElementById('uyariKutu');
+  if(!yazilanHam){
+    kutu.innerHTML=`<b style="color:#38bdf8">💡 Canlı Yazım Denetleyicisi:</b> Sağdaki örnek LibreOffice sayfasına bakarak sol kağıda yazmaya başla; yanlış yazdığın kelimeleri anında göstereceğim!`;
+    return;
+  }
+  const kelimeler=temizle(yazilanHam).split(" ").filter(Boolean);
+  const yanlislar=[];
+  kelimeler.forEach(k=>{if(k.length>1&&!dogruKelimeler.has(k)&&!yanlislar.includes(k))yanlislar.push(k);});
+  if(yanlislar.length===0){
+    kutu.innerHTML=`<b style="color:#4ade80">✅ Harika Gidiyorsun!</b> Şu ana kadar yazdığın <b>${kelimeler.length}</b> kelimenin tamamı doğru!`;
+  }else{
+    kutu.innerHTML=`<b style="color:#f87171">❌ Yanlış Yazdığın Yerler (${yanlislar.length} kelime):</b> ` + yanlislar.map(y=>`<span style="background:#7f1d1d;color:#fecaca;padding:2px 7px;border-radius:5px;margin:2px;display:inline-block">❌ "${y}" yanlış yazdın</span>`).join(" ");
+  }
+}
+
+function tabloEkle(){
+  const s=prompt("Kaç satır ve sütun olsun? (Örn: 3x3)","3x3");if(!s)return;
+  const [r,c]=s.toLowerCase().split("x").map(n=>Math.min(Math.max(parseInt(n)||2,1),10));
+  let h="<table border='1' style='width:100%;border-collapse:collapse;margin:10px 0'>";
+  for(let i=0;i<r;i++){h+="<tr>";for(let j=0;j<c;j++)h+="<td style='padding:8px;border:1px solid #64748b'>Hücre</td>";h+="</tr>";}
+  h+="</table><br>";
+  exec('insertHTML',h);
+}
+
+function resimEkle(e){
+  const f=e.target.files[0];if(!f)return;
+  const rd=new FileReader();
+  rd.onload=()=>{exec('insertHTML',`<img src="${rd.result}" style="max-width:240px;float:right;margin:6px 0 10px 14px;border:1px solid #94a3b8;border-radius:6px">`);};
+  rd.readAsDataURL(f);
+}
+
+function temizleSayfa(){if(confirm("Sayfadaki tüm yazılar silinsin mi?")){document.getElementById('a4Sayfa').innerHTML="";sayacGuncelle();}}
+
+function docIndir(){
+  const html="<html><head><meta charset='utf-8'></head><body>"+document.getElementById('a4Sayfa').innerHTML+"</body></html>";
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([html],{type:"application/msword"}));a.download="LibreOffice-Calismam.doc";a.click();
+}
+
+document.getElementById('haftaSec').innerHTML=HAFTALAR.map((h,i)=>`<option value="${i}">${h.ad}</option>`).join("");
+haftaYukle();
+</script>
+</body>
+</html>
