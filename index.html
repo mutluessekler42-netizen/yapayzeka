@@ -75,13 +75,13 @@ img,video,canvas{max-width:100%;max-height:480px;border-radius:14px;margin-top:1
 <div class="ust-bar">
 <button class="toggle-btn" onclick="menuToggle()">☰ Menü</button>
 <span id="sayfaBaslik" style="font-weight:bold;color:#38bdf8;font-size:18px">🎨 Görsel Oluştur</span>
-<span style="background:#1e293b;padding:6px 12px;border-radius:8px;font-size:13px;color:#fbbf24">Sürüm 6.0</span>
+<span style="background:#1e293b;padding:6px 12px;border-radius:8px;font-size:13px;color:#fbbf24">Sürüm 6.5</span>
 </div>
 <div class="kart-ana">
 
 <div id="cizim" class="bolum aktif">
 <input type="text" id="metin" placeholder="Ne çizmek istersin?"><br>
-<select id="mod"><option value="flux">🚀 FLUX (Süper Kalite)</option><option value="sdxl">⚡ Hızlı Çizim</option><option value="perchance">💎 Perchance AI (Yedek)</option></select>
+<select id="mod"><option value="flux">🚀 FLUX (Süper Kalite)</option><option value="sdxl">⚡ Lucid Origin (Hızlı)</option><option value="perchance">💎 Perchance AI (Yedek)</option></select>
 <select id="tarz"><option value=", 3d pixar style">🎬 3D Animasyon</option><option value=", photorealistic, 8k">📷 Gerçekçi</option><option value=", digital art">🎨 Dijital Sanat</option></select><br>
 <button class="btn" onclick="uret()">✨ Oluştur</button>
 <button class="btn mor" onclick="git('metin','perchance.org/ai-text-to-image-generator','durum1')">💎 Perchance</button>
@@ -107,7 +107,25 @@ img,video,canvas{max-width:100%;max-height:480px;border-radius:14px;margin-top:1
 </div>
 
 <div id="sohbet" class="bolum">
-<div class="sohbet-duzen"><div id="oyun" class="bolum">
+<div class="sohbet-duzen">
+<div class="gecmis-panel">
+<button class="btn" style="width:100%;margin:0 0 6px" onclick="yeniSohbet()">➕ Yeni Sohbet</button>
+<button class="btn kirmizi" style="width:100%;margin:0 0 10px;padding:8px" onclick="kilitle()">🔒 Kilitle</button>
+<div id="liste"></div>
+</div>
+<div class="sohbet-panel">
+<div id="baslik" style="color:#fbbf24;font-weight:bold;margin-bottom:6px">✨ Yeni Sohbet</div>
+<div id="chat"><div class="msg bot">Merhaba! Sorunu sorabilirsin. 😊</div></div>
+<input type="file" id="medyaInp" accept="image/*,video/*" style="display:none" onchange="medyaSec(event)">
+<div id="medyaBilgi" style="color:#fbbf24;font-weight:bold;margin-bottom:6px"></div>
+<select id="sohbetMod" style="width:100%;max-width:100%;margin:0 0 8px"><option value="cf">⚡ Groq AI (Işık Hızı)</option><option value="yerel">📚 Yerleşik Bilgi Bankası (Yedek Mod)</option></select>
+<input type="text" id="soru" style="width:100%;max-width:100%" placeholder="Mesajını yaz..." onkeypress="if(event.key==='Enter')gonder()">
+<button class="btn mor" onclick="document.getElementById('medyaInp').click()">📎 Görsel / Video</button>
+<button class="btn" onclick="gonder()">Gönder</button>
+</div>
+</div>
+</div>
+<div id="oyun" class="bolum">
 <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:8px">
 <span id="seviyeRozet" style="background:#22c55e;color:#0f172a;padding:8px 14px;border-radius:10px;font-weight:bold">🟢 Seviye 1: KOLAY</span>
 <span id="canRozet" style="background:#1e293b;border:1px solid #ef4444;padding:8px 14px;border-radius:10px;font-weight:bold">❤️❤️❤️</span>
@@ -224,7 +242,7 @@ img,video,canvas{max-width:100%;max-height:480px;border-radius:14px;margin-top:1
 </div>
 
 <div id="guncellemeler" class="bolum">
-<div class="guncelleme-item"><b style="color:#38bdf8">🚀 Sürüm 6.0 (En Yeni Büyük Güncelleme):</b> Yeni Cloudflare AI motoru (`spring-bread-1cfe`) bağlandı; 23+ gerçek yüklenen Google Fonts yazı tipli, sağ panelde hafta fotoğrafını açan ve yanlış kelimeleri yakalayan <b>LibreOffice Writer Stüdyosu</b> eklendi!</div>
+<div class="guncelleme-item"><b style="color:#38bdf8">🚀 Sürüm 6.5 (En Yeni Büyük Güncelleme):</b> Tüm sekmeler tam uyumlu hale getirildi; FLUX & Lucid Origin görsel motoru, Groq ışık hızında sohbet, 3 Bilişim Oyunu ve 23+ gerçek yüklenen yazı tipli <b>LibreOffice Writer Stüdyosu</b> aktif!</div>
 <div class="guncelleme-item"><b style="color:#f59e0b">⚡ Sürüm 4.6:</b> Türkçe karakter destekli 10 Parmak Hızlı Yazma Yarışı, rekor sistemi ve 10 Soruluk Bilgi Yarışması eklendi.</div>
 <div class="guncelleme-item"><b style="color:#a855f7">✨ Sürüm 4.0:</b> Sol taraftan açılır-kapanır modern menü (Sidebar) ve 3 Can + Kombo Eşleştirme Arenası eklendi.</div>
 <div class="guncelleme-item"><b style="color:#06b6d4">🎬 Sürüm 3.2:</b> 10 bağlantılı sahneden 60 karelik akıcı AI video ve kalıcı şifreli sohbet sistemi eklendi.</div>
@@ -366,8 +384,7 @@ async function gonder(){
   }
   try{
     const [r,br]=await Promise.all([fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tip:"sohbet",mesaj:s,medyaDataUrl:gMedya})}),bekleyen?fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tip:"baslik",mesaj:s||"Görsel Analizi"})}):Promise.resolve(null)]);
-    const data=await r.json(),y=data.cevap||("⚠️ Hata: "+(data.hata||"Tekrar sorar mısın?"))
-document.getElementById(id).innerText=y;
+    const data=await r.json(),y=data.cevap||("⚠️ Hata: "+(data.hata||"Tekrar sorar mısın?"));document.getElementById(id).innerText=y;
     if(bekleyen){
       bekleyen=false;let ad="Sohbet "+new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
       if(br){const bd=await br.json();if(bd.baslik)ad=bd.baslik.replace(/["'*#.:]/g,"").trim().slice(0,28);}
@@ -451,7 +468,6 @@ function secAciklama(id){
     else document.getElementById('oyunDurum').innerText=`❌ Yanlış eşleştirme! Kalan can: ${can}`;
   }
 }
-
 const KELIMELER=["algoritma","donanım","yazılım","işlemci","anakart","klavye","monitör","antivirüs","internet","tarayıcı","klasör","belge","sunum","şifre","güvenlik","etik","telif","modem","sunucu","kodlama","piksel","bellek","depolama","yazıcı"];
 let yazSure=30,yazSayi=0,yazTimer=null,aktifKelime="";
 
@@ -610,22 +626,3 @@ function init(){
 init();
 </script>
 </body>
-</html>
-
-<div class="gecmis-panel">
-<button class="btn" style="width:100%;margin:0 0 6px" onclick="yeniSohbet()">➕ Yeni Sohbet</button>
-<button class="btn kirmizi" style="width:100%;margin:0 0 10px;padding:8px" onclick="kilitle()">🔒 Kilitle</button>
-<div id="liste"></div>
-</div>
-<div class="sohbet-panel">
-<div id="baslik" style="color:#fbbf24;font-weight:bold;margin-bottom:6px">✨ Yeni Sohbet</div>
-<div id="chat"><div class="msg bot">Merhaba! Sorunu sorabilirsin. 😊</div></div>
-<input type="file" id="medyaInp" accept="image/*,video/*" style="display:none" onchange="medyaSec(event)">
-<div id="medyaBilgi" style="color:#fbbf24;font-weight:bold;margin-bottom:6px"></div>
-<select id="sohbetMod" style="width:100%;max-width:100%;margin:0 0 8px"><option value="cf">☁️⚡ Groq AI (Llama 3.3 70B — Işık Hızı)</option><option value="yerel">📚 Yerleşik Bilgi Bankası (Yedek Mod)</option></select>
-<input type="text" id="soru" style="width:100%;max-width:100%" placeholder="Mesajını yaz..." onkeypress="if(event.key==='Enter')gonder()">
-<button class="btn mor" onclick="document.getElementById('medyaInp').click()">📎 Görsel / Video</button>
-<button class="btn" onclick="gonder()">Gönder</button>
-</div>
-</div>
-</div>
