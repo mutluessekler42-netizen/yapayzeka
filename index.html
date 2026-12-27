@@ -211,7 +211,8 @@ img,video,canvas{max-width:100%;max-height:480px;border-radius:14px;margin-top:1
 </div>
 
 </div>
-<<script>
+</div>
+<script>
 const H="https://",TR=H+"api.mymemory.translated.net/get?q=",API=H+["square-star-0218","mutluessekler42","workers","dev"].join(".");
 let b64="",medya="",medyaTur="",aktifId=null,bekleyen=true,vidTimer=null,vidUrl="";
 
@@ -333,7 +334,6 @@ async function sitedeVideoUret(){
 }
 function videoIndir(){if(!vidUrl)return;const a=document.createElement("a");a.href=vidUrl;a.download="ai-video.webm";a.click()}
 function medyaSec(e){const f=e.target.files[0];if(!f)return;if(f.size>8*1024*1024)return document.getElementById('medyaBilgi').innerText="⚠️ 8 MB'dan küçük seç!";const rd=new FileReader();rd.onload=()=>{medya=rd.result;medyaTur=f.type;document.getElementById('medyaBilgi').innerText="✅ Eklendi: "+f.name};rd.readAsDataURL(f);}
-/div>
 async function gonder(){
   const inp=document.getElementById('soru'),c=document.getElementById('chat'),s=inp.value.trim();if(!s&&!medya)return;
   const mHtml=medya?(medyaTur.startsWith("video")?`<video src="${medya}" controls></video>`:`<img src="${medya}">`):"",gMetin=s||"[Görsel/Video]";
