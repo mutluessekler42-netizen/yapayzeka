@@ -366,7 +366,8 @@ async function gonder(){
   }
   try{
     const [r,br]=await Promise.all([fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tip:"sohbet",mesaj:s,medyaDataUrl:gMedya})}),bekleyen?fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tip:"baslik",mesaj:s||"Görsel Analizi"})}):Promise.resolve(null)]);
-    const data=await r.json(),y=data.cevap||"Tekrar sorar mısın?";document.getElementById(id).innerText=y;
+    const data=await r.json(),y=data.cevap||("⚠️ Hata: "+(data.hata||"Tekrar sorar mısın?"))
+document.getElementById(id).innerText=y;
     if(bekleyen){
       bekleyen=false;let ad="Sohbet "+new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
       if(br){const bd=await br.json();if(bd.baslik)ad=bd.baslik.replace(/["'*#.:]/g,"").trim().slice(0,28);}
