@@ -11,7 +11,7 @@ body{font-family:'Segoe UI',sans-serif;background:#060913;color:#f8fafc;margin:0
 .sidebar.kapali{transform:translateX(-270px)}
 .logo{font-size:21px;font-weight:bold;color:#38bdf8;margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid #1e293b;display:flex;align-items:center;justify-content:space-between}
 .menu-grup{font-size:11px;text-transform:uppercase;color:#64748b;font-weight:bold;margin:14px 0 6px 8px;letter-spacing:1px}
-.menu-btn{background:transparent;color:#cbd5e1;border:none;padding:12px 14px;border-radius:12px;text-align:left;font-size:15px;font-weight:600;cursor:pointer;margin-bottom:4px;display:flex;align-items:center;gap:10px;transition:0.2s}
+.menu-btn{background:transparent;color:#cbd5e1;border:none;padding:11px 14px;border-radius:12px;text-align:left;font-size:14px;font-weight:600;cursor:pointer;margin-bottom:4px;display:flex;align-items:center;gap:10px;transition:0.2s}
 .menu-btn:hover{background:#1e293b;color:#fff}
 .menu-btn.aktif{background:linear-gradient(90deg,#0284c7,#38bdf8);color:#090d16;font-weight:bold;box-shadow:0 4px 12px rgba(56,189,248,0.3)}
 .icerik{flex:1;margin-left:270px;padding:20px;transition:0.3s;width:100%}
@@ -64,8 +64,9 @@ img,video,canvas{max-width:100%;max-height:480px;border-radius:14px;margin-top:1
 <button class="menu-btn" onclick="ac('oyun',this)">🎮 Eşleştirme Arenası</button>
 <button class="menu-btn" onclick="ac('hizli',this)">⚡ 10 Parmak Yazma Yarışı</button>
 <button class="menu-btn" onclick="ac('yarisma',this)">🧠 Bilişim Bilgi Yarışması</button>
-<div class="menu-grup">Ders & Sistem</div>
-<button class="menu-btn" onclick="ac('notlar',this)">📄 LibreOffice Ders Notları</button>
+<div class="menu-grup">LibreOffice & Sistem</div>
+<button class="menu-btn" onclick="ac('studio',this)">📝 LibreOffice Writer</button>
+<button class="menu-btn" onclick="ac('notlar',this)">📄 Hazır Ders Notları</button>
 <button class="menu-btn" onclick="ac('guncellemeler',this)">📢 Güncellemeler</button>
 <div class="imza">💻 Hazırlayan: <b style="color:#38bdf8">A.İ.</b><br>Sınıf: <b style="color:#38bdf8">5/D</b> • Öğretmen: <b style="color:#38bdf8">E.Ö.G.</b></div>
 </div>
@@ -74,7 +75,7 @@ img,video,canvas{max-width:100%;max-height:480px;border-radius:14px;margin-top:1
 <div class="ust-bar">
 <button class="toggle-btn" onclick="menuToggle()">☰ Menü</button>
 <span id="sayfaBaslik" style="font-weight:bold;color:#38bdf8;font-size:18px">🎨 Görsel Oluştur</span>
-<span style="background:#1e293b;padding:6px 12px;border-radius:8px;font-size:13px;color:#fbbf24">Sürüm 4.6</span>
+<span style="background:#1e293b;padding:6px 12px;border-radius:8px;font-size:13px;color:#fbbf24">Sürüm 5.0</span>
 </div>
 <div class="kart-ana">
 <div id="cizim" class="bolum aktif">
@@ -158,6 +159,43 @@ img,video,canvas{max-width:100%;max-height:480px;border-radius:14px;margin-top:1
 <div id="yarismaDurum" class="durum"></div>
 </div>
 
+<div id="studio" class="bolum">
+<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;margin-bottom:10px">
+<select id="stHafta" style="width:auto;min-width:260px;margin:0"></select>
+<button class="btn" style="margin:0;padding:10px 14px" onclick="stAiYaz()">🤖 AI ile Haftayı Yaz</button>
+<button class="btn mor" style="margin:0;padding:10px 14px" onclick="document.getElementById('stFotoInp').click()">🖼️ Yanına Fotoğraf Koy</button>
+<input type="file" id="stFotoInp" accept="image/*" style="display:none" onchange="stFotoEkle(event)">
+<button class="btn" style="background:#0284c7;margin:0;padding:10px 14px" onclick="stDocIndir()">💾 Kaydet (.doc)</button>
+</div>
+<div style="max-width:880px;margin:auto;border-radius:8px;overflow:hidden;border:1px solid #64748b;box-shadow:0 15px 35px rgba(0,0,0,0.6)">
+<div style="background:#1e3a8a;color:#fff;padding:5px 12px;font-size:12px;display:flex;justify-content:space-between"><span>📄 <b>Ders_Notu.odt — LibreOffice Writer</b></span><span>— ▢ ✕</span></div>
+<div style="background:#f1f5f9;color:#1e293b;padding:4px 10px;font-size:12px;text-align:left;border-bottom:1px solid #cbd5e1;display:flex;gap:12px;flex-wrap:wrap"><span>Dosya</span><span>Düzenle</span><span>Görünüm</span><span>Ekle</span><span>Biçim</span><span>Biçemler</span><span>Tablo</span><span>Araçlar</span><span>Yardım</span></div>
+<div style="background:#e2e8f0;color:#1e293b;padding:6px 8px;display:flex;gap:5px;flex-wrap:wrap;align-items:center;border-bottom:1px solid #94a3b8">
+<button onclick="stDocIndir()" style="background:#fff;border:1px solid #94a3b8;border-radius:4px;padding:3px 7px;cursor:pointer">💾</button>
+<button onclick="document.execCommand('undo')" style="background:#fff;border:1px solid #94a3b8;border-radius:4px;padding:3px 7px;cursor:pointer">↩️</button>
+<select onchange="document.execCommand('fontName',false,this.value)" style="width:auto;padding:3px 6px;margin:0;background:#fff;color:#0f172a;border:1px solid #94a3b8;border-radius:4px;font-size:12px"><option value="Liberation Serif, Georgia, serif">Liberation Serif</option><option value="Liberation Sans, Arial, sans-serif">Liberation Sans</option><option value="DejaVu Sans, Verdana, sans-serif">DejaVu Sans</option><option value="Times New Roman, serif">Times New Roman</option><option value="Comic Sans MS, cursive">Comic Sans MS</option><option value="Courier New, monospace">Liberation Mono</option></select>
+<select onchange="document.execCommand('fontSize',false,this.value)" style="width:auto;padding:3px 6px;margin:0;background:#fff;color:#0f172a;border:1px solid #94a3b8;border-radius:4px;font-size:12px"><option value="3">12 pt</option><option value="2">10 pt</option><option value="4">14 pt</option><option value="5">18 pt</option><option value="6">24 pt</option></select>
+<button onclick="document.execCommand('bold')" style="background:#fff;border:1px solid #94a3b8;border-radius:4px;padding:3px 8px;font-weight:bold;cursor:pointer">K</button>
+<button onclick="document.execCommand('italic')" style="background:#fff;border:1px solid #94a3b8;border-radius:4px;padding:3px 8px;font-style:italic;cursor:pointer">T</button>
+<button onclick="document.execCommand('underline')" style="background:#fff;border:1px solid #94a3b8;border-radius:4px;padding:3px 8px;text-decoration:underline;cursor:pointer">A</button>
+<input type="color" value="#dc2626" onchange="document.execCommand('foreColor',false,this.value)" style="width:24px;height:22px;border:1px solid #94a3b8;padding:0;cursor:pointer">
+<button onclick="document.execCommand('justifyLeft')" style="background:#fff;border:1px solid #94a3b8;border-radius:4px;padding:3px 7px;cursor:pointer">⬅</button>
+<button onclick="document.execCommand('justifyCenter')" style="background:#fff;border:1px solid #94a3b8;border-radius:4px;padding:3px 7px;cursor:pointer">↔</button>
+<button onclick="document.execCommand('insertUnorderedList')" style="background:#fff;border:1px solid #94a3b8;border-radius:4px;padding:3px 7px;cursor:pointer">• Liste</button>
+</div>
+<div style="background:#94a3b8;padding:20px 10px;max-height:600px;overflow-y:auto">
+<div id="stSayfa" contenteditable="true" oninput="stSayac()" style="background:#ffffff;color:#0f172a;max-width:740px;min-height:800px;margin:auto;padding:45px 50px;text-align:left;font-family:'Liberation Serif',Georgia,serif;font-size:16px;line-height:1.6;box-shadow:0 4px 18px rgba(0,0,0,0.35);outline:none">
+<h2 style="color:#dc2626;border-bottom:2px solid #dc2626;padding-bottom:6px;margin-top:0">1. Hafta: Bilişim Teknolojilerinin Önemi</h2>
+<img id="stYanFoto" style="float:right;width:220px;max-height:210px;object-fit:contain;margin:4px 0 12px 16px;border:1px solid #cbd5e1;border-radius:6px;display:none">
+<h3 style="color:#1d4ed8;margin-bottom:4px">Bilişim Teknolojisi Nedir?</h3>
+<p>• Bilginin toplanması, işlenmesi, saklanması ve iletilmesini sağlayan tüm teknolojik araçlara <b>bilişim teknolojileri</b> denir.</p>
+<div style="margin-top:40px;border-top:1px solid #cbd5e1;padding-top:8px;font-size:13px;color:#475569;text-align:right">A.İ. • 5/D • E.Ö.G.</div>
+</div>
+</div>
+<div style="background:#e2e8f0;color:#334155;padding:4px 12px;font-size:11px;display:flex;justify-content:space-between;border-top:1px solid #94a3b8"><span id="stBilgi">Sayfa 1 / 1</span><span>Varsayılan Sayfa Biçemi • Türkçe (Türkiye) • %100</span></div>
+</div>
+</div>
+
 <div id="notlar" class="bolum">
 <select id="haftaSec" style="width:92%;max-width:700px" onchange="libreGoster()"></select><br>
 <div id="libreDurum" class="durum"></div>
@@ -166,17 +204,14 @@ img,video,canvas{max-width:100%;max-height:480px;border-radius:14px;margin-top:1
 </div>
 
 <div id="guncellemeler" class="bolum">
-<div class="guncelleme-item"><b style="color:#f59e0b">⚡ Sürüm 4.6 (En Yeni Güncelleme):</b> Türkçe karakter destekli (İ, ı, ş, ğ, ü, ö, ç) gelişmiş 10 Parmak Hızlı Yazma motoru, rekor sistemi ve sıfır hatalı kod mimarisi eklendi!</div>
-<div class="guncelleme-item"><b style="color:#38bdf8">🎮 Sürüm 4.5 (3 Büyük Bilişim Oyunu):</b> 3 Can + Kombo çarpanlı Ultra Eşleştirme Arenası, 30 saniyelik Hızlı Yazma Yarışı ve 10 Soruluk Bilişim Bilgi Yarışması eklendi.</div>
-<div class="guncelleme-item"><b style="color:#a855f7">✨ Sürüm 4.0 (Modern Yan Menü):</b> Sol taraftan açılır-kapanır modern menü (Sidebar) ve gruplanmış araçlar eklendi.</div>
-<div class="guncelleme-item"><b style="color:#ef4444">📄 Sürüm 3.6 (LibreOffice Ders Notları):</b> 5. Sınıf Bilişim 1. Dönem tüm 18 hafta için gerçek LibreOffice Writer ders notları ve yedek modlar eklendi.</div>
-<div class="guncelleme-item"><b style="color:#06b6d4">🎬 Sürüm 3.2 (60 Kare Video):</b> 10 bağlantılı sahneden 60 karelik akıcı AI video üretme motoru eklendi.</div>
-<div class="guncelleme-item"><b style="color:#22c55e">🔒 Sürüm 3.0 (Kalıcı Şifreli Sohbet):</b> Otomatik başlık ve şifre korumalı sohbet geçmişi eklendi.</div>
+<div class="guncelleme-item"><b style="color:#38bdf8">📝 Sürüm 5.0 (En Yeni Büyük Güncelleme):</b> Gerçek LibreOffice Writer arayüzüne sahip, 1-18. hafta AI destekli yazı yazan, yanına fotoğraf ekleyip gerçek belge (.doc) indiren <b>LibreOffice Writer Stüdyosu</b> eklendi!</div>
+<div class="guncelleme-item"><b style="color:#f59e0b">⚡ Sürüm 4.6:</b> Türkçe karakter destekli 10 Parmak Hızlı Yazma Yarışı, rekor sistemi ve 10 Soruluk Bilgi Yarışması eklendi.</div>
+<div class="guncelleme-item"><b style="color:#a855f7">✨ Sürüm 4.0:</b> Sol taraftan açılır-kapanır modern menü (Sidebar) ve 3 Can + Kombo Eşleştirme Arenası eklendi.</div>
+<div class="guncelleme-item"><b style="color:#06b6d4">🎬 Sürüm 3.2:</b> 10 bağlantılı sahneden 60 karelik akıcı AI video ve kalıcı şifreli sohbet sistemi eklendi.</div>
 </div>
 
 </div>
-</div>
-<script>
+<<script>
 const H="https://",TR=H+"api.mymemory.translated.net/get?q=",API=H+["square-star-0218","mutluessekler42","workers","dev"].join(".");
 let b64="",medya="",medyaTur="",aktifId=null,bekleyen=true,vidTimer=null,vidUrl="";
 
@@ -298,6 +333,7 @@ async function sitedeVideoUret(){
 }
 function videoIndir(){if(!vidUrl)return;const a=document.createElement("a");a.href=vidUrl;a.download="ai-video.webm";a.click()}
 function medyaSec(e){const f=e.target.files[0];if(!f)return;if(f.size>8*1024*1024)return document.getElementById('medyaBilgi').innerText="⚠️ 8 MB'dan küçük seç!";const rd=new FileReader();rd.onload=()=>{medya=rd.result;medyaTur=f.type;document.getElementById('medyaBilgi').innerText="✅ Eklendi: "+f.name};rd.readAsDataURL(f);}
+/div>
 async function gonder(){
   const inp=document.getElementById('soru'),c=document.getElementById('chat'),s=inp.value.trim();if(!s&&!medya)return;
   const mHtml=medya?(medyaTur.startsWith("video")?`<video src="${medya}" controls></video>`:`<img src="${medya}">`):"",gMetin=s||"[Görsel/Video]";
@@ -469,6 +505,39 @@ function cevapVer(sec,btn){
   setTimeout(()=>{yIdx++;soruCiz();},1200);
 }
 
+function stSayac(){
+  const txt=document.getElementById('stSayfa').innerText.trim();
+  const kel=txt?txt.split(/\s+/).length:0;
+  document.getElementById('stBilgi').innerText=`Sayfa 1 / 1 • ${kel} sözcük, ${txt.length} karakter`;
+}
+
+function stFotoEkle(e){
+  const f=e.target.files[0];if(!f)return;
+  const rd=new FileReader();
+  rd.onload=()=>{const im=document.getElementById('stYanFoto');im.src=rd.result;im.style.display="block";};
+  rd.readAsDataURL(f);
+}
+
+async function stAiYaz(){
+  const sel=document.getElementById('stHafta'),konu=sel.options[sel.selectedIndex].text,sayfa=document.getElementById('stSayfa');
+  const eskiFoto=document.getElementById('stYanFoto')?document.getElementById('stYanFoto').outerHTML:'<img id="stYanFoto" style="float:right;width:220px;max-height:210px;object-fit:contain;margin:4px 0 12px 16px;border:1px solid #cbd5e1;border-radius:6px;display:none">';
+  sayfa.innerHTML=`<h2 style="color:#dc2626;border-bottom:2px solid #dc2626;padding-bottom:6px;margin-top:0">${konu}</h2>${eskiFoto}<p style="color:#1d4ed8">⏳ Yapay zeka LibreOffice belgesini yazıyor...</p>`;
+  try{
+    const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tip:"sohbet",mesaj:`5. sınıf Bilişim Teknolojileri müfredatına göre '${konu}' konusu için öğrenci ders notu yaz. Alt başlıkların başına [B] koy, maddelerin başına • koy, önemli kelimeleri **kalın** yap. Yaklaşık 180 kelime olsun.`})});
+    const d=await r.json();
+    let icerik=(d.cevap||"• Konu özeti hazırlanıyor.").replace(/\[B\](.*)/g,"<h3 style='color:#1d4ed8;margin-bottom:4px'>$1</h3>").replace(/\*\*(.*?)\*\*/g,"<b>$1</b>").replace(/\n/g,"<br>");
+    sayfa.innerHTML=`<h2 style="color:#dc2626;border-bottom:2px solid #dc2626;padding-bottom:6px;margin-top:0">${konu}</h2>${eskiFoto}<div>${icerik}</div><div style="margin-top:40px;border-top:1px solid #cbd5e1;padding-top:8px;font-size:13px;color:#475569;text-align:right">A.İ. • 5/D • E.Ö.G.</div>`;
+  }catch(e){
+    sayfa.innerHTML=`<h2 style="color:#dc2626;border-bottom:2px solid #dc2626;padding-bottom:6px;margin-top:0">${konu}</h2>${eskiFoto}<h3 style="color:#1d4ed8">Konu Özeti</h3><p>• <b>${konu}</b> dersi kapsamında temel bilişim kavramlarını ve günlük hayat örneklerini öğreniriz.</p><div style="margin-top:40px;border-top:1px solid #cbd5e1;padding-top:8px;font-size:13px;color:#475569;text-align:right">A.İ. • 5/D • E.Ö.G.</div>`;
+  }
+  stSayac();
+}
+
+function stDocIndir(){
+  const html="<html><head><meta charset='utf-8'></head><body>"+document.getElementById('stSayfa').innerHTML+"</body></html>";
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([html],{type:"application/msword"}));a.download="LibreOffice-Ders-Notu.doc";a.click();
+}
+
 function libreGoster(){
   const no=document.getElementById('haftaSec').value;
   const img=document.getElementById('libreResim'),durum=document.getElementById('libreDurum'),btn=document.getElementById('libreIndir');
@@ -480,9 +549,11 @@ function libreGoster(){
 }
 
 function init(){
-  document.getElementById('haftaSec').innerHTML=HAFTALAR.map((h,i)=>`<option value="${i+1}">${h}</option>`).join("");
+  const opt=HAFTALAR.map((h,i)=>`<option value="${i+1}">${h}</option>`).join("");
+  document.getElementById('haftaSec').innerHTML=opt;
+  document.getElementById('stHafta').innerHTML=opt;
   document.getElementById('rekorRozet').innerText="🥇 Rekor: "+(localStorage.getItem("ai_yazma_rekor")||0);
-  cizListe();libreGoster();aiSeviyeUret();yarismaBaslat();
+  cizListe();libreGoster();aiSeviyeUret();yarismaBaslat();stSayac();
 }
 init();
 </script>
