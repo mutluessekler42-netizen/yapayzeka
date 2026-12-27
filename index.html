@@ -110,15 +110,8 @@ img,video,canvas{max-width:100%;max-height:480px;border-radius:14px;margin-top:1
 </div>
 </div>
 
-<div id="karAtolyeBar" style="display:none;background:linear-gradient(90deg,#0c4a6e,#1e3a8a);border:2px solid #7dd3fc;border-radius:16px;padding:12px 16px;margin-bottom:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
-<div style="text-align:left">
-<b style="color:#bae6fd;font-size:15px">❄️ Kış & Kardan Adam Atölyesi</b><br>
-<span id="karBilgi" style="font-size:13px;color:#e0f2fe">Biriken Kar: %0 | ⚪ Kar Topu: 0 | ⛄ Kardan Adam: 0</span>
-</div>
-<div style="display:flex;gap:8px;flex-wrap:wrap">
-<button class="btn" style="background:#0284c7;margin:0;padding:8px 14px" onclick="karTopuYap()">⚪ Kar Topu Topla</button>
-<button class="btn" style="background:#f8fafc;color:#0f172a;margin:0;padding:8px 14px" onclick="kardanAdamYap()">⛄ Kardan Adam Yap (3 Top)</button>
-</div>
+<div id="karAtolyeBar" style="display:none;background:linear-gradient(90deg,#0c4a6e,#1e3a8a);border:2px solid #7dd3fc;border-radius:16px;padding:10px 16px;margin-bottom:14px;text-align:center;color:#e0f2fe;font-size:14px">
+❄️ <b>İmlecinle Ekrandaki Karları Süpürerek Kar Topu Oluştur, Sonra Topları Fareyle Üst Üste Sürükleyip Kardan Adam Yap!</b> &nbsp;|&nbsp; <span id="karBilgi" style="color:#fbbf24;font-weight:bold">Toplanan Kar: %0</span>
 </div>
 
 <div class="kart-ana">
@@ -265,7 +258,7 @@ img,video,canvas{max-width:100%;max-height:480px;border-radius:14px;margin-top:1
 </div>
 
 <div id="guncellemeler" class="bolum">
-<div class="guncelleme-item"><b style="color:var(--ana)">❄️ Sürüm 7.5 (En Yeni Büyük Güncelleme):</b> Ekranda kar yağdıran, kutuların üstünde kar biriktiren ve <b>⚪ Kar Topu + ⛄ Kardan Adam</b> yaptırmayı sağlayan <b>Kar Modu</b>, 4 farklı <b>Tema Seçici</b>, kalıcı cihaz profili, <b>🟢 Canlı Aktif Kişi Sayacı</b> ve sadece yöneticiye özel <b>👑 Tüm Hesaplar Paneli</b> eklendi!</div>
+<div class="guncelleme-item"><b style="color:var(--ana)">❄️ Sürüm 8.0 (En Yeni Büyük Güncelleme):</b> Fare imleciyle ekrandaki karları süpürüp <b>⚪ Kar Topu</b> yapma ve topları sürükleyip üst üste koyarak <b>⛄ Kardan Adam</b> inşa etme özelliği, 4 farklı <b>Tema Seçici</b>, kalıcı cihaz profili, <b>🟢 Canlı Aktif Kişi Sayacı</b> ve sadece yöneticiye özel <b>👑 Tüm Hesaplar Paneli</b> eklendi!</div>
 <div class="guncelleme-item"><b style="color:#f59e0b">⚡ Sürüm 6.5:</b> Canlı meteoroloji & internet aramalı Groq AI, 3 Bilişim Oyunu ve 23+ yazı tipli LibreOffice Writer Stüdyosu eklendi.</div>
 </div>
 
@@ -274,12 +267,9 @@ img,video,canvas{max-width:100%;max-height:480px;border-radius:14px;margin-top:1
 <script>
 const H="https://",TR=H+"api.mymemory.translated.net/get?q=",API=H+["spring-bread-1cfe","mutluessekler42","workers","dev"].join(".");
 let b64="",medya="",medyaTur="",aktifId=null,bekleyen=true,vidTimer=null,vidUrl="",yonSifre="";
-let karAktif=false,karTimer=null,birikenKar=0,karTopu=0,kardanAdam=0,taneler=[];
+let karAktif=false,karTimer=null,birikenKar=0,kardanAdam=0,taneler=[],suruklenen=null,offX=0,offY=0,karToplar=[],supurme=0;
 
-function temaDegis(t){
-  document.body.className=t;
-  localStorage.setItem("ai_secili_tema",t);
-}
+function temaDegis(t){document.body.className=t;localStorage.setItem("ai_secili_tema",t);}
 
 function cihazBilgisiAl(){
   const ua=navigator.userAgent;
@@ -294,9 +284,8 @@ function profilKontrol(){
   let cid=localStorage.getItem("ai_cihaz_id");
   if(!cid){cid="c_"+Date.now()+"_"+Math.random().toString(36).slice(2,7);localStorage.setItem("ai_cihaz_id",cid);}
   const ad=localStorage.getItem("ai_profil_ad"),ack=localStorage.getItem("ai_profil_ack");
-  if(!ad){
-    document.getElementById('kayitModal').style.display="flex";
-  }else{
+  if(!ad){document.getElementById('kayitModal').style.display="flex";}
+  else{
     document.getElementById('profilKart').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><b style="color:var(--ana)">👤 ${ad}</b><button onclick="document.getElementById('kayitModal').style.display='flex'" style="background:none;border:none;color:#fbbf24;cursor:pointer;font-size:12px">✏️</button></div><div style="color:#cbd5e1;margin-top:3px">${ack||""}</div>`;
   }
   nabizGonder();
@@ -322,11 +311,7 @@ async function nabizGonder(){
 }
 
 async function yoneticiAc(sor=false){
-  if(sor||!yonSifre){
-    const g=prompt("👑 Yönetici Şifresini Gir:");
-    if(!g)return;
-    yonSifre=g.trim();
-  }
+  if(sor||!yonSifre){const g=prompt("👑 Yönetici Şifresini Gir:");if(!g)return;yonSifre=g.trim();}
   const dur=document.getElementById('yoneticiDurum'),lst=document.getElementById('yoneticiListe');
   dur.innerText="⏳ Buluttaki kayıtlı tüm hesaplar yükleniyor...";
   try{
@@ -343,16 +328,8 @@ function cizYoneticiListe(liste){
   const lst=document.getElementById('yoneticiListe'),simdi=Date.now();
   if(!liste.length){lst.innerHTML='<div class="guncelleme-item">Henüz kayıtlı hesap yok.</div>';return;}
   lst.innerHTML=liste.map(h=>{
-    const aktifMi=(simdi-h.sonGorulme)<45000;
-    const saat=new Date(h.sonGorulme).toLocaleString('tr-TR');
-    return `<div class="guncelleme-item" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-      <div>
-        <b style="color:var(--ana);font-size:16px">${aktifMi?'🟢':'⚪'} ${h.ad}</b> <span style="font-size:12px;color:#fbbf24">(${h.cihaz})</span><br>
-        <span style="color:#e2e8f0;font-size:14px">📝 ${h.aciklama}</span><br>
-        <span style="color:#94a3b8;font-size:11px">🕒 Son Görülme: ${saat} • ID: ${h.cihazId}</span>
-      </div>
-      <button class="btn kirmizi" style="margin:0;padding:8px 14px" onclick="yoneticiSil('${h.cihazId}','${h.ad}')">🗑️ Sil</button>
-    </div>`;
+    const aktifMi=(simdi-h.sonGorulme)<45000,saat=new Date(h.sonGorulme).toLocaleString('tr-TR');
+    return `<div class="guncelleme-item" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><b style="color:var(--ana);font-size:16px">${aktifMi?'🟢':'⚪'} ${h.ad}</b> <span style="font-size:12px;color:#fbbf24">(${h.cihaz})</span><br><span style="color:#e2e8f0;font-size:14px">📝 ${h.aciklama}</span><br><span style="color:#94a3b8;font-size:11px">🕒 Son Görülme: ${saat} • ID: ${h.cihazId}</span></div><button class="btn kirmizi" style="margin:0;padding:8px 14px" onclick="yoneticiSil('${h.cihazId}','${h.ad}')">🗑️ Sil</button></div>`;
   }).join("");
 }
 
@@ -367,124 +344,93 @@ function karModuToggle(){
   karAktif=!karAktif;
   const cv=document.getElementById('karCanvas'),bar=document.getElementById('karAtolyeBar'),btn=document.getElementById('karBtn');
   if(karAktif){
-    btn.innerText="❄️ Kar Modu: AÇIK";bar.style.display="flex";cv.style.display="block";
+    btn.innerText="❄️ Kar Modu: AÇIK";bar.style.display="block";cv.style.display="block";
     cv.width=window.innerWidth;cv.height=window.innerHeight;
-    taneler=Array.from({length:90},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*3+1.5,s:Math.random()*1.5+0.8}));
+    taneler=Array.from({length:95},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*3+1.5,s:Math.random()*1.5+0.8}));
     const ctx=cv.getContext("2d");
     karTimer=setInterval(()=>{
-      ctx.clearRect(0,0,cv.width,cv.height);
-      ctx.fillStyle="rgba(255,255,255,0.85)";
+      ctx.clearRect(0,0,cv.width,cv.height);ctx.fillStyle="rgba(255,255,255,0.9)";
       taneler.forEach(t=>{ctx.beginPath();ctx.arc(t.x,t.y,t.r,0,Math.PI*2);ctx.fill();t.y+=t.s;t.x+=Math.sin(t.y/35)*0.6;if(t.y>cv.height){t.y=-5;t.x=Math.random()*cv.width;}});
-      if(birikenKar<100){birikenKar=Math.min(100,birikenKar+0.25);document.documentElement.style.setProperty('--kar',Math.round(birikenKar/8)+"px");karGuncelle();}
-    },50);
+      if(birikenKar<100){birikenKar=Math.min(100,birikenKar+0.25);document.documentElement.style.setProperty('--kar',Math.round(birikenKar/8)+"px");}
+    },45);
   }else{
     btn.innerText="❄️ Kar Modu: KAPALI";bar.style.display="none";cv.style.display="none";clearInterval(karTimer);
     document.documentElement.style.setProperty('--kar',"0px");
+    document.querySelectorAll('.kar-topu-obj,.kardan-adam-obj').forEach(e=>e.remove());
+    karToplar=[];supurme=0;
   }
 }
 
-function karGuncelle(){
-  document.getElementById('karBilgi').innerText=`Biriken Kar: %${Math.floor(birikenKar)} | ⚪ Kar Topu: ${karTopu} | ⛄ Kardan Adam: ${kardanAdam} ${"⛄".repeat(Math.min(kardanAdam,10))}`;
+function yeniKarTopuYarat(x,y){
+  const boyut=[68,52,38][karToplar.length%3],el=document.createElement("div");
+  el.className="kar-topu-obj";
+  el.style.cssText=`position:fixed;left:${x-boyut/2}px;top:${y-boyut/2}px;width:${boyut}px;height:${boyut}px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#ffffff,#cbd5e1);box-shadow:0 6px 16px rgba(0,0,0,0.45);cursor:grab;z-index:900;user-select:none;touch-action:none`;
+  el.onpointerdown=(ev)=>{suruklenen=el;offX=ev.clientX-el.offsetLeft;offY=ev.clientY-el.offsetTop;el.style.cursor="grabbing";};
+  document.body.appendChild(el);karToplar.push(el);
 }
 
-function karTopuYap(){
-  if(birikenKar<20)return alert("❄️ Biraz daha kar yağmasını bekle! (En az %20 birikmiş kar gerekli)");
-  birikenKar-=20;karTopu++;
+window.addEventListener("pointermove",(e)=>{
+  if(suruklenen){suruklenen.style.left=(e.clientX-offX)+"px";suruklenen.style.top=(e.clientY-offY)+"px";return;}
+  if(!karAktif||birikenKar<8)return;
+  supurme+=1.5;birikenKar=Math.max(0,birikenKar-0.35);
   document.documentElement.style.setProperty('--kar',Math.round(birikenKar/8)+"px");
-  karGuncelle();
-}
+  document.getElementById('karBilgi').innerText=`Toplanan Kar: %${Math.min(100,Math.floor(supurme))} | ⚪ Kar Topu: ${karToplar.length} | ⛄ Kardan Adam: ${kardanAdam}`;
+  if(supurme>=100){supurme=0;yeniKarTopuYarat(e.clientX,e.clientY);}
+});
 
-function kardanAdamYap(){
-  if(karTopu<3)return alert("⚪ Kardan adam yapmak için en az 3 Kar Topu toplamalısın!");
-  karTopu-=3;kardanAdam++;karGuncelle();
-  alert(`🎉 Tebrikler! ${kardanAdam}. Kardan Adamını yaptın! ⛄`);
-}
+window.addEventListener("pointerup",()=>{
+  if(!suruklenen)return;suruklenen.style.cursor="grab";
+  const r1=suruklenen.getBoundingClientRect();
+  const yakinlar=karToplar.filter(t=>{const r2=t.getBoundingClientRect();return Math.hypot((r1.left+r1.width/2)-(r2.left+r2.width/2),(r1.top+r1.height/2)-(r2.top+r2.height/2))<85;});
+  if(yakinlar.length>=3){
+    const cx=r1.left,cy=r1.top-40;
+    yakinlar.slice(0,3).forEach(t=>{t.remove();karToplar=karToplar.filter(k=>k!==t);});
+    kardanAdam++;const kd=document.createElement("div");kd.className="kardan-adam-obj";kd.innerHTML="⛄";
+    kd.style.cssText=`position:fixed;left:${cx}px;top:${cy}px;font-size:74px;z-index:905;cursor:grab;user-select:none;filter:drop-shadow(0 6px 12px rgba(0,0,0,0.5))`;
+    kd.onpointerdown=(ev)=>{suruklenen=kd;offX=ev.clientX-kd.offsetLeft;offY=ev.clientY-kd.offsetTop;};
+    document.body.appendChild(kd);document.getElementById('karBilgi').innerText=`🎉 Tebrikler! ${kardanAdam}. Kardan Adamını Yaptın! ⛄`;
+  }
+  suruklenen=null;
+});
+function menuToggle(){const s=document.getElementById('sidebar'),i=document.getElementById('icerik');if(window.innerWidth<=768)s.classList.toggle('acik-mobil');else{s.classList.toggle('kapali');i.classList.toggle('genis');}}
+function ac(id,b){document.querySelectorAll('.bolum,.menu-btn').forEach(x=>x.classList.remove('aktif'));document.getElementById(id).classList.add('aktif');b.classList.add('aktif');document.getElementById('sayfaBaslik').innerText=b.innerText;if(window.innerWidth<=768)document.getElementById('sidebar').classList.remove('acik-mobil');if(id==='sohbet')cizListe();if(id==='yonetici')yoneticiAc(false);}
+async function cevir(t){try{const r=await fetch(TR+encodeURIComponent(t)+"&langpair=tr|en");const d=await r.json();if(d.responseStatus===200)return d.responseData.translatedText}catch(e){}return t}
+async function git(id,adr,dId){const t=document.getElementById(id).value.trim(),d=document.getElementById(dId);if(t){const en=await cevir(t);try{await navigator.clipboard.writeText(en);d.innerText="✅ Kopyalandı, yapıştır!"}catch(e){}}window.open(H+adr,"_blank")}
+function getir(){try{return JSON.parse(localStorage.getItem("ai_kalici_sohbet")||"[]")}catch(e){return[]}}
+function kaydet(l){try{localStorage.setItem("ai_kalici_sohbet",JSON.stringify(l))}catch(e){alert("Hafıza doldu!")}}
+function cizListe(){const l=getir(),k=document.getElementById('liste');k.innerHTML=l.length?l.map(s=>`<div class="kart ${s.id===aktifId?'secili':''}" onclick="acSohbet('${s.id}')"><span>${s.id===aktifId?'🔓':'🔒'} ${s.ad}</span><span onclick="event.stopPropagation();silSohbet('${s.id}')" style="color:#f87171">🗑️</span></div>`).join(""):'<div style="color:#94a3b8;font-size:13px">Henüz kilitli sohbet yok.</div>';}
+function yeniSohbet(){aktifId=null;bekleyen=true;document.getElementById('baslik').innerText="✨ Yeni Sohbet";document.getElementById('chat').innerHTML='<div class="msg bot">Merhaba! İlk mesajını yaz, sohbetine isim verip şifre belirlemeni isteyeceğim. 😊</div>';cizListe();}
+function acSohbet(id){const s=getir().find(x=>x.id===id);if(!s||aktifId===id)return;const g=prompt("🔒 '"+s.ad+"' için şifreyi gir:");if(g===null)return;if(g.trim()!==s.sifre)return alert("❌ Yanlış şifre!");aktifId=s.id;bekleyen=false;document.getElementById('baslik').innerText="🔓 Aktif Sohbet: "+s.ad;cizMesaj(s.msj);cizListe();}
+function silSohbet(id){const l=getir(),s=l.find(x=>x.id===id);if(!s)return;const g=prompt("🗑️ '"+s.ad+"' silinsin mi? Şifreyi gir:");if(g===null)return;if(g.trim()!==s.sifre)return alert("❌ Yanlış şifre!");kaydet(l.filter(x=>x.id!==id));aktifId===id?kilitle():cizListe();}
+function kilitle(){aktifId=null;bekleyen=true;document.getElementById('baslik').innerText="🔒 Sohbet Kilitlendi";document.getElementById('chat').innerHTML='<div class="msg bot">🔒 Sohbet kilitlendi ve saklandı!</div>';cizListe();}
+function cizMesaj(m){const c=document.getElementById('chat');c.innerHTML=m.map(x=>`<div class="msg ${x.k}">${x.t}</div>`).join("");c.scrollTop=c.scrollHeight}
+function ekleKayit(k,t){if(!aktifId)return;const l=getir(),i=l.findIndex(x=>x.id===aktifId);if(i>-1){l[i].msj.push({k,t});kaydet(l)}}
+async function uret(){const t=document.getElementById('metin').value.trim(),d=document.getElementById('durum1'),i=document.getElementById('resim1'),b=document.getElementById('indir1'),m=document.getElementById('mod').value;if(!t)return;if(m==="perchance")return git('metin','perchance.org/ai-text-to-image-generator','durum1');d.innerText="⏳ Cloudflare AI çiziyor...";i.style.display="none";b.style.display="none";const en=await cevir(t);try{const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tip:"resim",mesaj:en+document.getElementById('tarz').value,model:m})});const data=await r.json();if(data.resim){i.src=data.resim;i.style.display="inline-block";b.style.display="inline-block";d.innerText="✅ Hazır!";}else d.innerText="⚠️ Hata: "+(data.hata||"Perchance AI seçebilirsin");}catch(e){d.innerText="⚠️ Bağlantı hatası!";}}
+function onizle(e){const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const img=new Image();img.onload=()=>{const c=document.createElement("canvas");c.width=512;c.height=512;c.getContext("2d").drawImage(img,0,0,512,512);const u=c.toDataURL("image/jpeg",0.9);b64=u.split(',')[1];const i=document.getElementById('onizlemeImg');i.src=u;i.style.display="inline-block";document.getElementById('durum2').innerText="✅ Fotoğraf hazır!";};img.src=rd.result;};rd.readAsDataURL(f);}
+async function duzenleUret(){const t=document.getElementById('duzenleMetin').value.trim(),d=document.getElementById('durum2'),i=document.getElementById('resim2'),b=document.getElementById('indir2');if(!b64)return d.innerText="⚠️ Önce fotoğraf seç!";if(!t)return d.innerText="⚠️ Ne dönüştürmek istediğini yaz!";d.innerText="⏳ Dönüştürülüyor...";i.style.display="none";b.style.display="none";const en=await cevir(t);try{const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tip:"duzenle",mesaj:en,resimBase64:b64})});const data=await r.json();if(data.resim){i.src=data.resim;i.style.display="inline-block";b.style.display="inline-block";d.innerText="✅ Dönüştürüldü!";}else d.innerText="⚠️ "+(data.hata||"Tekrar dene.");}catch(e){d.innerText="⚠️ Hata: "+e.message;}}
+function indir(id,ad){const a=document.createElement("a");a.href=document.getElementById(id).src;a.download=ad;a.click()}
+async function sitedeVideoUret(){const t=document.getElementById('videoMetin').value.trim(),d=document.getElementById('durum3'),cv=document.getElementById('vidTuval'),b=document.getElementById('indir3');if(!t)return;if(vidTimer)clearInterval(vidTimer);cv.style.display="none";b.style.display="none";const en=await cevir(t),resimler=[];try{d.innerText="🎬 Kare 1/10 çiziliyor...";const ilk=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tip:"resim",mesaj:en+", cinematic animation scene",model:"flux"})}).then(r=>r.json());if(!ilk.resim)return d.innerText="⚠️ Başlangıç karesi çizilemedi.";let sonB64=ilk.resim.split(',')[1];const im0=new Image();im0.src=ilk.resim;await new Promise(ok=>im0.onload=ok);resimler.push(im0);for(let k=2;k<=10;k++){d.innerText=`🎬 Kare ${k}/10 çiziliyor...`;const dev=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tip:"videoKare",mesaj:en,resimBase64:sonB64})}).then(r=>r.json());if(dev.resim){sonB64=dev.resim.split(',')[1];const im=new Image();im.src=dev.resim;await new Promise(ok=>im.onload=ok);resimler.push(im);}else break;}cv.style.display="inline-block";const ctx=cv.getContext("2d"),rec=new MediaRecorder(cv.captureStream(20),{mimeType:"video/webm"}),chunks=[];rec.ondataavailable=e=>{if(e.data.size>0)chunks.push(e.data)};rec.onstop=()=>{vidUrl=URL.createObjectURL(new Blob(chunks,{type:"video/webm"}));b.style.display="inline-block";d.innerText=`✅ 60 karelik video hazır!`;};rec.start();let kare=0;vidTimer=setInterval(()=>{const pos=(kare/60)*(resimler.length-1),idx=Math.min(Math.floor(pos),resimler.length-1),nxt=Math.min(idx+1,resimler.length-1),alf=pos-idx;ctx.globalAlpha=1;ctx.drawImage(resimler[idx],0,0,512,512);if(nxt!==idx){ctx.globalAlpha=alf;ctx.drawImage(resimler[nxt],0,0,512,512);}if(++kare>=60&&rec.state==="recording")rec.stop();},50);}catch(e){d.innerText="⚠️ Bağlantı hatası.";}}
+function videoIndir(){if(!vidUrl)return;const a=document.createElement("a");a.href=vidUrl;a.download="ai-video.webm";a.click()}
+function medyaSec(e){const f=e.target.files[0];if(!f)return;if(f.size>8*1024*1024)return document.getElementById('medyaBilgi').innerText="⚠️ 8 MB'dan küçük seç!";const rd=new FileReader();rd.onload=()=>{medya=rd.result;medyaTur=f.type;document.getElementById('medyaBilgi').innerText="✅ Eklendi: "+f.name};rd.readAsDataURL(f);}
+async function gonder(){const inp=document.getElementById('soru'),c=document.getElementById('chat'),s=inp.value.trim();if(!s&&!medya)return;const mHtml=medya?(medyaTur.startsWith("video")?`<video src="${medya}" controls></video>`:`<img src="${medya}">`):"",gMetin=s||"[Görsel/Video]";c.innerHTML+=`<div class="msg sen">${s||"Bunu incele"}${mHtml}</div>`;ekleKayit("sen",gMetin);inp.value="";const gMedya=medya;medya="";medyaTur="";document.getElementById('medyaBilgi').innerText="";document.getElementById('medyaInp').value="";const id="b"+Date.now();c.innerHTML+=`<div class="msg bot" id="${id}">⏳ Yazıyor...</div>`;c.scrollTop=c.scrollHeight;if(document.getElementById('sohbetMod').value==="yerel"){const y="📚 (Yerleşik Bilişim Modu): '"+(s||"Görsel")+"' konusu 5. sınıf Bilişim Teknolojileri müfredatında yer alan temel kavramlardandır.";document.getElementById(id).innerText=y;ekleKayit("bot",y);return;}try{const [r,br]=await Promise.all([fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tip:"sohbet",mesaj:s,medyaDataUrl:gMedya})}),bekleyen?fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tip:"baslik",mesaj:s||"Görsel Analizi"})}):Promise.resolve(null)]);const data=await r.json(),y=data.cevap||("⚠️ Hata: "+(data.hata||"Tekrar sorar mısın?"));document.getElementById(id).innerText=y;if(bekleyen){bekleyen=false;let ad="Sohbet "+new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});if(br){const bd=await br.json();if(bd.baslik)ad=bd.baslik.replace(/["'*#.:]/g,"").trim().slice(0,28);}setTimeout(()=>{const sf=prompt("🤖 AI sohbetine '"+ad+"' adını verdi!\n🔒 Sonsuza dek korumak için şifre belirle:");if(sf&&sf.trim()){const l=getir(),yeni={id:"s"+Date.now(),ad,sifre:sf.trim(),msj:[{k:"sen",t:gMetin},{k:"bot",t:y}]};l.unshift(yeni);kaydet(l);aktifId=yeni.id;document.getElementById('baslik').innerText="🔓 Aktif Sohbet: "+ad;cizListe();}},200);}else ekleKayit("bot",y);}catch(e){document.getElementById(id).innerText="Bağlantı hatası.";}c.scrollTop=c.scrollHeight;}
 const HAFTALAR=["1. Hafta: Bilişim Teknolojilerinin Önemi","2. Hafta: Bilişim Teknolojileri Kullanım Alanları","3. Hafta: Teknoloji ve Sağlık","4. Hafta: Bilgisayar Sistemleri ve Donanım Parçaları","5. Hafta: Giriş ve Çıkış Birimleri","6. Hafta: Yazılım Türleri","7. Hafta: Dosya ve Klasör Yönetimi","8. Hafta: Dijital Yurttaşlık","9. Hafta: Bilişim Etiği ve Telif Hakları","10. Hafta: Gizlilik ve Bilgi Güvenliği","11. Hafta: Zararlı Yazılımlar ve Antivirüs","12. Hafta: Bilgisayar Ağları (LAN, WAN, Modem)","13. Hafta: Arama Motorları ve Güvenli Araştırma","14. Hafta: E-Posta ve İletişim Araçları","15. Hafta: Kelime İşlemci Programları","16. Hafta: Sunu Hazırlama Programları","17. Hafta: Görsel ve Video İşleme","18. Hafta: 1. Dönem Genel Değerlendirme"];
-
-const ZORLUKLAR=[
-  {ad:"🟢 Seviye 1: KOLAY (3 Çift)",renk:"#22c55e",adet:3,tarif:"çok temel ve kolay"},
-  {ad:"🟡 Seviye 2: ORTA (4 Çift)",renk:"#eab308",adet:4,tarif:"orta zorlukta"},
-  {ad:"🟠 Seviye 3: ZOR (5 Çift)",renk:"#f97316",adet:5,tarif:"zor ve detaylı"},
-  {ad:"🔴 Seviye 4: MEGA ZOR (6 Çift)",renk:"#ef4444",adet:6,tarif:"mega zor ve ileri düzey"}
-];
-
+const ZORLUKLAR=[{ad:"🟢 Seviye 1: KOLAY (3 Çift)",renk:"#22c55e",adet:3,tarif:"çok temel ve kolay"},{ad:"🟡 Seviye 2: ORTA (4 Çift)",renk:"#eab308",adet:4,tarif:"orta zorlukta"},{ad:"🟠 Seviye 3: ZOR (5 Çift)",renk:"#f97316",adet:5,tarif:"zor ve detaylı"},{ad:"🔴 Seviye 4: MEGA ZOR (6 Çift)",renk:"#ef4444",adet:6,tarif:"mega zor ve ileri düzey"}];
 let seviyeIdx=0,secSol=null,puan=0,eslesen=0,toplamCift=3,can=3,kombo=1;
-
-function guncelleUst(){
-  document.getElementById('canRozet').innerText="❤️".repeat(Math.max(0,can))+"🖤".repeat(Math.max(0,3-can));
-  document.getElementById('puanRozet').innerText=`🏆 Puan: ${puan} | 🔥 ${kombo}x`;
-  document.getElementById('oyunBar').style.width=Math.round((eslesen/toplamCift)*100)+"%";
-}
-
-async function aiSeviyeUret(){
-  const z=ZORLUKLAR[Math.min(seviyeIdx,ZORLUKLAR.length-1)];
-  toplamCift=z.adet;secSol=null;eslesen=0;can=3;kombo=1;
-  const rozet=document.getElementById('seviyeRozet');rozet.innerText=z.ad;rozet.style.background=z.renk;
-  guncelleUst();
-  document.getElementById('oyunDurum').innerText=`🤖 ${z.ad} için görselli kartlar hazırlanıyor...`;
-  document.getElementById('solSutun').innerHTML="";document.getElementById('sagSutun').innerHTML="";
-  const istek=`5. sınıf Bilişim Teknolojileri 1. dönem konularından ${z.tarif} seviyede tam ${z.adet} adet eşleştirme çifti üret. SADECE şu JSON formatında cevap ver: [{"ikon":"💻","kavram":"Donanım","tanim":"Bilgisayarın elle tutulan parçaları"}]`;
-  try{
-    const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tip:"sohbet",mesaj:istek})});
-    const d=await r.json();const jsonMetin=(d.cevap||"").match(/\[[\s\S]*\]/);
-    let liste=jsonMetin?JSON.parse(jsonMetin[0]):null;
-    if(!liste||liste.length<2)throw new Error("Yedek");
-    kartlariCiz(liste.slice(0,z.adet));
-  }catch(e){
-    const yedek=[
-      {ikon:"🧠",kavram:"İşlemci (CPU)",tanim:"Bilgisayarın tüm işlemleri yapan beyni"},
-      {ikon:"⌨️",kavram:"Klavye",tanim:"Bilgisayara harf ve sayı giren giriş birimi"},
-      {ikon:"🖨️",kavram:"Yazıcı",tanim:"Ekrandaki bilgileri kağıda aktaran çıkış birimi"},
-      {ikon:"🛡️",kavram:"Antivirüs",tanim:"Zararlı yazılımları tespit edip temizleyen program"},
-      {ikon:"🌐",kavram:"WAN (Geniş Ağ)",tanim:"Ülkeler ve kıtalar arası en büyük bilgisayar ağı"},
-      {ikon:"👣",kavram:"Dijital Ayak İzi",tanim:"İnternette gezinirken bıraktığımız tüm veri izleri"}
-    ].sort(()=>Math.random()-0.5).slice(0,z.adet);
-    kartlariCiz(yedek);
-  }
-}
-
-function kartlariCiz(liste){
-  toplamCift=liste.length;guncelleUst();
-  document.getElementById('oyunDurum').innerText="Soldan görselli kavrama tıkla, sağdan doğru tanımını eşleştir!";
-  const sol=liste.map((c,i)=>({ikon:c.ikon||"💡",t:c.kavram,id:i}));
-  const sag=liste.map((c,i)=>({t:c.tanim,id:i})).sort(()=>Math.random()-0.5);
-  document.getElementById('solSutun').innerHTML=sol.map(x=>`<button class="es-btn" id="sol_${x.id}" onclick="secKavram(${x.id})" style="display:flex;align-items:center;gap:12px"><span style="font-size:30px;background:#0f172a;padding:6px 10px;border-radius:10px">${x.ikon}</span><span>${x.t}</span></button>`).join("");
-  document.getElementById('sagSutun').innerHTML=sag.map(x=>`<button class="es-btn" id="sag_${x.id}" onclick="secAciklama(${x.id})">🔸 ${x.t}</button>`).join("");
-}
-
-function secKavram(id){
-  const b=document.getElementById('sol_'+id);if(b.classList.contains('dogru'))return;
-  document.querySelectorAll('#solSutun .es-btn').forEach(x=>x.classList.remove('sec'));
-  b.classList.add('sec');secSol=id;
-}
-
-function secAciklama(id){
-  if(secSol===null)return alert("Önce sol taraftan görselli bir kavram seç!");
-  const sb=document.getElementById('sag_'+id),kb=document.getElementById('sol_'+secSol);
-  if(sb.classList.contains('dogru'))return;
-  if(secSol===id){
-    kb.classList.remove('sec');kb.classList.add('dogru');sb.classList.add('dogru');
-    const kazanc=(seviyeIdx+1)*10*kombo;puan+=kazanc;kombo++;eslesen++;secSol=null;guncelleUst();
-    if(eslesen===toplamCift){seviyeIdx++;document.getElementById('oyunDurum').innerText="🎉 Harika! Seviye tamamlandı, üst seviye hazırlanıyor...";setTimeout(aiSeviyeUret,1400);}
-    else document.getElementById('oyunDurum').innerText=`✅ Süper! +${kazanc} Puan (${kombo-1}x Kombo!)`;
-  }else{
-    can--;kombo=1;guncelleUst();sb.classList.add('yanlis-efekt');setTimeout(()=>sb.classList.remove('yanlis-efekt'),350);
-    if(can<=0){document.getElementById('oyunDurum').innerText="💔 Canların bitti! Bu seviye yeniden başlatılıyor...";setTimeout(aiSeviyeUret,1400);}
-    else document.getElementById('oyunDurum').innerText=`❌ Yanlış eşleştirme! Kalan can: ${can}`;
-  }
-}
+function guncelleUst(){document.getElementById('canRozet').innerText="❤️".repeat(Math.max(0,can))+"🖤".repeat(Math.max(0,3-can));document.getElementById('puanRozet').innerText=`🏆 Puan: ${puan} | 🔥 ${kombo}x`;document.getElementById('oyunBar').style.width=Math.round((eslesen/toplamCift)*100)+"%";}
+async function aiSeviyeUret(){const z=ZORLUKLAR[Math.min(seviyeIdx,ZORLUKLAR.length-1)];toplamCift=z.adet;secSol=null;eslesen=0;can=3;kombo=1;const rozet=document.getElementById('seviyeRozet');rozet.innerText=z.ad;rozet.style.background=z.renk;guncelleUst();document.getElementById('oyunDurum').innerText=`🤖 ${z.ad} için görselli kartlar hazırlanıyor...`;document.getElementById('solSutun').innerHTML="";document.getElementById('sagSutun').innerHTML="";const istek=`5. sınıf Bilişim Teknolojileri 1. dönem konularından ${z.tarif} seviyede tam ${z.adet} adet eşleştirme çifti üret. SADECE şu JSON formatında cevap ver: [{"ikon":"💻","kavram":"Donanım","tanim":"Bilgisayarın elle tutulan parçaları"}]`;try{const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tip:"sohbet",mesaj:istek})});const d=await r.json();const jsonMetin=(d.cevap||"").match(/\[[\s\S]*\]/);let liste=jsonMetin?JSON.parse(jsonMetin[0]):null;if(!liste||liste.length<2)throw new Error("Yedek");kartlariCiz(liste.slice(0,z.adet));}catch(e){const yedek=[{ikon:"🧠",kavram:"İşlemci (CPU)",tanim:"Bilgisayarın tüm işlemleri yapan beyni"},{ikon:"⌨️",kavram:"Klavye",tanim:"Bilgisayara harf ve sayı giren giriş birimi"},{ikon:"🖨️",kavram:"Yazıcı",tanim:"Ekrandaki bilgileri kağıda aktaran çıkış birimi"},{ikon:"🛡️",kavram:"Antivirüs",tanim:"Zararlı yazılımları tespit edip temizleyen program"},{ikon:"🌐",kavram:"WAN (Geniş Ağ)",tanim:"Ülkeler ve kıtalar arası en büyük bilgisayar ağı"},{ikon:"👣",kavram:"Dijital Ayak İzi",tanim:"İnternette gezinirken bıraktığımız tüm veri izleri"}].sort(()=>Math.random()-0.5).slice(0,z.adet);kartlariCiz(yedek);}}
+function kartlariCiz(liste){toplamCift=liste.length;guncelleUst();document.getElementById('oyunDurum').innerText="Soldan görselli kavrama tıkla, sağdan doğru tanımını eşleştir!";const sol=liste.map((c,i)=>({ikon:c.ikon||"💡",t:c.kavram,id:i}));const sag=liste.map((c,i)=>({t:c.tanim,id:i})).sort(()=>Math.random()-0.5);document.getElementById('solSutun').innerHTML=sol.map(x=>`<button class="es-btn" id="sol_${x.id}" onclick="secKavram(${x.id})" style="display:flex;align-items:center;gap:12px"><span style="font-size:30px;background:#0f172a;padding:6px 10px;border-radius:10px">${x.ikon}</span><span>${x.t}</span></button>`).join("");document.getElementById('sagSutun').innerHTML=sag.map(x=>`<button class="es-btn" id="sag_${x.id}" onclick="secAciklama(${x.id})">🔸 ${x.t}</button>`).join("");}
+function secKavram(id){const b=document.getElementById('sol_'+id);if(b.classList.contains('dogru'))return;document.querySelectorAll('#solSutun .es-btn').forEach(x=>x.classList.remove('sec'));b.classList.add('sec');secSol=id;}
+function secAciklama(id){if(secSol===null)return alert("Önce sol taraftan görselli bir kavram seç!");const sb=document.getElementById('sag_'+id),kb=document.getElementById('sol_'+secSol);if(sb.classList.contains('dogru'))return;if(secSol===id){kb.classList.remove('sec');kb.classList.add('dogru');sb.classList.add('dogru');const kazanc=(seviyeIdx+1)*10*kombo;puan+=kazanc;kombo++;eslesen++;secSol=null;guncelleUst();if(eslesen===toplamCift){seviyeIdx++;document.getElementById('oyunDurum').innerText="🎉 Harika! Seviye tamamlandı, üst seviye hazırlanıyor...";setTimeout(aiSeviyeUret,1400);}else document.getElementById('oyunDurum').innerText=`✅ Süper! +${kazanc} Puan (${kombo-1}x Kombo!)`;}else{can--;kombo=1;guncelleUst();sb.classList.add('yanlis-efekt');setTimeout(()=>sb.classList.remove('yanlis-efekt'),350);if(can<=0){document.getElementById('oyunDurum').innerText="💔 Canların bitti! Bu seviye yeniden başlatılıyor...";setTimeout(aiSeviyeUret,1400);}else document.getElementById('oyunDurum').innerText=`❌ Yanlış eşleştirme! Kalan can: ${can}`;}}
 const KELIMELER=["algoritma","donanım","yazılım","işlemci","anakart","klavye","monitör","antivirüs","internet","tarayıcı","klasör","belge","sunum","şifre","güvenlik","etik","telif","modem","sunucu","kodlama","piksel","bellek","depolama","yazıcı"];
 let yazSure=30,yazSayi=0,yazTimer=null,aktifKelime="";
 function yazmaBaslat(){clearInterval(yazTimer);yazSure=30;yazSayi=0;const inp=document.getElementById('yazmaInp');inp.disabled=false;inp.value="";inp.focus();document.getElementById('sureRozet').innerText="⏱️ Süre: 30 sn";document.getElementById('wpmRozet').innerText="⚡ Hız: 0 Kelime";yeniKelime();yazTimer=setInterval(()=>{yazSure--;document.getElementById('sureRozet').innerText=`⏱️ Süre: ${yazSure} sn`;if(yazSure<=0){clearInterval(yazTimer);inp.disabled=true;const rekor=Math.max(yazSayi,Number(localStorage.getItem("ai_yazma_rekor")||0));localStorage.setItem("ai_yazma_rekor",rekor);document.getElementById('rekorRozet').innerText=`🥇 Rekor: ${rekor}`;document.getElementById('hedefKelime').innerText="🏁 SÜRE DOLDU!";document.getElementById('yazmaDurum').innerText=`🎉 30 saniyede ${yazSayi} doğru kelime yazdın! (Dakikada ${yazSayi*2} kelime hız!)`;}},1000);}
 function yeniKelime(){aktifKelime=KELIMELER[Math.floor(Math.random()*KELIMELER.length)];document.getElementById('hedefKelime').innerText=aktifKelime;}
 function kelimeKontrol(){const inp=document.getElementById('yazmaInp'),val=inp.value.trim().toLocaleLowerCase('tr-TR');if(val===aktifKelime){yazSayi++;inp.value="";document.getElementById('wpmRozet').innerText=`⚡ Hız: ${yazSayi} Kelime`;yeniKelime();}}
-
 const SORULAR=[{s:"Bilgisayarın tüm aritmetik ve mantıksal işlemlerini yapan 'beyni' hangisidir?",a:["İşlemci (CPU)","Yazıcı","Hoparlör","Tarayıcı"],d:0},{s:"Aşağıdakilerden hangisi bilgisayara bilgi girişi sağlayan bir GİRİŞ birimidir?",a:["Monitör","Klavye","Yazıcı","Projeksiyon"],d:1},{s:"Bilgisayar kapatıldığında içindeki bilgilerin silindiği geçici bellek hangisidir?",a:["Hard Disk","USB Bellek","RAM Bellek","DVD"],d:2},{s:"İnternette gezinirken arkamızda bıraktığımız tüm veri ve izlere ne ad verilir?",a:["Dijital Ayak İzi","Bulut Depolama","İşletim Sistemi","Algoritma"],d:0},{s:"Bir problemin çözümü için izlenen adım adım yol haritasına ne denir?",a:["Donanım","Algoritma","Virüs","Modem"],d:1},{s:"Aşağıdakilerden hangisi en güvenli şifre örneğidir?",a:["123456","ahmet2015","K7#mP9!xL2","qwerty"],d:2},{s:"Ülkeler ve kıtalar arası bilgisayarları birbirine bağlayan en büyük ağ hangisidir?",a:["LAN (Yerel Ağ)","WAN (Geniş Ağ)","PAN (Kişisel Ağ)","USB"],d:1},{s:"Başkasına ait bir eseri izinsiz kopyalamak hangi kuralın ihlalidir?",a:["Telif Hakkı","Ergonomi","Donanım Bakımı","Hızlı Yazma"],d:0},{s:"Bilgisayara bulaşan zararlı yazılımları temizleyen programlara ne ad verilir?",a:["Kelime İşlemci","Antivirüs","Sunu Programı","Tarayıcı"],d:1},{s:"LibreOffice Writer programı hangi amaçla kullanılır?",a:["Video montajı","Kelime işlemci / Belge hazırlama","Müzik besteleme","3D oyun yapma"],d:1}];
 let yIdx=0,ySkor=0;
 function yarismaBaslat(){yIdx=0;ySkor=0;soruCiz()}
 function soruCiz(){document.getElementById('yarismaPuanRozet').innerText=`🏆 Skor: ${ySkor}`;if(yIdx>=SORULAR.length){document.getElementById('soruNoRozet').innerText="🏁 Bitti!";document.getElementById('soruMetin').innerText=`🎓 Yarışma Tamamlandı! Puanın: ${ySkor} / 100`;document.getElementById('siklarKutusu').innerHTML="";document.getElementById('yarismaDurum').innerText=ySkor>=80?"🌟 Harika! Tam bir Bilişim Uzmanısın!":"👏 Güzel deneme! Tekrar oynayarak 100 puana ulaşabilirsin.";return;}const q=SORULAR[yIdx];document.getElementById('soruNoRozet').innerText=`❓ Soru: ${yIdx+1} / ${SORULAR.length}`;document.getElementById('soruMetin').innerText=q.s;document.getElementById('yarismaDurum').innerText="Doğru şıkkı seç!";document.getElementById('siklarKutusu').innerHTML=q.a.map((sik,i)=>`<button class="sik-btn" onclick="cevapVer(${i},this)">${["A","B","C","D"][i]}) ${sik}</button>`).join("");}
 function cevapVer(sec,btn){const q=SORULAR[yIdx],btns=document.querySelectorAll('.sik-btn');btns.forEach(b=>b.disabled=true);if(sec===q.d){btn.style.background="#16a34a";btn.style.borderColor="#4ade80";ySkor+=10;document.getElementById('yarismaDurum').innerText="✅ Doğru Cevap! (+10 Puan)";}else{btn.classList.add('yanlis-efekt');btns[q.d].style.background="#16a34a";document.getElementById('yarismaDurum').innerText="❌ Yanlış! Doğru cevap yeşille gösterildi.";}setTimeout(()=>{yIdx++;soruCiz();},1200);}
-
 function stKomut(cmd,val=null){document.getElementById('stSayfa').focus();document.execCommand(cmd,false,val);}
 function stFontDegis(f){const s=document.getElementById('stSayfa'),sel=window.getSelection();if(sel.rangeCount>0&&!sel.isCollapsed&&s.contains(sel.anchorNode)){const sp=document.createElement("span");sp.style.fontFamily=f;const r=sel.getRangeAt(0);sp.appendChild(r.extractContents());r.insertNode(sp);}else s.style.fontFamily=f;s.focus();}
 function stPuntoDegis(p){const s=document.getElementById('stSayfa'),sel=window.getSelection();if(sel.rangeCount>0&&!sel.isCollapsed&&s.contains(sel.anchorNode)){const sp=document.createElement("span");sp.style.fontSize=p;const r=sel.getRangeAt(0);sp.appendChild(r.extractContents());r.insertNode(sp);}else s.style.fontSize=p;s.focus();}
@@ -497,18 +443,7 @@ function stHaftaFotoYukle(){const sel=document.getElementById('stHafta'),no=sel.
 function stHataKontrol(){const sel=document.getElementById('stHafta'),ad=sel.options[sel.selectedIndex]?sel.options[sel.selectedIndex].text:HAFTALAR[0];const ref=(ad+" bilişim teknolojileri donanım yazılım işlemci klavye monitör yazıcı bellek internet güvenlik şifre etik telif dosya klasör ağ modem tarayıcı sunu kelime işlemci").toLocaleLowerCase('tr-TR').replace(/[^a-zçğıöşü0-9\s]/g," ").split(/\s+/);const havuz=new Set(ref);const yazilan=document.getElementById('stSayfa').innerText.trim().toLocaleLowerCase('tr-TR').replace(/[^a-zçğıöşü0-9\s]/g," ").split(/\s+/).filter(Boolean);const kutu=document.getElementById('stUyari');if(!yazilan.length){kutu.innerHTML="💡 Sağdaki hafta belgesine bakarak sol taraftaki A4 kağıdına yaz; yanlış yazdığın kelimeleri burada anında kırmızıyla uyaracağım!";return;}const yanlis=yazilan.filter(k=>k.length>2&&!havuz.has(k));if(!yanlis.length)kutu.innerHTML=`<b style="color:#4ade80">✅ Harika!</b> Yazdığın <b>${yazilan.length}</b> kelimenin tamamı doğru!`;else kutu.innerHTML=`<b style="color:#f87171">❌ Yanlış Yazdığın Yerler:</b> `+[...new Set(yanlis)].map(y=>`<span style="background:#7f1d1d;color:#fecaca;padding:2px 6px;border-radius:4px;margin:2px;display:inline-block">❌ "${y}" yanlış yazdın</span>`).join(" ");}
 function stDocIndir(){const html="<html><head><meta charset='utf-8'></head><body>"+document.getElementById('stSayfa').innerHTML+"</body></html>";const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([html],{type:"application/msword"}));a.download="LibreOffice-Calismam.doc";a.click();}
 function libreGoster(){const no=document.getElementById('haftaSec').value;const img=document.getElementById('libreResim'),durum=document.getElementById('libreDurum'),btn=document.getElementById('libreIndir');img.style.display="none";btn.style.display="none";durum.innerText=`📄 ${no}. Hafta LibreOffice belgesi yükleniyor...`;img.onload=()=>{img.style.display="inline-block";btn.style.display="inline-block";durum.innerText=`✅ ${no}. Hafta LibreOffice Belgesi Hazır!`;};img.onerror=()=>{durum.innerText=`ℹ️ ${no}. Hafta için henüz 'hafta${no}.png' dosyası yüklenmedi.`;};img.src=`hafta${no}.png?v=`+Date.now();}
-
-function init(){
-  const kayitTema=localStorage.getItem("ai_secili_tema")||"";
-  document.body.className=kayitTema;
-  document.getElementById('temaSec').value=kayitTema;
-  const opt=HAFTALAR.map((h,i)=>`<option value="${i+1}">${h}</option>`).join("");
-  document.getElementById('haftaSec').innerHTML=opt;
-  document.getElementById('stHafta').innerHTML=opt;
-  document.getElementById('rekorRozet').innerText="🥇 Rekor: "+(localStorage.getItem("ai_yazma_rekor")||0);
-  cizListe();libreGoster();stHaftaFotoYukle();aiSeviyeUret();yarismaBaslat();profilKontrol();
-  setInterval(nabizGonder,20000);
-}
+function init(){const kayitTema=localStorage.getItem("ai_secili_tema")||"";document.body.className=kayitTema;document.getElementById('temaSec').value=kayitTema;const opt=HAFTALAR.map((h,i)=>`<option value="${i+1}">${h}</option>`).join("");document.getElementById('haftaSec').innerHTML=opt;document.getElementById('stHafta').innerHTML=opt;document.getElementById('rekorRozet').innerText="🥇 Rekor: "+(localStorage.getItem("ai_yazma_rekor")||0);cizListe();libreGoster();stHaftaFotoYukle();aiSeviyeUret();yarismaBaslat();profilKontrol();setInterval(nabizGonder,20000);}
 init();
 </script>
 </body>
