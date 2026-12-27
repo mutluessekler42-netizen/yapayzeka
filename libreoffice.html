@@ -6,30 +6,36 @@
 <title>Ders_Notu.odt — LibreOffice Writer</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:'Segoe UI',Tahoma,sans-serif;background:#8c96a5;display:flex;flex-direction:column;height:100vh;overflow:hidden}
-.titlebar{background:#1e3a8a;color:#fff;padding:5px 12px;font-size:12px;display:flex;justify-content:space-between;align-items:center}
-.menubar{background:#f3f4f6;color:#111827;padding:4px 10px;font-size:12px;display:flex;gap:14px;border-bottom:1px solid #d1d5db;user-select:none}
-.menubar span{cursor:pointer;padding:2px 4px;border-radius:3px}.menubar span:hover{background:#dbeafe}
-.toolbar{background:#e5e7eb;padding:5px 8px;display:flex;gap:4px;flex-wrap:wrap;align-items:center;border-bottom:1px solid #9ca3af}
+body{margin:0;font-family:'Segoe UI',Tahoma,sans-serif;background:#8c96a5;display:flex;flex-direction:column;height:100vh;overflow:hidden;user-select:none}
+.titlebar{background:#183153;color:#fff;padding:5px 12px;font-size:12px;display:flex;justify-content:space-between;align-items:center}
+.menubar{background:#f3f4f6;color:#111827;padding:2px 8px;font-size:12px;display:flex;gap:4px;border-bottom:1px solid #cbd5e1;position:relative}
+.m-item{position:relative;padding:4px 8px;border-radius:4px;cursor:pointer}
+.m-item:hover{background:#dbeafe}
+.m-drop{display:none;position:absolute;top:100%;left:0;background:#fff;border:1px solid #94a3b8;box-shadow:0 6px 16px rgba(0,0,0,0.25);min-width:190px;z-index:999;border-radius:4px;padding:4px 0}
+.m-item:hover .m-drop{display:block}
+.m-drop div{padding:6px 14px;font-size:12px;color:#1e293b;display:flex;justify-content:space-between}
+.m-drop div:hover{background:#2563eb;color:#fff}
+.toolbar{background:#e5e7eb;padding:4px 8px;display:flex;gap:4px;flex-wrap:wrap;align-items:center;border-bottom:1px solid #9ca3af}
 .tbtn{background:#fff;border:1px solid #9ca3af;border-radius:3px;padding:3px 7px;font-size:12px;cursor:pointer;color:#111827;min-width:26px}
 .tbtn:hover{background:#dbeafe;border-color:#2563eb}
-select.tsel{background:#fff;border:1px solid #9ca3af;border-radius:3px;padding:3px 5px;font-size:12px;color:#111827}
-.sep{color:#9ca3af;margin:0 2px;user-select:none}
-.kontrol-bar{background:#0f172a;color:#fff;padding:7px 12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;border-bottom:2px solid #38bdf8}
+select.tsel{background:#fff;border:1px solid #9ca3af;border-radius:3px;padding:3px 5px;font-size:12px;color:#111827;max-width:165px}
+.sep{color:#9ca3af;margin:0 2px}
+.kontrol-bar{background:#0f172a;color:#fff;padding:6px 12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;border-bottom:2px solid #38bdf8}
 .ana{display:flex;flex:1;overflow:hidden}
-.sol-alan{flex:1.2;display:flex;flex-direction:column;background:#9ca3af;overflow:hidden;border-right:3px solid #475569}
-.cetvel{background:#e5e7eb;color:#374151;font-size:10px;padding:2px 55px;border-bottom:1px solid #9ca3af;display:flex;justify-content:space-between;user-select:none}
-.sayfa-sarici{flex:1;overflow-y:auto;padding:20px 14px}
-.a4{background:#fff;color:#000;max-width:740px;min-height:920px;margin:auto;padding:50px 55px;box-shadow:0 4px 16px rgba(0,0,0,0.4);outline:none;font-family:'Liberation Serif',Georgia,serif;font-size:16px;line-height:1.6}
-.sag-panel{flex:1;background:#1e293b;color:#fff;display:flex;flex-direction:column;overflow:hidden}
-.sag-ust{background:#0f172a;padding:8px 12px;font-size:13px;font-weight:bold;color:#38bdf8;border-bottom:1px solid #334155;display:flex;justify-content:space-between;align-items:center}
-.sag-icerik{flex:1;overflow-y:auto;padding:12px;text-align:center}
-.sag-icerik img{max-width:100%;height:auto;border-radius:6px;border:2px solid #dc2626;box-shadow:0 6px 20px rgba(0,0,0,0.5)}
-.uyari-kutu{background:#0f172a;border-top:2px solid #38bdf8;padding:10px 14px;font-size:13px;min-height:72px;max-height:130px;overflow-y:auto}
-.hatali{background:#fee2e2;color:#b91c1c;text-decoration:wavy underline #dc2626;font-weight:bold;padding:0 2px;border-radius:2px}
-.dogru-kel{color:#15803d}
+.sol-alan{flex:1.15;display:flex;flex-direction:column;background:#9ca3af;overflow:hidden;border-right:3px solid #334155}
+.cetvel{background:#e5e7eb;color:#374151;font-size:10px;padding:2px 55px;border-bottom:1px solid #9ca3af;display:flex;justify-content:space-between}
+.sayfa-sarici{flex:1;overflow-y:auto;padding:20px 12px}
+.a4{background:#fff;color:#000;max-width:740px;min-height:940px;margin:auto;padding:50px 55px;box-shadow:0 4px 16px rgba(0,0,0,0.4);outline:none;font-family:'Liberation Serif',Georgia,serif;font-size:16px;line-height:1.5;user-select:text}
+.sag-panel{flex:1;background:#1e293b;color:#fff;display:flex;flex-direction:column;overflow:hidden;border-right:2px solid #334155}
+.sag-ust{background:#0f172a;padding:7px 10px;font-size:12px;font-weight:bold;color:#38bdf8;border-bottom:1px solid #334155;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+.sag-icerik{flex:1;overflow:auto;padding:10px;text-align:center;background:#0f172a}
+.sag-icerik img{width:100%;height:auto;border-radius:6px;border:2px solid #dc2626;transition:0.2s;transform-origin:top center}
+.lo-sidebar{width:210px;background:#f3f4f6;color:#1e293b;border-left:1px solid #9ca3af;padding:8px;overflow-y:auto;font-size:12px}
+.lo-sec{background:#fff;border:1px solid #cbd5e1;border-radius:4px;padding:7px;margin-bottom:8px}
+.lo-sec b{display:block;color:#1e3a8a;margin-bottom:5px;border-bottom:1px solid #e2e8f0;padding-bottom:3px}
+.uyari-kutu{background:#0f172a;border-top:2px solid #38bdf8;padding:8px 12px;font-size:13px;min-height:68px;max-height:115px;overflow-y:auto;user-select:text}
 .statusbar{background:#e5e7eb;color:#374151;padding:3px 12px;font-size:11px;display:flex;justify-content:space-between;border-top:1px solid #9ca3af}
-@media(max-width:850px){.ana{flex-direction:column}.sag-panel{max-height:42vh}}
+@media(max-width:950px){.lo-sidebar{display:none}.ana{flex-direction:column}.sag-panel{max-height:42vh}}
 </style>
 </head>
 <body>
@@ -39,49 +45,75 @@ select.tsel{background:#fff;border:1px solid #9ca3af;border-radius:3px;padding:3
 </div>
 
 <div class="menubar">
-<span onclick="docIndir()">Dosya</span><span onclick="exec('undo')">Düzenle</span><span>Görünüm</span><span onclick="tabloEkle()">Ekle</span><span>Biçim</span><span>Biçemler</span><span onclick="tabloEkle()">Tablo</span><span onclick="hataKontrol()">Araçlar</span><span>Pencere</span><span>Yardım</span>
+<div class="m-item">Dosya<div class="m-drop"><div onclick="yeniBelge()"><span>📄 Yeni Belge</span><span>Ctrl+N</span></div><div onclick="docIndir()"><span>💾 Kaydet (.doc)</span><span>Ctrl+S</span></div><div onclick="window.print()"><span>🖨️ Yazdır / PDF</span><span>Ctrl+P</span></div></div></div>
+<div class="m-item">Düzenle<div class="m-drop"><div onclick="exec('undo')"><span>↩️ Geri Al</span><span>Ctrl+Z</span></div><div onclick="exec('redo')"><span>↪️ Yinele</span><span>Ctrl+Y</span></div><div onclick="exec('selectAll')"><span>🔲 Tümünü Seç</span><span>Ctrl+A</span></div></div></div>
+<div class="m-item">Görünüm<div class="m-drop"><div onclick="cetvelToggle()"><span>📏 Cetveli Göster/Gizle</span></div><div onclick="sidebarToggle()"><span>📑 Özellikler Paneli</span></div><div onclick="zoomDegis(0.15)"><span>🔍 Yakınlaştır (+)</span></div><div onclick="zoomDegis(-0.15)"><span>🔎 Uzaklaştır (-)</span></div></div></div>
+<div class="m-item">Ekle<div class="m-drop"><div onclick="document.getElementById('resInp').click()"><span>🖼️ Resim Ekle...</span></div><div onclick="tabloEkle()"><span>📊 Tablo Ekle...</span></div><div onclick="exec('insertHorizontalRule')"><span>➖ Yatay Çizgi</span></div><div onclick="tarihEkle()"><span>📅 Bugünün Tarihi</span></div></div></div>
+<div class="m-item">Biçim<div class="m-drop"><div onclick="exec('bold')"><span><b>K</b> Kalın</span><span>Ctrl+B</span></div><div onclick="exec('italic')"><span><i>T</i> İtalik</span><span>Ctrl+I</span></div><div onclick="exec('underline')"><span><u>A</u> Altı Çizili</span><span>Ctrl+U</span></div><div onclick="exec('strikeThrough')"><span><s>S</s> Üstü Çizili</span></div><div onclick="exec('removeFormat')"><span>🧹 Biçimlendirmeyi Temizle</span></div></div></div>
+<div class="m-item">Tablo<div class="m-drop"><div onclick="tabloEkle()"><span>➕ Tablo Ekle...</span></div></div></div>
+<div class="m-item">Araçlar<div class="m-drop"><div onclick="hataKontrol()"><span>✅ Yazım Denetimi Yap</span><span>F7</span></div><div onclick="alert(document.getElementById('durumSol').innerText)"><span>🔢 Sözcük Sayımı</span></div></div></div>
 </div>
 
 <div class="toolbar">
-<button class="tbtn" onclick="docIndir()" title="Kaydet (.doc)">💾 Kaydet</button>
+<button class="tbtn" onclick="yeniBelge()" title="Yeni">📄</button>
+<button class="tbtn" onclick="docIndir()" title="Kaydet (.doc)">💾</button>
 <button class="tbtn" onclick="window.print()" title="Yazdır">🖨️</button>
 <button class="tbtn" onclick="exec('undo')" title="Geri Al">↩️</button>
 <button class="tbtn" onclick="exec('redo')" title="Yinele">↪️</button>
 <span class="sep">|</span>
-<select class="tsel" onchange="exec('fontName',this.value)" title="Yazı Tipi">
+<select class="tsel" onchange="stildeUygula(this.value)" title="Paragraf Biçemi">
+<option value="P">Varsayılan Paragraf Biçemi</option>
+<option value="H1">Başlık (Ana Başlık)</option>
+<option value="H2">Başlık 1 (Kırmızı)</option>
+<option value="H3">Başlık 2 (Mavi)</option>
+<option value="PRE">Önceden Biçimlendirilmiş</option>
+</select>
+<select class="tsel" id="fontSec" onchange="exec('fontName',this.value)" title="Yazı Tipi Adı">
 <option value="Liberation Serif, Georgia, serif">Liberation Serif</option>
 <option value="Liberation Sans, Arial, sans-serif">Liberation Sans</option>
+<option value="Liberation Mono, Courier New, monospace">Liberation Mono</option>
 <option value="DejaVu Sans, Verdana, sans-serif">DejaVu Sans</option>
-<option value="DejaVu Serif, serif">DejaVu Serif</option>
+<option value="DejaVu Serif, Georgia, serif">DejaVu Serif</option>
+<option value="DejaVu Sans Mono, monospace">DejaVu Sans Mono</option>
+<option value="Noto Sans, sans-serif">Noto Sans</option>
+<option value="Noto Serif, serif">Noto Serif</option>
 <option value="Times New Roman, serif">Times New Roman</option>
-<option value="Calibri, sans-serif">Calibri</option>
 <option value="Arial, sans-serif">Arial</option>
+<option value="Arial Black, sans-serif">Arial Black</option>
+<option value="Calibri, sans-serif">Calibri</option>
 <option value="Cambria, serif">Cambria</option>
+<option value="Candara, sans-serif">Candara</option>
+<option value="Century Gothic, sans-serif">Century Gothic</option>
+<option value="Comic Sans MS, cursive">Comic Sans MS</option>
+<option value="Consolas, monospace">Consolas</option>
+<option value="Constantia, serif">Constantia</option>
+<option value="Corbel, sans-serif">Corbel</option>
+<option value="Courier New, monospace">Courier New</option>
+<option value="Franklin Gothic Medium, sans-serif">Franklin Gothic</option>
+<option value="Garamond, serif">Garamond</option>
 <option value="Georgia, serif">Georgia</option>
-<option value="Verdana, sans-serif">Verdana</option>
+<option value="Impact, sans-serif">Impact</option>
+<option value="Lucida Console, monospace">Lucida Console</option>
+<option value="Lucida Sans Unicode, sans-serif">Lucida Sans</option>
+<option value="Palatino Linotype, serif">Palatino Linotype</option>
+<option value="Segoe UI, sans-serif">Segoe UI</option>
 <option value="Tahoma, sans-serif">Tahoma</option>
 <option value="Trebuchet MS, sans-serif">Trebuchet MS</option>
-<option value="Comic Sans MS, cursive">Comic Sans MS</option>
-<option value="Impact, sans-serif">Impact</option>
-<option value="Courier New, monospace">Liberation Mono (Courier)</option>
+<option value="Verdana, sans-serif">Verdana</option>
 </select>
-<select class="tsel" onchange="exec('fontSize',this.value)" title="Yazı Boyutu">
-<option value="3">12 pt</option>
-<option value="1">8 pt</option>
-<option value="2">10 pt</option>
-<option value="4">14 pt</option>
-<option value="5">18 pt</option>
-<option value="6">24 pt</option>
-<option value="7">36 pt</option>
+<select class="tsel" onchange="exec('fontSize',this.value)" title="Yazı Tipi Boyutu">
+<option value="3">12 pt</option><option value="1">8 pt</option><option value="2">10 pt</option><option value="4">14 pt</option><option value="5">18 pt</option><option value="6">24 pt</option><option value="7">36 pt</option>
 </select>
 <span class="sep">|</span>
 <button class="tbtn" onclick="exec('bold')" style="font-weight:bold" title="Kalın">K</button>
 <button class="tbtn" onclick="exec('italic')" style="font-style:italic" title="İtalik">T</button>
 <button class="tbtn" onclick="exec('underline')" style="text-decoration:underline" title="Altı Çizili">A</button>
 <button class="tbtn" onclick="exec('strikeThrough')" style="text-decoration:line-through" title="Üstü Çizili">S</button>
+<button class="tbtn" onclick="exec('superscript')" title="Üst Simge">X²</button>
+<button class="tbtn" onclick="exec('subscript')" title="Alt Simge">X₂</button>
 <span class="sep">|</span>
-<input type="color" value="#dc2626" onchange="exec('foreColor',this.value)" title="Yazı Tipi Rengi" style="width:26px;height:24px;border:1px solid #9ca3af;padding:0;cursor:pointer">
-<input type="color" value="#fef08a" onchange="exec('hiliteColor',this.value)" title="Vurgulama Rengi" style="width:26px;height:24px;border:1px solid #9ca3af;padding:0;cursor:pointer">
+<input type="color" value="#dc2626" onchange="exec('foreColor',this.value)" title="Yazı Tipi Rengi" style="width:24px;height:22px;border:1px solid #9ca3af;padding:0;cursor:pointer">
+<input type="color" value="#fef08a" onchange="exec('hiliteColor',this.value)" title="Vurgulama Rengi" style="width:24px;height:22px;border:1px solid #9ca3af;padding:0;cursor:pointer">
 <span class="sep">|</span>
 <button class="tbtn" onclick="exec('justifyLeft')" title="Sola Hizala">⬅</button>
 <button class="tbtn" onclick="exec('justifyCenter')" title="Ortala">↔</button>
@@ -90,40 +122,69 @@ select.tsel{background:#fff;border:1px solid #9ca3af;border-radius:3px;padding:3
 <span class="sep">|</span>
 <button class="tbtn" onclick="exec('insertUnorderedList')" title="Madde İşaretli Liste">• Liste</button>
 <button class="tbtn" onclick="exec('insertOrderedList')" title="Numaralı Liste">1. Liste</button>
-<button class="tbtn" onclick="tabloEkle()" title="Tablo Ekle">📊 Tablo</button>
-<button class="tbtn" onclick="document.getElementById('resInp').click()" title="Resim Ekle">🖼️ Resim</button>
+<button class="tbtn" onclick="exec('indent')" title="Girintiyi Artır">⇥</button>
+<button class="tbtn" onclick="exec('outdent')" title="Girintiyi Azalt">⇤</button>
+<button class="tbtn" onclick="tabloEkle()" title="Tablo Ekle">📊</button>
+<button class="tbtn" onclick="document.getElementById('resInp').click()" title="Resim Ekle">🖼️</button>
 <input type="file" id="resInp" accept="image/*" style="display:none" onchange="resimEkle(event)">
 </div>
-
 <div class="kontrol-bar">
 <div>
 <span style="font-size:13px;font-weight:bold;color:#38bdf8">📚 Hafta Seç: </span>
 <select id="haftaSec" onchange="haftaYukle()" style="padding:5px 8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #38bdf8;font-size:13px"></select>
 </div>
-<div style="display:flex;gap:8px;flex-wrap:wrap">
-<button onclick="hataKontrol()" style="background:#22c55e;color:#fff;border:none;padding:6px 14px;border-radius:6px;font-weight:bold;cursor:pointer">🔍 Yanlışları Kontrol Et</button>
-<button onclick="temizleSayfa()" style="background:#ef4444;color:#fff;border:none;padding:6px 12px;border-radius:6px;font-weight:bold;cursor:pointer">🗑️ Sayfayı Temizle</button>
+<div style="display:flex;gap:6px;flex-wrap:wrap">
+<button onclick="hataKontrol()" style="background:#22c55e;color:#fff;border:none;padding:6px 12px;border-radius:6px;font-weight:bold;cursor:pointer">🔍 Yanlışları Kontrol Et</button>
+<button onclick="yeniBelge()" style="background:#ef4444;color:#fff;border:none;padding:6px 12px;border-radius:6px;font-weight:bold;cursor:pointer">🗑️ Temizle</button>
 </div>
 </div>
+
 <div class="ana">
 <div class="sol-alan">
-<div class="cetvel"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16 cm</span></div>
+<div class="cetvel" id="cetvel"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16 cm</span></div>
 <div class="sayfa-sarici">
-<div id="a4Sayfa" class="a4" contenteditable="true" oninput="sayacGuncelle()" placeholder="Sağdaki belgeye bakarak buraya yazmaya başla..."></div>
+<div id="a4Sayfa" class="a4" contenteditable="true" oninput="sayacGuncelle()"></div>
 </div>
 <div class="uyari-kutu" id="uyariKutu">
-<b style="color:#38bdf8">💡 Canlı Yazım Denetleyicisi Hazır:</b> Sağdaki örnek LibreOffice fotoğrafına bakarak sol taraftaki A4 kağıdına yaz; yazdığın her kelime kontrol edilecek ve yanlış yazdığın kelimeler anında burada uyarılacak!
+<b style="color:#38bdf8">💡 Canlı Yazım Denetleyicisi Hazır:</b> Sağdaki örnek LibreOffice fotoğrafına bakarak sol kağıda yazmaya başla; yanlış yazdığın her kelime burada anında uyarılacak!
 </div>
 </div>
 
 <div class="sag-panel">
 <div class="sag-ust">
-<span id="sagBaslik">📄 1. Hafta Örnek LibreOffice Belgesi</span>
-<span style="font-size:11px;color:#94a3b8">Buna bakarak yaz ⬅️</span>
+<span id="sagBaslik">📄 1. Hafta Örnek Belgesi</span>
+<div style="display:flex;gap:4px">
+<button onclick="document.getElementById('sagFotoInp').click()" style="background:#a855f7;color:#fff;border:none;padding:4px 8px;border-radius:5px;font-size:11px;font-weight:bold;cursor:pointer">📂 Fotoğraf Seç</button>
+<input type="file" id="sagFotoInp" accept="image/*" style="display:none" onchange="sagFotoYukle(event)">
+<button onclick="zoomDegis(0.15)" style="background:#334155;color:#fff;border:1px solid #38bdf8;padding:3px 7px;border-radius:5px;cursor:pointer">🔍+</button>
+<button onclick="zoomDegis(-0.15)" style="background:#334155;color:#fff;border:1px solid #38bdf8;padding:3px 7px;border-radius:5px;cursor:pointer">🔍-</button>
+</div>
 </div>
 <div class="sag-icerik" id="sagIcerik">
 <img id="ornekImg" alt="Örnek LibreOffice Sayfası">
-<div id="resimYok" style="display:none;padding:30px;color:#fbbf24;font-weight:bold"></div>
+<div id="resimYok" style="display:none;padding:20px;color:#fbbf24;font-size:13px"></div>
+</div>
+</div>
+
+<div class="lo-sidebar" id="loSidebar">
+<div style="font-weight:bold;color:#1e3a8a;margin-bottom:6px;font-size:13px">📑 Özellikler</div>
+<div class="lo-sec"><b>Karakter</b>
+<button class="tbtn" onclick="exec('bold')"><b>K</b></button>
+<button class="tbtn" onclick="exec('italic')"><i>T</i></button>
+<button class="tbtn" onclick="exec('underline')"><u>A</u></button>
+<button class="tbtn" onclick="exec('foreColor','#dc2626')" style="color:#dc2626;font-weight:bold">A</button>
+<button class="tbtn" onclick="exec('foreColor','#1d4ed8')" style="color:#1d4ed8;font-weight:bold">A</button>
+<button class="tbtn" onclick="exec('foreColor','#000000')" style="color:#000;font-weight:bold">A</button>
+</div>
+<div class="lo-sec"><b>Paragraf</b>
+<button class="tbtn" onclick="exec('justifyLeft')">⬅</button>
+<button class="tbtn" onclick="exec('justifyCenter')">↔</button>
+<button class="tbtn" onclick="exec('justifyRight')">➡</button>
+<button class="tbtn" onclick="exec('justifyFull')">☰</button>
+<div style="margin-top:6px">Satır Aralığı: <select class="tsel" onchange="document.getElementById('a4Sayfa').style.lineHeight=this.value"><option value="1.5">1.5</option><option value="1.15">1.15</option><option value="2">2.0</option></select></div>
+</div>
+<div class="lo-sec"><b>Sayfa</b>
+Sayfa Rengi: <input type="color" value="#ffffff" onchange="document.getElementById('a4Sayfa').style.background=this.value" style="width:28px;height:20px;border:1px solid #9ca3af;padding:0;cursor:pointer">
 </div>
 </div>
 </div>
@@ -132,7 +193,6 @@ select.tsel{background:#fff;border:1px solid #9ca3af;border-radius:3px;padding:3
 <span id="durumSol">Sayfa 1 / 1 • 0 sözcük, 0 karakter</span>
 <span>Varsayılan Sayfa Biçemi • Türkçe (Türkiye) • %100</span>
 </div>
-
 <script>
 const HAFTALAR=[
   {ad:"1. Hafta: Bilişim Teknolojilerinin Önemi",metin:"Bilişim Teknolojilerinin Önemi Bilişim Teknolojisi Nedir Bilginin toplanması işlenmesi saklanması ve iletilmesini sağlayan tüm teknolojik araçlara bilişim teknolojileri denir Eğitim sağlık ulaşım bankacılık iletişim günlük hayatımızı kolaylaştırır"},
@@ -155,7 +215,31 @@ const HAFTALAR=[
   {ad:"18. Hafta: 1. Dönem Genel Değerlendirme",metin:"1. Dönem Genel Değerlendirme Donanım Yazılım Güvenli İnternet Bilişim Etiği Kelime İşlemci"}
 ];
 
-function exec(cmd,val=null){document.execCommand(cmd,false,val);document.getElementById('a4Sayfa').focus();}
+let zoomOran=1;
+
+function exec(cmd,val=null){document.getElementById('a4Sayfa').focus();document.execCommand(cmd,false,val);}
+
+function stildeUygula(tag){
+  exec('formatBlock',tag);
+  if(tag==='H2')exec('foreColor','#dc2626');
+  else if(tag==='H3')exec('foreColor','#1d4ed8');
+  else if(tag==='P')exec('foreColor','#000000');
+}
+
+function cetvelToggle(){const c=document.getElementById('cetvel');c.style.display=c.style.display==='none'?'flex':'none';}
+function sidebarToggle(){const s=document.getElementById('loSidebar');s.style.display=s.style.display==='none'?'block':'none';}
+
+function zoomDegis(fark){
+  zoomOran=Math.min(Math.max(zoomOran+fark,0.6),2.2);
+  document.getElementById('ornekImg').style.transform=`scale(${zoomOran})`;
+}
+
+function sagFotoYukle(e){
+  const f=e.target.files[0];if(!f)return;
+  const rd=new FileReader();
+  rd.onload=()=>{const img=document.getElementById('ornekImg');img.src=rd.result;img.style.display="inline-block";document.getElementById('resimYok').style.display="none";zoomOran=1;img.style.transform="scale(1)";};
+  rd.readAsDataURL(f);
+}
 
 function temizle(s){return s.toLocaleLowerCase('tr-TR').replace(/[.,:;!?•\-–—()\[\]"'\/\\]/g," ").replace(/\s+/g," ").trim();}
 
@@ -163,10 +247,20 @@ function haftaYukle(){
   const idx=Number(document.getElementById('haftaSec').value),no=idx+1;
   const img=document.getElementById('ornekImg'),yok=document.getElementById('resimYok');
   document.getElementById('sagBaslik').innerText=`📄 ${HAFTALAR[idx].ad}`;
-  img.style.display="none";yok.style.display="none";
-  img.onload=()=>{img.style.display="inline-block";};
-  img.onerror=()=>{yok.style.display="block";yok.innerHTML=`ℹ️ <b>hafta${no}.png</b> henüz GitHub'a yüklenmedi.<br><br><span style="color:#cbd5e1;font-weight:normal">Ama bu haftanın referans metni yüklü! Sen yine de yazmaya başlayabilirsin, yanlış kelimeleri denetleyeceğim.</span>`;};
-  img.src=`hafta${no}.png?v=`+Date.now();
+  zoomOran=1;img.style.transform="scale(1)";img.style.display="none";yok.style.display="none";
+  const adaylar=[`./hafta${no}.png`,`hafta${no}.png`,`./hafta${no}.jpg`,`hafta${no}.jpg`];
+  let deneme=0;
+  function dene(){
+    if(deneme>=adaylar.length){
+      yok.style.display="block";
+      yok.innerHTML=`ℹ️ <b>hafta${no}.png</b> GitHub'da bulunamadı.<br><br>Üstteki mor <b>📂 Fotoğraf Seç</b> butonuna basarak bilgisayarındaki fotoğrafı sağ tarafa koyabilir veya doğrudan yazmaya başlayabilirsin!`;
+      return;
+    }
+    img.onload=()=>{img.style.display="inline-block";yok.style.display="none";};
+    img.onerror=()=>{deneme++;dene();};
+    img.src=adaylar[deneme]+"?v="+Date.now();
+  }
+  dene();
   hataKontrol();
 }
 
@@ -190,7 +284,7 @@ function hataKontrol(){
   const yanlislar=[];
   kelimeler.forEach(k=>{if(k.length>1&&!dogruKelimeler.has(k)&&!yanlislar.includes(k))yanlislar.push(k);});
   if(yanlislar.length===0){
-    kutu.innerHTML=`<b style="color:#4ade80">✅ Harika Gidiyorsun!</b> Şu ana kadar yazdığın <b>${kelimeler.length}</b> kelimenin tamamı doğru!`;
+    kutu.innerHTML=`<b style="color:#4ade80">✅ Harika Gidiyorsun!</b> Yazdığın <b>${kelimeler.length}</b> kelimenin tamamı doğru!`;
   }else{
     kutu.innerHTML=`<b style="color:#f87171">❌ Yanlış Yazdığın Yerler (${yanlislar.length} kelime):</b> ` + yanlislar.map(y=>`<span style="background:#7f1d1d;color:#fecaca;padding:2px 7px;border-radius:5px;margin:2px;display:inline-block">❌ "${y}" yanlış yazdın</span>`).join(" ");
   }
@@ -212,7 +306,9 @@ function resimEkle(e){
   rd.readAsDataURL(f);
 }
 
-function temizleSayfa(){if(confirm("Sayfadaki tüm yazılar silinsin mi?")){document.getElementById('a4Sayfa').innerHTML="";sayacGuncelle();}}
+function tarihEkle(){exec('insertText',new Date().toLocaleDateString('tr-TR'));}
+
+function yeniBelge(){if(confirm("Sayfadaki tüm yazılar temizlensin mi?")){document.getElementById('a4Sayfa').innerHTML="";sayacGuncelle();}}
 
 function docIndir(){
   const html="<html><head><meta charset='utf-8'></head><body>"+document.getElementById('a4Sayfa').innerHTML+"</body></html>";
