@@ -3,65 +3,81 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A.İ. | Yapay Zeka Atölyem</title>
+<title>A.İ. | Süper Yapay Zeka Atölyem</title>
 <style>
 *{box-sizing:border-box}
-body{font-family:sans-serif;background:#090d16;color:#fff;text-align:center;padding:15px;margin:0}
-.kutu{background:#1e293b;padding:25px;border-radius:20px;width:96%;max-width:1500px;margin:auto;border:2px solid #38bdf8}
-h1{color:#38bdf8;font-size:32px;margin:0 0 15px 0}
-.tab{background:#0f172a;color:#fff;border:2px solid #38bdf8;padding:12px 16px;font-size:15px;border-radius:12px;cursor:pointer;font-weight:bold;margin:4px}
-.tab.aktif{background:#38bdf8;color:#0f172a}
-.bolum{display:none;margin-top:20px}
-.bolum.aktif{display:block}
-input[type=text],select{padding:13px;border-radius:12px;border:2px solid #38bdf8;background:#0f172a;color:#fff;font-size:15px;margin-bottom:10px}
-input[type=text]{width:92%}
-select{width:45%;margin:0 4px 10px 4px}
+body{font-family:'Segoe UI',sans-serif;background:#060913;color:#f8fafc;margin:0;display:flex;min-height:100vh}
+.sidebar{width:270px;background:#0f172a;border-right:2px solid #1e293b;padding:20px 14px;display:flex;flex-direction:column;transition:0.3s;position:fixed;top:0;bottom:0;left:0;z-index:100;overflow-y:auto}
+.sidebar.kapali{transform:translateX(-270px)}
+.logo{font-size:21px;font-weight:bold;color:#38bdf8;margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid #1e293b;display:flex;align-items:center;justify-content:space-between}
+.menu-grup{font-size:11px;text-transform:uppercase;color:#64748b;font-weight:bold;margin:14px 0 6px 8px;letter-spacing:1px}
+.menu-btn{background:transparent;color:#cbd5e1;border:none;padding:12px 14px;border-radius:12px;text-align:left;font-size:15px;font-weight:600;cursor:pointer;margin-bottom:4px;display:flex;align-items:center;gap:10px;transition:0.2s}
+.menu-btn:hover{background:#1e293b;color:#fff}
+.menu-btn.aktif{background:linear-gradient(90deg,#0284c7,#38bdf8);color:#090d16;font-weight:bold;box-shadow:0 4px 12px rgba(56,189,248,0.3)}
+.icerik{flex:1;margin-left:270px;padding:20px;transition:0.3s;width:100%}
+.icerik.genis{margin-left:0}
+.ust-bar{display:flex;align-items:center;justify-content:space-between;background:#0f172a;padding:12px 18px;border-radius:16px;border:1px solid #1e293b;margin-bottom:20px}
+.toggle-btn{background:#1e293b;color:#38bdf8;border:1px solid #38bdf8;padding:8px 14px;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer}
+.kart-ana{background:#0f172a;padding:25px;border-radius:20px;border:1px solid #1e293b;box-shadow:0 10px 30px rgba(0,0,0,0.4);text-align:center}
+.bolum{display:none}.bolum.aktif{display:block;animation:fadeIn 0.25s}
+@keyframes fadeIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+input[type=text],select{padding:13px;border-radius:12px;border:1px solid #334155;background:#1e293b;color:#fff;font-size:15px;margin-bottom:10px;width:92%;max-width:750px}
+select{width:45%;max-width:370px;margin:0 4px 10px}
 .btn{background:#22c55e;color:#fff;border:none;padding:12px 22px;font-size:15px;font-weight:bold;border-radius:12px;cursor:pointer;margin:4px}
-.mor{background:#a855f7}.kirmizi{background:#ef4444}
-.indir{background:#0284c7;display:none;margin-top:10px}
+.mor{background:#a855f7}.kirmizi{background:#ef4444}.indir{background:#0284c7;display:none;margin-top:10px}
 .durum{margin-top:10px;color:#fbbf24;font-weight:bold}
 img,video,canvas{max-width:100%;max-height:480px;border-radius:14px;margin-top:12px;display:none;border:2px solid #38bdf8}
 .sohbet-duzen{display:flex;gap:12px;flex-wrap:wrap;text-align:left}
-.gecmis-panel{flex:1;min-width:230px;background:#0f172a;border:2px solid #38bdf8;border-radius:14px;padding:12px;max-height:450px;overflow-y:auto}
-.sohbet-panel{flex:3;min-width:290px}
-.kart{background:#1e293b;border:1px solid #38bdf8;padding:10px;border-radius:10px;margin-bottom:8px;cursor:pointer;display:flex;justify-content:space-between}
+.gecmis-panel{flex:1;min-width:220px;background:#1e293b;border-radius:14px;padding:12px;max-height:430px;overflow-y:auto}
+.sohbet-panel{flex:3;min-width:280px}
+.kart{background:#0f172a;border:1px solid #334155;padding:10px;border-radius:10px;margin-bottom:8px;cursor:pointer;display:flex;justify-content:space-between}
 .kart.secili{background:#0284c7;font-weight:bold}
-#chat{background:#0f172a;border:2px solid #38bdf8;border-radius:14px;height:340px;overflow-y:auto;padding:15px;margin-bottom:10px}
+#chat{background:#1e293b;border-radius:14px;height:330px;overflow-y:auto;padding:15px;margin-bottom:10px}
 .msg{margin-bottom:8px;padding:10px 14px;border-radius:12px;max-width:82%;word-wrap:break-word}
 .msg img,.msg video{display:block;max-height:180px;margin-top:6px}
-.sen{background:#38bdf8;color:#0f172a;margin-left:auto;font-weight:bold}
-.bot{background:#334155}
-.guncelleme-kutu{background:#0f172a;border:2px solid #38bdf8;border-radius:14px;padding:18px;text-align:left;max-width:900px;margin:auto}
-.guncelleme-item{border-bottom:1px solid #334155;padding:12px 0}
-.guncelleme-item:last-child{border-bottom:none}
+.sen{background:#38bdf8;color:#0f172a;margin-left:auto;font-weight:bold}.bot{background:#334155}
 .oyun-alan{display:flex;gap:15px;justify-content:center;flex-wrap:wrap;margin-top:12px}
-.oyun-sutun{flex:1;min-width:260px;max-width:550px}
-.es-btn{width:100%;background:#0f172a;color:#fff;border:2px solid #38bdf8;padding:12px;border-radius:12px;margin-bottom:8px;cursor:pointer;font-size:15px;font-weight:bold;text-align:left}
-.es-btn.sec{background:#f59e0b;color:#0f172a;border-color:#fbbf24}
-.es-btn.dogru{background:#16a34a;border-color:#4ade80;cursor:default}
-.imza{margin-top:20px;padding:14px;background:#0f172a;border-radius:14px;border:2px solid #38bdf8;width:96%;max-width:1500px;margin-inline:auto}
-.imza span{color:#38bdf8;font-weight:bold}
+.oyun-sutun{flex:1;min-width:250px;max-width:500px}
+.es-btn{width:100%;background:#1e293b;color:#fff;border:1px solid #38bdf8;padding:12px;border-radius:12px;margin-bottom:8px;cursor:pointer;font-size:15px;font-weight:bold;text-align:left}
+.es-btn.sec{background:#f59e0b;color:#0f172a}.es-btn.dogru{background:#16a34a;cursor:default}
+.guncelleme-item{background:#1e293b;border-left:4px solid #38bdf8;padding:14px;border-radius:10px;margin-bottom:10px;text-align:left}
+.imza{margin-top:auto;padding-top:15px;border-top:1px solid #1e293b;font-size:13px;color:#94a3b8;text-align:center}
+@media(max-width:768px){.sidebar{transform:translateX(-270px)}.sidebar.acik-mobil{transform:translateX(0)}.icerik{margin-left:0}}
 </style>
 </head>
 <body>
-<div class="kutu">
-<h1>🚀 Süper Yapay Zeka Atölyem</h1>
-<div>
-<button class="tab aktif" onclick="ac('cizim',this)">🎨 Görsel Oluştur</button>
-<button class="tab" onclick="ac('duzenle',this)">🪄 Görsel Düzenle</button>
-<button class="tab" onclick="ac('vid',this)">🎬 Gerçek Video</button>
-<button class="tab" onclick="ac('sohbet',this)">🤖 Bilgi & Sohbet</button>
-<button class="tab" onclick="ac('guncellemeler',this)">📢 Güncellemeler</button>
+<div class="sidebar" id="sidebar">
+<div class="logo"><span>🚀 AI Atölyem</span><button class="toggle-btn" style="padding:4px 10px" onclick="menuToggle()">✖</button></div>
+<div class="menu-grup">Yapay Zeka Araçları</div>
+<button class="menu-btn aktif" onclick="ac('cizim',this)">🎨 Görsel Oluştur</button>
+<button class="menu-btn" onclick="ac('duzenle',this)">🪄 Görsel Düzenle</button>
+<button class="menu-btn" onclick="ac('vid',this)">🎬 Gerçek Video (60 Kare)</button>
+<button class="menu-btn" onclick="ac('sohbet',this)">🤖 Bilgi & Sohbet</button>
+<div class="menu-grup">5. Sınıf Bilişim & Ders</div>
+<button class="menu-btn" onclick="ac('oyun',this)">🎮 Eşleştirme Arenası</button>
+<button class="menu-btn" onclick="ac('notlar',this)">📄 LibreOffice Ders Notları</button>
+<div class="menu-grup">Sistem</div>
+<button class="menu-btn" onclick="ac('guncellemeler',this)">📢 Güncellemeler</button>
+<div class="imza">💻 Hazırlayan: <b style="color:#38bdf8">A.İ.</b><br>Sınıf: <b style="color:#38bdf8">5/D</b> • Öğretmen: <b style="color:#38bdf8">E.Ö.G.</b></div>
 </div>
+
+<div class="icerik" id="icerik">
+<div class="ust-bar">
+<button class="toggle-btn" onclick="menuToggle()">☰ Menü</button>
+<span id="sayfaBaslik" style="font-weight:bold;color:#38bdf8;font-size:18px">🎨 Görsel Oluştur</span>
+<span style="background:#1e293b;padding:6px 12px;border-radius:8px;font-size:13px;color:#fbbf24">Sürüm 4.0</span>
+</div>
+<div class="kart-ana">
 <div id="cizim" class="bolum aktif">
 <input type="text" id="metin" placeholder="Ne çizmek istersin?"><br>
-<select id="mod"><option value="flux">🚀 FLUX (Süper Kalite)</option><option value="sdxl">⚡ Hızlı Çizim</option><option value="perchance">💎 Perchance AI (Yedek Mod)</option></select>
+<select id="mod"><option value="flux">🚀 FLUX (Süper Kalite)</option><option value="sdxl">⚡ Hızlı Çizim</option><option value="perchance">💎 Perchance AI (Yedek)</option></select>
 <select id="tarz"><option value=", 3d pixar style">🎬 3D Animasyon</option><option value=", photorealistic, 8k">📷 Gerçekçi</option><option value=", digital art">🎨 Dijital Sanat</option></select><br>
 <button class="btn" onclick="uret()">✨ Oluştur</button>
 <button class="btn mor" onclick="git('metin','perchance.org/ai-text-to-image-generator','durum1')">💎 Perchance</button>
 <div id="durum1" class="durum"></div><img id="resim1"><br>
 <button id="indir1" class="btn indir" onclick="indir('resim1','ai-gorsel.png')">⬇️ İndir</button>
 </div>
+
 <div id="duzenle" class="bolum">
 <input type="file" id="dosya" accept="image/*" onchange="onizle(event)"><br>
 <img id="onizlemeImg" style="max-height:200px"><br>
@@ -70,69 +86,80 @@ img,video,canvas{max-width:100%;max-height:480px;border-radius:14px;margin-top:1
 <div id="durum2" class="durum"></div><img id="resim2"><br>
 <button id="indir2" class="btn indir" onclick="indir('resim2','ai-duzenlenen.png')">⬇️ İndir</button>
 </div>
+
 <div id="vid" class="bolum">
 <input type="text" id="videoMetin" placeholder="Video sahnesi yaz"><br>
 <button class="btn" onclick="sitedeVideoUret()">🎬 Sitede 60 Kare Video Üret</button>
 <button class="btn mor" onclick="git('videoMetin','app.pixverse.ai','durum3')">💎 PixVerse</button>
-<div id="durum3" class="durum"></div>
-<canvas id="vidTuval" width="512" height="512"></canvas><br>
+<div id="durum3" class="durum"></div><canvas id="vidTuval" width="512" height="512"></canvas><br>
 <button id="indir3" class="btn indir" onclick="videoIndir()">⬇️ Videoyu İndir (.webm)</button>
 </div>
+
 <div id="sohbet" class="bolum">
 <div class="sohbet-duzen">
 <div class="gecmis-panel">
-<button class="btn" style="width:100%;margin:0 0 6px 0" onclick="yeniSohbet()">➕ Şifreli Yeni Sohbet</button>
-<button class="btn kirmizi" style="width:100%;margin:0 0 10px 0;padding:8px" onclick="kilitle()">🔒 Sohbeti Kilitle</button>
-<div style="font-weight:bold;color:#38bdf8;margin-bottom:6px">📂 Kalıcı Kilitli Sohbetler:</div>
+<button class="btn" style="width:100%;margin:0 0 6px" onclick="yeniSohbet()">➕ Yeni Sohbet</button>
+<button class="btn kirmizi" style="width:100%;margin:0 0 10px;padding:8px" onclick="kilitle()">🔒 Kilitle</button>
 <div id="liste"></div>
 </div>
 <div class="sohbet-panel">
-<div id="baslik" style="font-weight:bold;color:#fbbf24;margin-bottom:6px">✨ Yeni Sohbet (Mesaj yazınca AI isim verip şifre isteyecek)</div>
-<div id="chat"><div class="msg bot">Merhaba! İlk mesajını yaz, sohbetine isim verip şifre belirlemeni isteyeceğim! 😊</div></div>
+<div id="baslik" style="color:#fbbf24;font-weight:bold;margin-bottom:6px">✨ Yeni Sohbet</div>
+<div id="chat"><div class="msg bot">Merhaba! Sorunu sorabilirsin. 😊</div></div>
 <input type="file" id="medyaInp" accept="image/*,video/*" style="display:none" onchange="medyaSec(event)">
 <div id="medyaBilgi" style="color:#fbbf24;font-weight:bold;margin-bottom:6px"></div>
-<select id="sohbetMod" style="width:100%;margin:0 0 8px 0"><option value="cf">☁️ Cloudflare AI (Llama 4 Süper Zeka)</option><option value="yerel">📚 Yerleşik Bilişim Bilgi Bankası (Yedek Mod)</option></select>
-<input type="text" id="soru" style="width:100%" placeholder="Soru sor veya görsel/video yükle..." onkeypress="if(event.key==='Enter')gonder()">
+<select id="sohbetMod" style="width:100%;max-width:100%;margin:0 0 8px"><option value="cf">☁️ Cloudflare AI (Llama 4 Süper Zeka)</option><option value="yerel">📚 Yerleşik Bilgi Bankası (Yedek Mod)</option></select>
+<input type="text" id="soru" style="width:100%;max-width:100%" placeholder="Mesajını yaz..." onkeypress="if(event.key==='Enter')gonder()">
 <button class="btn mor" onclick="document.getElementById('medyaInp').click()">📎 Görsel / Video</button>
 <button class="btn" onclick="gonder()">Gönder</button>
 </div>
 </div>
 </div>
-<div id="guncellemeler" class="bolum">
-<div class="guncelleme-kutu">
-<h2 style="color:#38bdf8;margin-top:0">📢 Atölye Yenilikleri & Güncellemeler</h2>
-<div class="guncelleme-item"><b style="color:#ef4444">📄 Sürüm 3.6 (En Yeni Güncelleme):</b> Gerçek LibreOffice Writer'da hazırlanan 1. Dönem haftalık ders notu belgeleri (hafta1.png - hafta18.png) ve Perchance/Yerleşik yedek modları eklendi!</div>
-<div class="guncelleme-item"><b style="color:#10b981">🎮 Sürüm 3.4 (AI Eşleştirme Arenası):</b> Kolay ➔ Mega Zor seviyeli görselli bilişim eşleştirme oyunu eklendi.</div>
-<div class="guncelleme-item"><b style="color:#06b6d4">🎬 Sürüm 3.2 (60 Kare Bağlantılı Video):</b> 10 bağlantılı sahneden 60 karelik akıcı AI video üretme motoru eklendi.</div>
-<div class="guncelleme-item"><b style="color:#f43f5e">🧠 Sürüm 3.1 (Akıllı Cevap Modu):</b> Yapay zeka her konuyu uzun anlatır; <i>"kısa cevap ver"</i> yazınca özet yanıt verir.</div>
-<div class="guncelleme-item"><b style="color:#22c55e">🔒 Sürüm 3.0 (Kalıcı Şifreli Sohbetler):</b> Otomatik başlık oluşturan ve sonsuza dek saklanan şifreli sohbet geçmişi eklendi.</div>
+<div id="oyun" class="bolum">
+<div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:10px">
+<span id="seviyeRozet" style="background:#22c55e;color:#0f172a;padding:8px 14px;border-radius:10px;font-weight:bold">🟢 Seviye 1: KOLAY</span>
+<span id="puanRozet" style="background:#1e293b;border:1px solid #38bdf8;padding:8px 14px;border-radius:10px;font-weight:bold;color:#fbbf24">🏆 Puan: 0</span>
+<button class="btn mor" style="margin:0;padding:8px 14px" onclick="aiSeviyeUret()">🔄 Yeni AI Soruları</button>
 </div>
-</div>
-</div>
-<div class="kutu" style="margin-top:20px">
-<h2 style="color:#38bdf8;margin-top:0">🎮 AI Görselli Bilişim Eşleştirme Arenası (Kolay ➔ Mega Zor)</h2>
-<div style="display:flex;justify-content:center;gap:15px;flex-wrap:wrap;margin-bottom:10px">
-<span id="seviyeRozet" style="background:#22c55e;color:#0f172a;padding:8px 16px;border-radius:10px;font-weight:bold">🟢 Seviye 1: KOLAY (3 Çift)</span>
-<span id="puanRozet" style="background:#0f172a;border:2px solid #38bdf8;padding:8px 16px;border-radius:10px;font-weight:bold;color:#fbbf24">🏆 Puan: 0</span>
-<button class="btn mor" style="margin:0;padding:8px 16px" onclick="aiSeviyeUret()">🔄 Yeni AI Soruları Üret</button>
-</div>
-<div id="oyunDurum" class="durum">Yapay zeka görselli eşleştirme kartlarını hazırlıyor...</div>
-<div id="oyunEkran" style="background:#0f172a;border:2px solid #38bdf8;border-radius:16px;padding:18px;margin-top:10px">
+<div id="oyunDurum" class="durum"></div>
 <div class="oyun-alan"><div class="oyun-sutun" id="solSutun"></div><div class="oyun-sutun" id="sagSutun"></div></div>
 </div>
-<hr style="border-color:#334155;margin:20px 0">
-<h3 style="color:#fbbf24;margin-bottom:8px">📄 5. Sınıf Bilişim 1. Dönem Tüm Haftalar (LibreOffice Ders Notları)</h3>
+
+<div id="notlar" class="bolum">
 <select id="haftaSec" style="width:92%;max-width:700px" onchange="libreGoster()"></select><br>
 <div id="libreDurum" class="durum"></div>
 <img id="libreResim" style="max-width:750px;width:95%;height:auto;max-height:none;border-radius:8px;margin-top:14px;border:3px solid #dc2626;box-shadow:0 10px 25px rgba(0,0,0,0.5);display:none"><br>
 <button id="libreIndir" class="btn indir" onclick="indir('libreResim','libreoffice-ders-notu.png')">⬇️ LibreOffice Sayfasını İndir</button>
 </div>
-<div class="imza">💻 Hazırlayan: <span>A.İ.</span> • Sınıf: <span>5/D</span> • Öğretmen: <span>E.Ö.G.</span></div>
+
+<div id="guncellemeler" class="bolum">
+<div class="guncelleme-item"><b style="color:#38bdf8">✨ Sürüm 4.0 (Yeni Modern Tasarım):</b> Sol taraftan açılır-kapanır modern yan menü (Sidebar), gruplanmış araçlar ve akıcı sayfa geçişleri eklendi!</div>
+<div class="guncelleme-item"><b style="color:#ef4444">📄 Sürüm 3.6 (LibreOffice Ders Notları):</b> 5. Sınıf Bilişim 1. Dönem 18 hafta için gerçek LibreOffice Writer ders notları (hafta1.png - hafta18.png) ve yedek modlar eklendi.</div>
+<div class="guncelleme-item"><b style="color:#10b981">🎮 Sürüm 3.5 (AI Eşleştirme Arenası):</b> Kolay ➔ Mega Zor seviyeli görselli bilişim eşleştirme oyunu eklendi.</div>
+<div class="guncelleme-item"><b style="color:#06b6d4">🎬 Sürüm 3.2 (60 Kare Video):</b> 10 bağlantılı sahneden 60 karelik akıcı AI video üretme motoru eklendi.</div>
+<div class="guncelleme-item"><b style="color:#22c55e">🔒 Sürüm 3.0 (Kalıcı Şifreli Sohbet):</b> Otomatik başlık ve şifre korumalı sohbet geçmişi eklendi.</div>
+</div>
+
+</div>
+</div>
 <script>
 const H="https://",TR=H+"api.mymemory.translated.net/get?q=",API=H+["square-star-0218","mutluessekler42","workers","dev"].join(".");
 let b64="",medya="",medyaTur="",aktifId=null,bekleyen=true,vidTimer=null,vidUrl="";
 
-function ac(id,b){document.querySelectorAll('.bolum,.tab').forEach(x=>x.classList.remove('aktif'));document.getElementById(id).classList.add('aktif');b.classList.add('aktif');if(id==='sohbet')cizListe()}
+function menuToggle(){
+  const s=document.getElementById('sidebar'),i=document.getElementById('icerik');
+  if(window.innerWidth<=768)s.classList.toggle('acik-mobil');
+  else{s.classList.toggle('kapali');i.classList.toggle('genis');}
+}
+
+function ac(id,b){
+  document.querySelectorAll('.bolum,.menu-btn').forEach(x=>x.classList.remove('aktif'));
+  document.getElementById(id).classList.add('aktif');
+  b.classList.add('aktif');
+  document.getElementById('sayfaBaslik').innerText=b.innerText;
+  if(window.innerWidth<=768)document.getElementById('sidebar').classList.remove('acik-mobil');
+  if(id==='sohbet')cizListe();
+}
+
 async function cevir(t){try{const r=await fetch(TR+encodeURIComponent(t)+"&langpair=tr|en");const d=await r.json();if(d.responseStatus===200)return d.responseData.translatedText}catch(e){}return t}
 async function git(id,adr,dId){const t=document.getElementById(id).value.trim(),d=document.getElementById(dId);if(t){const en=await cevir(t);try{await navigator.clipboard.writeText(en);d.innerText="✅ Kopyalandı, yapıştır!"}catch(e){}}window.open(H+adr,"_blank")}
 
@@ -141,13 +168,13 @@ function kaydet(l){try{localStorage.setItem("ai_kalici_sohbet",JSON.stringify(l)
 
 function cizListe(){
   const l=getir(),k=document.getElementById('liste');
-  k.innerHTML=l.length?l.map(s=>`<div class="kart ${s.id===aktifId?'secili':''}" onclick="acSohbet('${s.id}')"><span>${s.id===aktifId?'🔓':'🔒'} ${s.ad}</span><span onclick="event.stopPropagation();silSohbet('${s.id}')" style="color:#f87171">🗑️</span></div>`).join(""):'<div style="color:#94a3b8;font-size:14px">Henüz kilitli sohbet yok.</div>';
+  k.innerHTML=l.length?l.map(s=>`<div class="kart ${s.id===aktifId?'secili':''}" onclick="acSohbet('${s.id}')"><span>${s.id===aktifId?'🔓':'🔒'} ${s.ad}</span><span onclick="event.stopPropagation();silSohbet('${s.id}')" style="color:#f87171">🗑️</span></div>`).join(""):'<div style="color:#94a3b8;font-size:13px">Henüz kilitli sohbet yok.</div>';
 }
 
 function yeniSohbet(){
   aktifId=null;bekleyen=true;
-  document.getElementById('baslik').innerText="✨ Yeni Sohbet (İlk mesajını yaz, AI isim verip şifre isteyecek)";
-  document.getElementById('chat').innerHTML='<div class="msg bot">Merhaba! İlk mesajını gönderdiğinde sohbetine isim vereceğim ve şifre belirlemeni isteyeceğim. 😊</div>';
+  document.getElementById('baslik').innerText="✨ Yeni Sohbet (Mesaj yazınca AI isim verip şifre isteyecek)";
+  document.getElementById('chat').innerHTML='<div class="msg bot">Merhaba! İlk mesajını yaz, sohbetine isim verip şifre belirlemeni isteyeceğim. 😊</div>';
   cizListe();
 }
 
@@ -156,7 +183,7 @@ function acSohbet(id){
   const g=prompt("🔒 '"+s.ad+"' için şifreyi gir:");if(g===null)return;
   if(g.trim()!==s.sifre)return alert("❌ Yanlış şifre!");
   aktifId=s.id;bekleyen=false;
-  document.getElementById('baslik').innerText="🔓 Aktif Sohbet: "+s.ad+" (Kalıcı Korumalı)";
+  document.getElementById('baslik').innerText="🔓 Aktif Sohbet: "+s.ad;
   cizMesaj(s.msj);cizListe();
 }
 
@@ -169,8 +196,8 @@ function silSohbet(id){
 
 function kilitle(){
   aktifId=null;bekleyen=true;
-  document.getElementById('baslik').innerText="🔒 Sohbet Kilitlendi (Yeni sohbet için mesaj yazabilirsin)";
-  document.getElementById('chat').innerHTML='<div class="msg bot">🔒 Sohbet kilitlendi ve sonsuza dek saklandı!</div>';
+  document.getElementById('baslik').innerText="🔒 Sohbet Kilitlendi";
+  document.getElementById('chat').innerHTML='<div class="msg bot">🔒 Sohbet kilitlendi ve saklandı!</div>';
   cizListe();
 }
 
@@ -186,7 +213,7 @@ async function uret(){
     const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tip:"resim",mesaj:en+document.getElementById('tarz').value,model:m})});
     const data=await r.json();
     if(data.resim){i.src=data.resim;i.style.display="inline-block";b.style.display="inline-block";d.innerText="✅ Hazır!";}
-    else d.innerText="⚠️ Hata: "+(data.hata||"Perchance AI (Yedek Mod) seçebilirsin");
+    else d.innerText="⚠️ Hata: "+(data.hata||"Perchance AI (Yedek) seçebilirsin");
   }catch(e){d.innerText="⚠️ Bağlantı hatası! Üstten Perchance AI seçebilirsin.";}
 }
 function onizle(e){
@@ -222,13 +249,13 @@ async function sitedeVideoUret(){
     let sonB64=ilk.resim.split(',')[1];
     const im0=new Image();im0.src=ilk.resim;await new Promise(ok=>im0.onload=ok);resimler.push(im0);
     for(let k=2;k<=10;k++){
-      d.innerText=`🎬 Kare ${k}/10 çiziliyor (Devam sahnesi)...`;
+      d.innerText=`🎬 Kare ${k}/10 çiziliyor...`;
       const dev=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tip:"videoKare",mesaj:en,resimBase64:sonB64})}).then(r=>r.json());
       if(dev.resim){sonB64=dev.resim.split(',')[1];const im=new Image();im.src=dev.resim;await new Promise(ok=>im.onload=ok);resimler.push(im);}else break;
     }
     cv.style.display="inline-block";const ctx=cv.getContext("2d"),rec=new MediaRecorder(cv.captureStream(20),{mimeType:"video/webm"}),chunks=[];
     rec.ondataavailable=e=>{if(e.data.size>0)chunks.push(e.data)};
-    rec.onstop=()=>{vidUrl=URL.createObjectURL(new Blob(chunks,{type:"video/webm"}));b.style.display="inline-block";d.innerText=`✅ ${resimler.length} bağlantılı sahneden 60 karelik video hazır!`;};
+    rec.onstop=()=>{vidUrl=URL.createObjectURL(new Blob(chunks,{type:"video/webm"}));b.style.display="inline-block";d.innerText=`✅ 60 karelik video hazır!`;};
     rec.start();let kare=0;
     vidTimer=setInterval(()=>{const pos=(kare/60)*(resimler.length-1),idx=Math.min(Math.floor(pos),resimler.length-1),nxt=Math.min(idx+1,resimler.length-1),alf=pos-idx;ctx.globalAlpha=1;ctx.drawImage(resimler[idx],0,0,512,512);if(nxt!==idx){ctx.globalAlpha=alf;ctx.drawImage(resimler[nxt],0,0,512,512);}if(++kare>=60&&rec.state==="recording")rec.stop();},50);
   }catch(e){d.innerText="⚠️ Bağlantı hatası.";}
@@ -239,7 +266,6 @@ function medyaSec(e){
   const f=e.target.files[0];if(!f)return;if(f.size>8*1024*1024)return document.getElementById('medyaBilgi').innerText="⚠️ 8 MB'dan küçük dosya seç!";
   const rd=new FileReader();rd.onload=()=>{medya=rd.result;medyaTur=f.type;document.getElementById('medyaBilgi').innerText="✅ Eklendi: "+f.name};rd.readAsDataURL(f);
 }
-
 async function gonder(){
   const inp=document.getElementById('soru'),c=document.getElementById('chat'),s=inp.value.trim();if(!s&&!medya)return;
   const mHtml=medya?(medyaTur.startsWith("video")?`<video src="${medya}" controls></video>`:`<img src="${medya}">`):"",gMetin=s||"[Görsel/Video]";
@@ -256,9 +282,9 @@ async function gonder(){
     if(bekleyen){
       bekleyen=false;let ad="Sohbet "+new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
       if(br){const bd=await br.json();if(bd.baslik)ad=bd.baslik.replace(/["'*#.:]/g,"").trim().slice(0,28);}
-      setTimeout(()=>{const sf=prompt("🤖 AI sohbetine '"+ad+"' adını verdi!\n🔒 Sonsuza dek korumak için şifre belirle:");if(sf&&sf.trim()){const l=getir(),yeni={id:"s"+Date.now(),ad,sifre:sf.trim(),msj:[{k:"sen",t:gMetin},{k:"bot",t:y}]};l.unshift(yeni);kaydet(l);aktifId=yeni.id;document.getElementById('baslik').innerText="🔓 Aktif Sohbet: "+ad+" (Kalıcı Korumalı)";cizListe();}},200);
+      setTimeout(()=>{const sf=prompt("🤖 AI sohbetine '"+ad+"' adını verdi!\n🔒 Sonsuza dek korumak için şifre belirle:");if(sf&&sf.trim()){const l=getir(),yeni={id:"s"+Date.now(),ad,sifre:sf.trim(),msj:[{k:"sen",t:gMetin},{k:"bot",t:y}]};l.unshift(yeni);kaydet(l);aktifId=yeni.id;document.getElementById('baslik').innerText="🔓 Aktif Sohbet: "+ad;cizListe();}},200);
     }else ekleKayit("bot",y);
-  }catch(e){document.getElementById(id).innerText="Bağlantı hatası. Üstten 'Yerleşik Bilişim Bilgi Bankası' modunu seçebilirsin.";}
+  }catch(e){document.getElementById(id).innerText="Bağlantı hatası. Üstten 'Yerleşik Bilgi Bankası' modunu seçebilirsin.";}
   c.scrollTop=c.scrollHeight;
 }
 
@@ -345,4 +371,3 @@ cizListe();haftaInit();
 </script>
 </body>
 </html>
-BU MU
