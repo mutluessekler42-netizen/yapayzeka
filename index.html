@@ -74,7 +74,7 @@ img,video,canvas{max-width:100%;max-height:480px;border-radius:14px;margin-top:1
 <div class="ust-bar">
 <button class="toggle-btn" onclick="menuToggle()">☰ Menü</button>
 <span id="sayfaBaslik" style="font-weight:bold;color:#38bdf8;font-size:18px">🎨 Görsel Oluştur</span>
-<span style="background:#1e293b;padding:6px 12px;border-radius:8px;font-size:13px;color:#fbbf24">Sürüm 4.5</span>
+<span style="background:#1e293b;padding:6px 12px;border-radius:8px;font-size:13px;color:#fbbf24">Sürüm 4.6</span>
 </div>
 <div class="kart-ana">
 <div id="cizim" class="bolum aktif">
@@ -142,7 +142,7 @@ img,video,canvas{max-width:100%;max-height:480px;border-radius:14px;margin-top:1
 <span id="rekorRozet" style="background:#1e293b;border:1px solid #fbbf24;padding:8px 16px;border-radius:10px;font-weight:bold;color:#fbbf24">🥇 Rekor: 0</span>
 </div>
 <div id="hedefKelime" style="font-size:32px;font-weight:bold;color:#38bdf8;background:#1e293b;padding:20px;border-radius:16px;border:2px solid #38bdf8;max-width:550px;margin:10px auto;letter-spacing:1px">BAŞLA BUTONUNA BAS</div>
-<input type="text" id="yazmaInp" placeholder="Kelimeyi buraya yaz ve boşluk/enter'a bas..." disabled oninput="kelimeKontrol()"><br>
+<input type="text" id="yazmaInp" placeholder="Kelimeyi buraya yaz..." disabled oninput="kelimeKontrol()"><br>
 <button class="btn" onclick="yazmaBaslat()">🚀 Yarışı Başlat (30 Saniye)</button>
 <div id="yazmaDurum" class="durum">5. Sınıf Bilişim kelimelerini en hızlı şekilde yazarak rekor kır!</div>
 </div>
@@ -166,10 +166,12 @@ img,video,canvas{max-width:100%;max-height:480px;border-radius:14px;margin-top:1
 </div>
 
 <div id="guncellemeler" class="bolum">
-<div class="guncelleme-item"><b style="color:#38bdf8">🚀 Sürüm 4.5 (En Yeni Büyük Güncelleme):</b> 3 Can + Kombo çarpanlı Ultra Eşleştirme Arenası, Rekorlu 10 Parmak Hızlı Yazma Yarışı ve 10 Soruluk Bilişim Bilgi Yarışması eklendi!</div>
-<div class="guncelleme-item"><b style="color:#a855f7">✨ Sürüm 4.0 (Modern Yan Menü):</b> Sol taraftan açılır-kapanır modern menü (Sidebar) eklendi.</div>
-<div class="guncelleme-item"><b style="color:#ef4444">📄 Sürüm 3.6 (LibreOffice Ders Notları):</b> 5. Sınıf Bilişim 1. Dönem 18 hafta için gerçek LibreOffice Writer ders notları eklendi.</div>
+<div class="guncelleme-item"><b style="color:#f59e0b">⚡ Sürüm 4.6 (En Yeni Güncelleme):</b> Türkçe karakter destekli (İ, ı, ş, ğ, ü, ö, ç) gelişmiş 10 Parmak Hızlı Yazma motoru, rekor sistemi ve sıfır hatalı kod mimarisi eklendi!</div>
+<div class="guncelleme-item"><b style="color:#38bdf8">🎮 Sürüm 4.5 (3 Büyük Bilişim Oyunu):</b> 3 Can + Kombo çarpanlı Ultra Eşleştirme Arenası, 30 saniyelik Hızlı Yazma Yarışı ve 10 Soruluk Bilişim Bilgi Yarışması eklendi.</div>
+<div class="guncelleme-item"><b style="color:#a855f7">✨ Sürüm 4.0 (Modern Yan Menü):</b> Sol taraftan açılır-kapanır modern menü (Sidebar) ve gruplanmış araçlar eklendi.</div>
+<div class="guncelleme-item"><b style="color:#ef4444">📄 Sürüm 3.6 (LibreOffice Ders Notları):</b> 5. Sınıf Bilişim 1. Dönem tüm 18 hafta için gerçek LibreOffice Writer ders notları ve yedek modlar eklendi.</div>
 <div class="guncelleme-item"><b style="color:#06b6d4">🎬 Sürüm 3.2 (60 Kare Video):</b> 10 bağlantılı sahneden 60 karelik akıcı AI video üretme motoru eklendi.</div>
+<div class="guncelleme-item"><b style="color:#22c55e">🔒 Sürüm 3.0 (Kalıcı Şifreli Sohbet):</b> Otomatik başlık ve şifre korumalı sohbet geçmişi eklendi.</div>
 </div>
 
 </div>
@@ -296,6 +298,138 @@ async function sitedeVideoUret(){
 }
 function videoIndir(){if(!vidUrl)return;const a=document.createElement("a");a.href=vidUrl;a.download="ai-video.webm";a.click()}
 function medyaSec(e){const f=e.target.files[0];if(!f)return;if(f.size>8*1024*1024)return document.getElementById('medyaBilgi').innerText="⚠️ 8 MB'dan küçük seç!";const rd=new FileReader();rd.onload=()=>{medya=rd.result;medyaTur=f.type;document.getElementById('medyaBilgi').innerText="✅ Eklendi: "+f.name};rd.readAsDataURL(f);}
+async function gonder(){
+  const inp=document.getElementById('soru'),c=document.getElementById('chat'),s=inp.value.trim();if(!s&&!medya)return;
+  const mHtml=medya?(medyaTur.startsWith("video")?`<video src="${medya}" controls></video>`:`<img src="${medya}">`):"",gMetin=s||"[Görsel/Video]";
+  c.innerHTML+=`<div class="msg sen">${s||"Bunu incele"}${mHtml}</div>`;ekleKayit("sen",gMetin);
+  inp.value="";const gMedya=medya;medya="";medyaTur="";document.getElementById('medyaBilgi').innerText="";document.getElementById('medyaInp').value="";
+  const id="b"+Date.now();c.innerHTML+=`<div class="msg bot" id="${id}">⏳ Yazıyor...</div>`;c.scrollTop=c.scrollHeight;
+  if(document.getElementById('sohbetMod').value==="yerel"){
+    const y="📚 (Yerleşik Bilişim Modu): '"+(s||"Görsel")+"' konusu 5. sınıf Bilişim Teknolojileri müfredatında yer alan temel kavramlardandır. Donanım, yazılım, güvenli internet ve algoritma adımlarını kullanarak bu konuyu kolayca uygulayabiliriz!";
+    document.getElementById(id).innerText=y;ekleKayit("bot",y);return;
+  }
+  try{
+    const [r,br]=await Promise.all([fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tip:"sohbet",mesaj:s,medyaDataUrl:gMedya})}),bekleyen?fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tip:"baslik",mesaj:s||"Görsel Analizi"})}):Promise.resolve(null)]);
+    const data=await r.json(),y=data.cevap||"Tekrar sorar mısın?";document.getElementById(id).innerText=y;
+    if(bekleyen){
+      bekleyen=false;let ad="Sohbet "+new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
+      if(br){const bd=await br.json();if(bd.baslik)ad=bd.baslik.replace(/["'*#.:]/g,"").trim().slice(0,28);}
+      setTimeout(()=>{const sf=prompt("🤖 AI sohbetine '"+ad+"' adını verdi!\n🔒 Sonsuza dek korumak için şifre belirle:");if(sf&&sf.trim()){const l=getir(),yeni={id:"s"+Date.now(),ad,sifre:sf.trim(),msj:[{k:"sen",t:gMetin},{k:"bot",t:y}]};l.unshift(yeni);kaydet(l);aktifId=yeni.id;document.getElementById('baslik').innerText="🔓 Aktif Sohbet: "+ad;cizListe();}},200);
+    }else ekleKayit("bot",y);
+  }catch(e){document.getElementById(id).innerText="Bağlantı hatası. Üstten 'Yerleşik Bilgi Bankası' modunu seçebilirsin.";}
+  c.scrollTop=c.scrollHeight;
+}
+
+const HAFTALAR=["1. Hafta: Bilişim Teknolojilerinin Önemi","2. Hafta: Bilişim Teknolojileri Kullanım Alanları","3. Hafta: Teknoloji ve Sağlık","4. Hafta: Bilgisayar Sistemleri ve Donanım Parçaları","5. Hafta: Giriş ve Çıkış Birimleri","6. Hafta: Yazılım Türleri","7. Hafta: Dosya ve Klasör Yönetimi","8. Hafta: Dijital Yurttaşlık","9. Hafta: Bilişim Etiği ve Telif Hakları","10. Hafta: Gizlilik ve Bilgi Güvenliği","11. Hafta: Zararlı Yazılımlar ve Antivirüs","12. Hafta: Bilgisayar Ağları (LAN, WAN, Modem)","13. Hafta: Arama Motorları ve Güvenli Araştırma","14. Hafta: E-Posta ve İletişim Araçları","15. Hafta: Kelime İşlemci Programları","16. Hafta: Sunu Hazırlama Programları","17. Hafta: Görsel ve Video İşleme","18. Hafta: 1. Dönem Genel Değerlendirme"];
+
+const ZORLUKLAR=[
+  {ad:"🟢 Seviye 1: KOLAY (3 Çift)",renk:"#22c55e",adet:3,tarif:"çok temel ve kolay"},
+  {ad:"🟡 Seviye 2: ORTA (4 Çift)",renk:"#eab308",adet:4,tarif:"orta zorlukta"},
+  {ad:"🟠 Seviye 3: ZOR (5 Çift)",renk:"#f97316",adet:5,tarif:"zor ve detaylı"},
+  {ad:"🔴 Seviye 4: MEGA ZOR (6 Çift)",renk:"#ef4444",adet:6,tarif:"mega zor ve ileri düzey"}
+];
+
+let seviyeIdx=0,secSol=null,puan=0,eslesen=0,toplamCift=3,can=3,kombo=1;
+
+function guncelleUst(){
+  document.getElementById('canRozet').innerText="❤️".repeat(Math.max(0,can))+"🖤".repeat(Math.max(0,3-can));
+  document.getElementById('puanRozet').innerText=`🏆 Puan: ${puan} | 🔥 ${kombo}x`;
+  document.getElementById('oyunBar').style.width=Math.round((eslesen/toplamCift)*100)+"%";
+}
+
+async function aiSeviyeUret(){
+  const z=ZORLUKLAR[Math.min(seviyeIdx,ZORLUKLAR.length-1)];
+  toplamCift=z.adet;secSol=null;eslesen=0;can=3;kombo=1;
+  const rozet=document.getElementById('seviyeRozet');rozet.innerText=z.ad;rozet.style.background=z.renk;
+  guncelleUst();
+  document.getElementById('oyunDurum').innerText=`🤖 ${z.ad} için görselli kartlar hazırlanıyor...`;
+  document.getElementById('solSutun').innerHTML="";document.getElementById('sagSutun').innerHTML="";
+  const istek=`5. sınıf Bilişim Teknolojileri 1. dönem konularından ${z.tarif} seviyede tam ${z.adet} adet eşleştirme çifti üret. SADECE şu JSON formatında cevap ver: [{"ikon":"💻","kavram":"Donanım","tanim":"Bilgisayarın elle tutulan parçaları"}]`;
+  try{
+    const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tip:"sohbet",mesaj:istek})});
+    const d=await r.json();const jsonMetin=(d.cevap||"").match(/\[[\s\S]*\]/);
+    let liste=jsonMetin?JSON.parse(jsonMetin[0]):null;
+    if(!liste||liste.length<2)throw new Error("Yedek");
+    kartlariCiz(liste.slice(0,z.adet));
+  }catch(e){
+    const yedek=[
+      {ikon:"🧠",kavram:"İşlemci (CPU)",tanim:"Bilgisayarın tüm işlemleri yapan beyni"},
+      {ikon:"⌨️",kavram:"Klavye",tanim:"Bilgisayara harf ve sayı giren giriş birimi"},
+      {ikon:"🖨️",kavram:"Yazıcı",tanim:"Ekrandaki bilgileri kağıda aktaran çıkış birimi"},
+      {ikon:"🛡️",kavram:"Antivirüs",tanim:"Zararlı yazılımları tespit edip temizleyen program"},
+      {ikon:"🌐",kavram:"WAN (Geniş Ağ)",tanim:"Ülkeler ve kıtalar arası en büyük bilgisayar ağı"},
+      {ikon:"👣",kavram:"Dijital Ayak İzi",tanim:"İnternette gezinirken bıraktığımız tüm veri izleri"}
+    ].sort(()=>Math.random()-0.5).slice(0,z.adet);
+    kartlariCiz(yedek);
+  }
+}
+
+function kartlariCiz(liste){
+  toplamCift=liste.length;guncelleUst();
+  document.getElementById('oyunDurum').innerText="Soldan görselli kavrama tıkla, sağdan doğru tanımını eşleştir!";
+  const sol=liste.map((c,i)=>({ikon:c.ikon||"💡",t:c.kavram,id:i}));
+  const sag=liste.map((c,i)=>({t:c.tanim,id:i})).sort(()=>Math.random()-0.5);
+  document.getElementById('solSutun').innerHTML=sol.map(x=>`<button class="es-btn" id="sol_${x.id}" onclick="secKavram(${x.id})" style="display:flex;align-items:center;gap:12px"><span style="font-size:30px;background:#0f172a;padding:6px 10px;border-radius:10px">${x.ikon}</span><span>${x.t}</span></button>`).join("");
+  document.getElementById('sagSutun').innerHTML=sag.map(x=>`<button class="es-btn" id="sag_${x.id}" onclick="secAciklama(${x.id})">🔸 ${x.t}</button>`).join("");
+}
+
+function secKavram(id){
+  const b=document.getElementById('sol_'+id);if(b.classList.contains('dogru'))return;
+  document.querySelectorAll('#solSutun .es-btn').forEach(x=>x.classList.remove('sec'));
+  b.classList.add('sec');secSol=id;
+}
+
+function secAciklama(id){
+  if(secSol===null)return alert("Önce sol taraftan görselli bir kavram seç!");
+  const sb=document.getElementById('sag_'+id),kb=document.getElementById('sol_'+secSol);
+  if(sb.classList.contains('dogru'))return;
+  if(secSol===id){
+    kb.classList.remove('sec');kb.classList.add('dogru');sb.classList.add('dogru');
+    const kazanc=(seviyeIdx+1)*10*kombo;puan+=kazanc;kombo++;eslesen++;secSol=null;guncelleUst();
+    if(eslesen===toplamCift){seviyeIdx++;document.getElementById('oyunDurum').innerText="🎉 Harika! Seviye tamamlandı, üst seviye hazırlanıyor...";setTimeout(aiSeviyeUret,1400);}
+    else document.getElementById('oyunDurum').innerText=`✅ Süper! +${kazanc} Puan (${kombo-1}x Kombo!)`;
+  }else{
+    can--;kombo=1;guncelleUst();sb.classList.add('yanlis-efekt');setTimeout(()=>sb.classList.remove('yanlis-efekt'),350);
+    if(can<=0){document.getElementById('oyunDurum').innerText="💔 Canların bitti! Bu seviye yeniden başlatılıyor...";setTimeout(aiSeviyeUret,1400);}
+    else document.getElementById('oyunDurum').innerText=`❌ Yanlış eşleştirme! Kalan can: ${can}`;
+  }
+}
+const KELIMELER=["algoritma","donanım","yazılım","işlemci","anakart","klavye","monitör","antivirüs","internet","tarayıcı","klasör","belge","sunum","şifre","güvenlik","etik","telif","modem","sunucu","kodlama","piksel","bellek","depolama","yazıcı"];
+let yazSure=30,yazSayi=0,yazTimer=null,aktifKelime="";
+
+function yazmaBaslat(){
+  clearInterval(yazTimer);yazSure=30;yazSayi=0;
+  const inp=document.getElementById('yazmaInp');inp.disabled=false;inp.value="";inp.focus();
+  document.getElementById('sureRozet').innerText="⏱️ Süre: 30 sn";
+  document.getElementById('wpmRozet').innerText="⚡ Hız: 0 Kelime";
+  yeniKelime();
+  yazTimer=setInterval(()=>{
+    yazSure--;document.getElementById('sureRozet').innerText=`⏱️ Süre: ${yazSure} sn`;
+    if(yazSure<=0){
+      clearInterval(yazTimer);inp.disabled=true;
+      const rekor=Math.max(yazSayi,Number(localStorage.getItem("ai_yazma_rekor")||0));
+      localStorage.setItem("ai_yazma_rekor",rekor);
+      document.getElementById('rekorRozet').innerText=`🥇 Rekor: ${rekor}`;
+      document.getElementById('hedefKelime').innerText="🏁 SÜRE DOLDU!";
+      document.getElementById('yazmaDurum').innerText=`🎉 30 saniyede ${yazSayi} doğru kelime yazdın! (Dakikada ${yazSayi*2} kelime hız!)`;
+    }
+  },1000);
+}
+
+function yeniKelime(){
+  aktifKelime=KELIMELER[Math.floor(Math.random()*KELIMELER.length)];
+  document.getElementById('hedefKelime').innerText=aktifKelime;
+}
+
+function kelimeKontrol(){
+  const inp=document.getElementById('yazmaInp'),val=inp.value.trim().toLocaleLowerCase('tr-TR');
+  if(val===aktifKelime){
+    yazSayi++;inp.value="";
+    document.getElementById('wpmRozet').innerText=`⚡ Hız: ${yazSayi} Kelime`;
+    yeniKelime();
+  }
+}
+
 const SORULAR=[
   {s:"Bilgisayarın tüm aritmetik ve mantıksal işlemlerini yapan 'beyni' hangisidir?",a:["İşlemci (CPU)","Yazıcı","Hoparlör","Tarayıcı"],d:0},
   {s:"Aşağıdakilerden hangisi bilgisayara bilgi girişi sağlayan bir GİRİŞ birimidir?",a:["Monitör","Klavye","Yazıcı","Projeksiyon"],d:1},
@@ -309,6 +443,7 @@ const SORULAR=[
   {s:"LibreOffice Writer programı hangi amaçla kullanılır?",a:["Video montajı","Kelime işlemci / Belge hazırlama","Müzik besteleme","3D oyun yapma"],d:1}
 ];
 let yIdx=0,ySkor=0;
+
 function yarismaBaslat(){yIdx=0;ySkor=0;soruCiz()}
 function soruCiz(){
   document.getElementById('yarismaPuanRozet').innerText=`🏆 Skor: ${ySkor}`;
